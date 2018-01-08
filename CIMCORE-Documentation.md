@@ -89,10 +89,39 @@ An array of the element's corresponding concept codes. Each concept in the array
 
 ## Value Sets
 
+#### Name
+
+The name of the value set.
+
+#### Namespace
+
+The namespace to which the value set belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
+
+#### FQN
+
+The full identifier of a value set, as a combination of its name and namespace, e.g. `shr.oncology.BrcaReceptorStatusVS`. 
+
+#### Description
+
+The textual description of the value set.
+
 ***
 
 ## Mappings
 
-**
+#### Name
+
+The name of the element being mapped.
+
+#### Namespace
+
+The namespace to which the element and mapping belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
+
+#### FQN
+
+The full identifier of the element being mapped, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
+
+
+***
 
 ## Project Meta Data
