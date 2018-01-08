@@ -5,39 +5,39 @@ _(note: this documentation is in the process of being further expanded and is an
 #### [General Overview](#general-overview)
 
 #### [Data Elements](#data-element)
-* [name](#name) (_string_)
-* [namespace](#namespace) (_string_)
-* [fqn](#fqn) (_string_)
-* [description](#description) (_string_)
-* [isEntry](#isEntry) (_boolean_)
-* [isAbstract](#isAbstract) (_boolean_)
-* [basedOn](#basedOn) (_string_)
-* [hierarchy](#hierarchy) (_array_)
-* [concepts](#concepts) (_array_)
-* [value](#value) (_dictionary_)
-  * [valueType](#valueType) (_string_)
-  * [card](#card) (_dictionary_)
-  	* [min](#cardmin) (_integer_)
-	* [max](#cardmax) (_integer_)
-	* [history](#cardhistory) (_array_)
-  * [constraints](#constraints) (_array_)
-    * [valueSet](#cstvalueSet) (_dictionary_)
-    * [type](#csttype) (_dictionary_)
-    * [includesType](#cstincludesType) (_array_)
-    * [includesCode](#cstincludesCode) (_array_)
-    * [fixedValue](#cstfixedValue) (_dictionary_)
-    * [subpaths](#cstsubpaths) (_dictionary_)
-  * [inheritance](#inheritance) (_array_)
-    * [status](#status) (_string_)
-    * [from](#from) (_string_)
-* [fields](#fields) (_array_)
+* [name](#name-string) (_string_)
+* [namespace](#namespace-string) (_string_)
+* [fqn](#fqn-string) (_string_)
+* [description](#description-string) (_string_)
+* [isEntry](#isentry-boolean) (_boolean_)
+* [isAbstract](#isabstract-boolean) (_boolean_)
+* [basedOn](#basedon-string) (_string_)
+* [hierarchy](#hierarchy-array) (_array_)
+* [concepts](#concepts-array) (_array_)
+* [value](#value-dictionary) (_dictionary_)
+  * [valueType](#valuetype-string) (_string_)
+  * [card](#card-dictionary) (_dictionary_)
+  	* [min](#min-integer) (_integer_)
+	* [max](#max-integer) (_integer_)
+	* [history](#history-array) (_array_)
+  * [constraints](#constraints-array) (_array_)
+    * [valueSet](#valueset-dictionary) (_dictionary_)
+    * [type](#type-dictionary) (_dictionary_)
+    * [includesType](#includestype-array) (_array_)
+    * [includesCode](#includescode-array) (_array_)
+    * [fixedValue](#fixedvalue-dictionary) (_dictionary_)
+    * [subpaths](#subpaths-dictionary) (_dictionary_)
+  * [inheritance](#inheritance-array) (_array_)
+    * [status](#status-string) (_string_)
+    * [from](#from-string) (_string_)
+* [fields](#fields-array) (_array_)
 
 #### [Value Sets](#value-set)
-* [name](#VSname) (_string_)
-* [namespace](#VSnamespace) (_string_)
-* [fqn](#VSfqn) (_string_)
-* [description](#VSdescription) (_string_)
-* [concepts](#VSconcepts) (_array_)
+* [name](#name-string-1) (_string_)
+* [namespace](#namespace-string-1) (_string_)
+* [fqn](#fqn-string-1) (_string_)
+* [description](#description-string-1) (_string_)
+* [concepts](#concepts-1) (_array_)
 * [url](#VSurl) (_url_)
 * [values](#VSvalues) (_array_)
 * [rules](#VSrules) (_dictionary_)
@@ -69,31 +69,31 @@ The architecture of it has three clinical information modeling and profile compo
 
 ## Data Element
 
-#### `name`
+#### `name` (_string_)
 
 The name of the element.
 
-#### `namespace`
+#### `namespace` (_string_)
 
 The namespace to which the element belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
 
-#### `fqn`
+#### `fqn` (_string_)
 
 The full identifier of an element, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
 
-#### `description`
+#### `description` (_string_)
 
 The textual description of the element.
 
-#### `isEntry`
+#### `isEntry` (_boolean_)
 
 The status of the element as an health record entry.
 
-#### `isAbstract`
+#### `isAbstract` (_boolean_)
 
 The status of the element as an abstract element.
 
-#### `concepts`
+#### `concepts` (_array_)
 
 An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object with the following fields:
 
@@ -109,7 +109,7 @@ An array of the element's corresponding concept codes. Each concept in the array
 
   An optional external display name for this concept.
 
-#### `value` 
+#### `value` (_dictionary_)
 
 This is, in essence, what the element _is_. This generally takes the form of a `primitive`, a more advanced concept such as a `Coding` or a `CodeableConcept`, or an entirely separate element altogether (e.g. `Finding`, `ObservationComponent`, etc.)
 
@@ -140,7 +140,7 @@ The `value` field takes the form of a dictionary object with following propertie
    The history of value's cardinality constraints through each of the element's base elements, tracing it from its original definition. (TBD: expand documentation on history dictionary objects in array)
 
 * ##### `constraints` 
-    The collection of constraints applied to the value and its subfields (see: [subpaths](######subpaths) for the subfield constraints). This includes both constraints defined on the element level, and constraints inherited from the element's base elements. 
+    The collection of constraints applied to the value and its subfields (see: [subpaths](#subpaths) for the subfield constraints). This includes both constraints defined on the element level, and constraints inherited from the element's base elements. 
     
     The structure of the `constraints` field divides the constraints into _types_ of constraint. Each type of constraint is either a single value in the form of a dictionary object, or it is an array of multiple dictionary objects, as defined below. 
     
@@ -173,42 +173,82 @@ The `value` field takes the form of a dictionary object with following propertie
         * `code`: See [code](######code)
         * `lastModifiedBy`
     5. ###### `fixedValue` (_dictionary_)
-       A constraint that fixes the value to a specifc `code` or `boolean` value. The fixed value constraint object takes the following form: 
-       * `type`: The type of the fixed value, either `code` or `boolean` (TBD: potentially expanding to other primitives, confirm for documentation) 
-       * `value`: 
-          In the case of `boolean`, `value` is simply a `true` or `false` boolean.
-          In the case of `code`, the `value` field is an object of the following form:
-          * `system`: See [system](######system)
-          * `code`: See [code](######code)
-       * `lastModifiedBy`
+        A constraint that fixes the value to a specifc `code` or `boolean` value. The fixed value constraint object takes the following form: 
+        * `type`: The type of the fixed value, either `code` or `boolean` (TBD: potentially expanding to other primitives, confirm for documentation) 
+        * `value`: 
+           In the case of `boolean`, `value` is simply a `true` or `false` boolean.
+           In the case of `code`, the `value` field is an object of the following form:
+           * `system`: See [system](######system)
+           * `code`: See [code](######code)
+        * `lastModifiedBy`
 
-    6. ####### `subpaths` (_dictionary_)
+    6. ###### `subpaths` (_dictionary_)
+        To represent constraints on _subfields_ of values, e.g. (ObservationComponent.RouteIntoBody.CodeableConcept is MTH#C1522726), CIMCORE structures the constraints layer by layer with respective to each level of access. 
+        Each layer organizes all of the level's constraints in a similar structure as [constraints](#constraints) under the key of the element being constrained. If there are additional constraints at a deeper level, under the same key is another `subpaths` field, with the exact same structure. 
 
-* ##### Inheritance 
- *  status (_string_)
- *  from (_string_)
+        For example, for the `ObservationComponent` example stated above, it's subpath tree would look similar to this:
+        ~~~~
+          "constraints": {
+            "includesType": [...],
+            "subpaths": {
+              "shr.medication.RouteIntoBody": {
+                "card": {...},
+                "subpaths": {
+                  "shr.core.CodeableConcept": {
+                    "fixedValue": {...}
+                  }
+                }
+              },
+              "shr.environment.ExposureMethod": {
+                "card": {...},
+                "subpaths": {
+                  "shr.core.CodeableConcept": {
+                    "fixedValue": {...}
+                  }
+                }
+              }
+              ...
+            }
+          }
+        ~~~~
 
-#### fields (_array_)
+* ##### `inheritance` (_dictionary_)
+    This gives the information regarding the inheritance of the `value`, with respect to from which parent base class the value was inherited _from_, and the modification _status_ with respect to the original definition.
+    *  ##### `status` (_string_)
+        Tells us the whether the value was cleanly _inherited_ or if it has been modified and _overridden_ since the original definition. The field has the option between two values:
+        1. `inherited`
+        2. `overridden` 
+    *  ##### `from` (_string_)
+        Identifies the original definer of the value by [fully qualified name](#fqn-string)
+
+#### `fields` (_array_)
+Fields is an array of object properties on the element, both defined at the element level and inherited from parents. 
+These are identical in form to [value](#value-dictionary).
 
 ***
 
 ## Value Sets
 
-#### Name
+#### `name` (_string_)
 
 The name of the value set.
 
-#### Namespace
+#### `namespace` (_string_)
 
 The namespace to which the value set belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
 
-#### FQN
+#### `fqn` (_string_)
 
 The full identifier of a value set, as a combination of its name and namespace, e.g. `shr.oncology.BrcaReceptorStatusVS`. 
 
-#### Description
+#### `description` (_string_)
 
 The textual description of the value set.
+
+#### `concepts` (_array_)
+
+An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object identical in form to [DataElement's concepts](#concepts-array)
+
 
 ***
 
