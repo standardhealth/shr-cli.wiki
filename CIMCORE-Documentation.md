@@ -1,34 +1,36 @@
+_(note: this documentation is currently being further expanded, and is an actively updating document)_
+
 ## Table of Reference
 
 #### [General Overview](#general-overview)
 
 #### [Data Elements](#data-element)
 * [name](#name) (_string_)
-* [namespace](#DEnamespace) (_string_)
-* [fqn](#DEfqn) (_string_)
-* [description](#DEdescription) (_string_)
-* [isEntry](#DEisEntry) (_boolean_)
-* [isAbstract](#DEisAbstract) (_boolean_)
-* [basedOn](#DEbasedOn) (_string_)
-* [hierarchy](#DEhierarchy) (_array_)
-* [concepts](#DEconcepts) (_array_)
-* [value](#DEvalue) (_dictionary_)
-  * [valueType](#DEvalueType) (_string_)
-  * [card](#DEcard) (_dictionary_)
-  	* [min](#DEcardmin) (_integer_)
-	* [max](#DEcardmax) (_integer_)
-	* [history](#DEcardhistory) (_array_)
-  * [constraints](#DEconstraints) (_array_)
-    * [valueSet](#DEcstvalueSet) (_dictionary_)
-    * [type](#DEcsttype) (_dictionary_)
-    * [includesType](#DEcstincludesType) (_array_)
-    * [includesCode](#DEcstincludesCode) (_array_)
-    * [fixedValue](#DEcstfixedValue) (_dictionary_)
-    * [subpaths](#DEcstsubpaths) (_dictionary_)
-  * [inheritance](#DEinheritance) (_array_)
-    * [status](#DEstatus) (_string_)
-    * [from](#DEfrom) (_string_)
-* [fields](#DEfields) (_array_)
+* [namespace](#namespace) (_string_)
+* [fqn](#fqn) (_string_)
+* [description](#description) (_string_)
+* [isEntry](#isEntry) (_boolean_)
+* [isAbstract](#isAbstract) (_boolean_)
+* [basedOn](#basedOn) (_string_)
+* [hierarchy](#hierarchy) (_array_)
+* [concepts](#concepts) (_array_)
+* [value](#value) (_dictionary_)
+  * [valueType](#valueType) (_string_)
+  * [card](#card) (_dictionary_)
+  	* [min](#cardmin) (_integer_)
+	* [max](#cardmax) (_integer_)
+	* [history](#cardhistory) (_array_)
+  * [constraints](#constraints) (_array_)
+    * [valueSet](#cstvalueSet) (_dictionary_)
+    * [type](#csttype) (_dictionary_)
+    * [includesType](#cstincludesType) (_array_)
+    * [includesCode](#cstincludesCode) (_array_)
+    * [fixedValue](#cstfixedValue) (_dictionary_)
+    * [subpaths](#cstsubpaths) (_dictionary_)
+  * [inheritance](#inheritance) (_array_)
+    * [status](#status) (_string_)
+    * [from](#from) (_string_)
+* [fields](#fields) (_array_)
 
 #### [Value Sets](#value-set)
 * [name](#VSname) (_string_)
@@ -67,53 +69,53 @@ The architecture of it has three clinical information modeling and profile compo
 
 ## Data Element
 
-#### Name
+#### `name`
 
 The name of the element.
 
-#### Namespace
+#### `namespace`
 
 The namespace to which the element belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
 
-#### FQN
+#### `fqn`
 
 The full identifier of an element, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
 
-#### Description
+#### `description`
 
 The textual description of the element.
 
-#### IsEntry
+#### `isEntry`
 
 The status of the element as an health record entry.
 
-#### IsAbstract
+#### `isAbstract`
 
 The status of the element as an abstract element.
 
-#### Concepts
+#### `concepts`
 
 An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object with the following fields:
 
-* system (_uri_)
+* ###### `system` (_uri_)
 
   The uri of the concept code's code system. 
 
-* code (_string_)
+* ###### `code` (_string_)
 
   The concept code.
 
-* display (_string_)
+* ###### `display` (_string_)
 
   An optional external display name for this concept.
 
-#### Value 
+#### `value` 
 
 This is, in essence, what the element _is_. This generally takes the form of a `primitive`, a more advanced concept such as a `Coding` or a `CodeableConcept`, or an entirely separate element altogether (e.g. `Finding`, `ObservationComponent`, etc.)
 
 The `value` field takes the form of a dictionary object with following properties:
 
-* valueType (_string_)
+* ##### `valueType` (_string_)
 
   An attribute for the type of the value. A value can be one of three separate types:
   1. `IdentifiableValue`: A value that can be properly identified as a compositional element or primitive.
@@ -123,31 +125,68 @@ The `value` field takes the form of a dictionary object with following propertie
   A value of type `ChoiceValue` has a additional field `options` that is an array of `values`s.
 
 
-* card (_dictionary_)
+* ##### `card` (_dictionary_)
   The final cardinality of element after all cardinality constraints have been applied, in essence, how _many_ instances of the value are to be expected.
 
-  * min (_integer_)
+  * ###### `min` (_integer_)
 
    The minimum number of instances to be expected. 
 
-  * max (_integer_)
+  * ###### `max` (_integer_)
 
    The maximum number of instances to be expected.
 
-  * history (_array_)
+  * ###### `history` (_array_)
    The history of value's cardinality constraints through each of the element's base elements, tracing it from its original definition. (TBD: expand documentation on history dictionary objects in array)
 
-#### Constraints 
-*  valueSet (_dictionary_)
-*  type (_dictionary_)
-*  includesType (_array_)
-*  includesCode (_array_)
-*  fixedValue (_dictionary_)
-*  subpaths (_dictionary_)
+* ##### `constraints` 
+    The collection of constraints applied to the value and its subfields (see: [subpaths](######subpaths) for the subfield constraints). This includes both constraints defined on the element level, and constraints inherited from the element's base elements. 
+    
+    The structure of the `constraints` field divides the constraints into _types_ of constraint. Each type of constraint is either a single value in the form of a dictionary object, or it is an array of multiple dictionary objects, as defined below. 
+    
+    Additionally, each constraint contains `lastModifiedBy` information detailing where in the element's hierarchy the constraint was latest defined or modified, identified in the form of a fully qualified name (FQN).
+    1. ###### `valueSet` (_dictionary_)
+        A constraint that fixes a value to be from a specific value set, with different levels of requirement. The value set constraint object has the following fields:
+        * `uri`: The uri reference of the value set. 
+        * `bindingStrength`: The level of requirement for this constraint. The binding strength can have the following strengths:
+            1. `REQUIRED`
+            2. `EXTENSIBLE`
+            3. `PREFERRED`
+            4. `EXAMPLE`
+        * `lastModifiedBy`
+    2. ###### `type` (_dictionary_)
+        A constraint that further defines a value to be a more specific _type_ of the value, for example `Animal is type Dog`. (This is akin to casting to a subclass). The type constraint object has the following fields:
+        * `fqn`: The fully qualified name that identifies the specific target type, e.g. `shr.finding.QuestionAnswer`.
+        * `onValue`: A boolean that determines whether the value object itself is being constrained, or if the _value object's value_ is receiving the constraint. (TBD: refine documentation that explains `onValue`)
+        * `lastModifiedBy`
+    3. ###### `includesType` (_array_)
+        For a value that is a list of objects, this constraint specifies the specific quantity of particular types of objects within the value. The `includesType` field is an array that contains constraint objects of the following form:
+        * `fqn`: The fully qualified name that identifies the included type, e.g. `shr.finding.QuestionAnswer`.
+        * `card`: The final quantity of the included type of object, in essence, how _many_ instances of the object are to be expected. Contains a range of minimum and maximum expected quantity. 
+           * `min`
+           * `max`
+        * `isOnValue`: (TBD: this may be taken out of CIMCORE, documentation will be shortly updated to reflect decision)
+        * `lastModifiedBy`
+    4.  ###### `includesCode` (_array_)
+        A constraint that specifies specific codes to be included in the value. The `includesCode` field is an array that contains constraint objects of the following form:
+        * `system`: See [system](######system)
+        * `code`: See [code](######code)
+        * `lastModifiedBy`
+    5. ###### `fixedValue` (_dictionary_)
+       A constraint that fixes the value to a specifc `code` or `boolean` value. The fixed value constraint object takes the following form: 
+       * `type`: The type of the fixed value, either `code` or `boolean` (TBD: potentially expanding to other primitives, confirm for documentation) 
+       * `value`: 
+          In the case of `boolean`, `value` is simply a `true` or `false` boolean.
+          In the case of `code`, the `value` field is an object of the following form:
+          * `system`: See [system](######system)
+          * `code`: See [code](######code)
+       * `lastModifiedBy`
 
-#### Inheritance 
-*  status (_string_)
-*  from (_string_)
+    6. ####### `subpaths` (_dictionary_)
+
+* ##### Inheritance 
+ *  status (_string_)
+ *  from (_string_)
 
 #### fields (_array_)
 
