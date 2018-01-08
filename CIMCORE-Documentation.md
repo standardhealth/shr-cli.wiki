@@ -1,0 +1,62 @@
+# CIMCORE Documentation
+
+## Table of Reference
+
+#### Data Elements
+* [name](#DEname) (_string_)
+* [namespace](#DEnamespace) (_string_)
+* [fqn](#DEfqn) (_string_)
+* [description](#DEdescription) (_string_)
+* [isEntry](#DEisEntry) (_boolean_)
+* [isAbstract](#DEisAbstract) (_boolean_)
+* [basedOn](#DEbasedOn) (_string_)
+* [hierarchy](#DEhierarchy) (_array_)
+* [concepts](#DEconcepts) (_array_)
+* [value](#DEvalue) (_dictionary_)
+  * [valueType](#DEvalueType) (_string_)
+  * [card](#DEcard) (_dictionary_)
+  	* [min](#DEcardmin) (_integer_)
+	* [max](#DEcardmax) (_integer_)
+	* [history](#DEcardhistory) (_array_)
+  * [constraints](#DEconstraints) (_array_)
+    * [valueSet](#DEcstvalueSet) (_dictionary_)
+    * [type](#DEcsttype) (_dictionary_)
+    * [includesType](#DEcstincludesType) (_array_)
+    * [includesCode](#DEcstincludesCode) (_array_)
+    * [fixedValue](#DEcstfixedValue) (_dictionary_)
+    * [subpaths](#DEcstsubpaths) (_dictionary_)
+  * [inheritance](#DEinheritance) (_array_)
+    * [status](#DEstatus) (_string_)
+    * [from](#DEfrom) (_string_)
+* [fields](#DEfields) (_array_)
+
+#### Value Sets
+* [name](#VSname) (_string_)
+* [namespace](#VSnamespace) (_string_)
+* [fqn](#VSfqn) (_string_)
+* [description](#VSdescription) (_string_)
+* [concepts](#VSconcepts) (_array_)
+* [url](#VSurl) (_url_)
+* [values](#VSvalues) (_array_)
+* [rules](#VSrules) (_dictionary_)
+  * [includesDescendants](#VSincludesDescendants) (_array_)
+  * [includesFromCode](#VSincludesFromCode) (_array_)
+  * [includesFromCodeSystem](#VSincludesFromCodeSystem) (_array_)
+  * [excludesDescendants](#VSexcludesDescendants) (_array_)
+
+#### Mappings
+* [name]($MAPname) (_string_)
+* [namespace]($MAPnamespace) (_string_)
+* [fqn]($MAPfqn) (_string_)
+* [targetSpec]($MAPtargetSpec) (_string_)
+* [targetItem]($MAPtargetItem) (_url_)
+* [mappings]($MAPmappings) (_dictionary_)
+  * [fieldMapping](#MAPfieldMapping) (_array_)
+  * [cardMapping](#MAPcardMapping) (_array_)
+  * [fixedValueMapping](#MAPfixedValueMapping) (_array_)
+
+***
+
+## Data Element
+
+### DEname
