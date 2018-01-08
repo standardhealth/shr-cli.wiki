@@ -1,9 +1,7 @@
-# CIMCORE Documentation
-
 ## Table of Reference
 
 #### Data Elements
-* [name](#DEname) (_string_)
+* [name](#name) (_string_)
 * [namespace](#DEnamespace) (_string_)
 * [fqn](#DEfqn) (_string_)
 * [description](#DEdescription) (_string_)
@@ -59,4 +57,42 @@
 
 ## Data Element
 
-### DEname
+#### Name
+
+The name of the element.
+
+#### Namespace
+
+The namespace to which the element belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
+
+#### FQN
+
+The full identifier of an element, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
+
+#### Description
+
+The textual description of the element.
+
+#### IsEntry
+
+The status of the element as an health record entry.
+
+#### IsAbstract
+
+The status of the element as an abstract element.
+
+#### Concepts
+
+An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object with the following fields:
+
+***
+
+## Value Sets
+
+***
+
+## Mappings
+
+**
+
+## Project Meta Data
