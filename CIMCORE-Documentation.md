@@ -1,6 +1,8 @@
 ## Table of Reference
 
-#### Data Elements
+#### [General Overview](#general-overview)
+
+#### [Data Elements](#data-element)
 * [name](#name) (_string_)
 * [namespace](#DEnamespace) (_string_)
 * [fqn](#DEfqn) (_string_)
@@ -28,7 +30,7 @@
     * [from](#DEfrom) (_string_)
 * [fields](#DEfields) (_array_)
 
-#### Value Sets
+#### [Value Sets](#value-set)
 * [name](#VSname) (_string_)
 * [namespace](#VSnamespace) (_string_)
 * [fqn](#VSfqn) (_string_)
@@ -42,7 +44,7 @@
   * [includesFromCodeSystem](#VSincludesFromCodeSystem) (_array_)
   * [excludesDescendants](#VSexcludesDescendants) (_array_)
 
-#### Mappings
+#### [Mappings](#mapping)
 * [name]($MAPname) (_string_)
 * [namespace]($MAPnamespace) (_string_)
 * [fqn]($MAPfqn) (_string_)
@@ -52,6 +54,14 @@
   * [fieldMapping](#MAPfieldMapping) (_array_)
   * [cardMapping](#MAPcardMapping) (_array_)
   * [fixedValueMapping](#MAPfixedValueMapping) (_array_)
+
+***
+
+## General Overview
+
+The SHR CIMCORE (**C**linical **I**nformation **M**odeling **Co**mputable **Re**presentation) is easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as **simple** enough to easily store model information for parsing and cross language interoperability.
+
+The architecture of it has three clinical information modeling and profile components: `DataElements`, `ValueSets`, and Profile `Mappings`, with each separate definition generated into a discrete file. These files are organized into folders on the namespace level. Additionally, there should be project level and namespace level meta data files. The structures of these files are defined below.
 
 ***
 
@@ -84,6 +94,40 @@ The status of the element as an abstract element.
 #### Concepts
 
 An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object with the following fields:
+
+* system (_uri_)
+
+  The uri of the concept code's code system. 
+
+* code (_string_)
+
+  The concept code.
+
+* display (_string_)
+
+  An optional external display name for this concept.
+
+#### Value 
+
+* valueType (_string_)
+* card (_dictionary_)
+  * min (_integer_)
+* max (_integer_)
+* history (_array_)
+
+#### Constraints 
+*  valueSet (_dictionary_)
+*  type (_dictionary_)
+*  includesType (_array_)
+*  includesCode (_array_)
+*  fixedValue (_dictionary_)
+*  subpaths (_dictionary_)
+
+#### Inheritance 
+*  status (_string_)
+*  from (_string_)
+
+#### fields (_array_)
 
 ***
 
