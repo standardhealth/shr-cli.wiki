@@ -109,11 +109,33 @@ An array of the element's corresponding concept codes. Each concept in the array
 
 #### Value 
 
+This is, in essence, what the element _is_. This generally takes the form of a `primitive`, a more advanced concept such as a `Coding` or a `CodeableConcept`, or an entirely separate element altogether (e.g. `Finding`, `ObservationComponent`, etc.)
+
+The `value` field takes the form of a dictionary object with following properties:
+
 * valueType (_string_)
+
+  An attribute for the type of the value. A value can be one of three separate types:
+  1. `IdentifiableValue`: A value that can be properly identified as a compositional element or primitive.
+  2. `ChoiceValue`: A list of individual `value` options.
+  3. `RefValue`: A reference to a preexisting value, (as opposed to a new instance).
+
+  A value of type `ChoiceValue` has a additional field `options` that is an array of `values`s.
+
+
 * card (_dictionary_)
+  The final cardinality of element after all cardinality constraints have been applied, in essence, how _many_ instances of the value are to be expected.
+
   * min (_integer_)
-* max (_integer_)
-* history (_array_)
+
+   The minimum number of instances to be expected. 
+
+  * max (_integer_)
+
+   The maximum number of instances to be expected.
+
+  * history (_array_)
+   The history of value's cardinality constraints through each of the element's base elements, tracing it from its original definition. (TBD: expand documentation on history dictionary objects in array)
 
 #### Constraints 
 *  valueSet (_dictionary_)
