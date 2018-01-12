@@ -12,18 +12,4 @@ The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**angu
 
 ***
 
-## Data Element
-
-#### `Element` or `EntryElement` (_string_)
-Element declaration.
-
-#### `Concept` (_string_)
-
-Concept encodes the data element meaning 
-
-#### `fqn` (_string_)
-
-The full identifier of an element, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
-
-#### `description` (_string_)
 
