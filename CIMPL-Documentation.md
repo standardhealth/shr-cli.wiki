@@ -3,6 +3,8 @@ _(note: this documentation is in the process of being further expanded and is an
 ## Table of Reference
 
 #### [General Overview](#general-overview)
+#### [Namespace](#namespace)
+#### [Data Element](#data-element)
 
 ***
 
@@ -37,42 +39,36 @@ Value:          CodeableConcept is MTH#C0516918
 
 ### Grammar
 Defines the grammar version.
-
 | Keywords | Example |
 |----------|---------|
 | `Grammar` | `Grammar: DataElement 4.1` |
 
 ### Declaration
 Defines the name of the namespace.
-
 | Keywords | Example |
 |----------|---------|
 | `Namespace` | `Namespace: shr.environment` |
 
 ### Description
-Provides a description of the namespace.
-
+Provides a desription of the namespace.
 | Keywords | Example |
 |----------|---------|
 | `Description` | `Description: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
 
 ### Uses
 Provides a list of the namespaces used within the current namespace.
-
 | Keywords | Example |
 |----------|---------|
 | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
 
 ### Url Shorthands
 Allows for abbreviations of long urls.
-
 | Keywords | Example |
 |----------|---------|
 | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
 
 ### External Codesystems
-Allows for abbreviations of codesystems.
-
+Allows for abbrevations of codesystems.
 | Keywords | Example |
 |----------|---------|
 | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
