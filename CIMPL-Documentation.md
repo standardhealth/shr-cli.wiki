@@ -35,6 +35,43 @@ Value:          CodeableConcept is MTH#C0516918
 
 ## Namespace
 
+### Grammar
+Defines the grammar version.
+| Keywords | Example |
+|----------|---------|
+| `Grammar` | `Grammar: DataElement 4.1` |
+
+### Declaration
+Defines the name of the namespace.
+| Keywords | Example |
+|----------|---------|
+| `Namespace` | `Namespace: shr.environment` |
+
+### Description
+Provides a desription of the namespace.
+| Keywords | Example |
+|----------|---------|
+| `Description` | `Description: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
+
+### Uses
+Provides a list of the namespaces used within the current namespace.
+| Keywords | Example |
+|----------|---------|
+| `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
+
+### Url Shorthands
+Allows for abbreviations of long urls.
+| Keywords | Example |
+|----------|---------|
+| `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
+
+### External Codesystems
+Allows for abbrevations of codesystems.
+| Keywords | Example |
+|----------|---------|
+| `Codesystem` | `Codesystem: LNC = http://loinc.org` |
+
+### Table
 | Name      | Description | Keywords   | Example |
 |-----------|-------------|------------|---------|
 | Grammar | Defines the grammar version | `Grammar` | `Grammar: DataElement 4.1` |
