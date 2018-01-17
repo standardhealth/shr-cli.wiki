@@ -2,9 +2,9 @@ _(note: this documentation is in the process of being further expanded and is an
 
 ## Table of Reference
 
-#### [General Overview](#general-overview)
-#### [Namespace](#namespace)
-#### [Data Element](#data-element)
+#### [Overview](#general-overview)
+#### [Namespaces](#namespace)
+#### [Data Elements](#data-element)
 
 ***
 
