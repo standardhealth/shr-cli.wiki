@@ -47,15 +47,15 @@ _(note: this documentation is in the process of being further expanded and is an
   * [excludesDescendants](#excludesDescendants-array) (_array_)
 
 #### [Mappings](#mapping)
-* [name]($MAPname) (_string_)
-* [namespace]($MAPnamespace) (_string_)
-* [fqn]($MAPfqn) (_string_)
-* [targetSpec]($MAPtargetSpec) (_string_)
-* [targetItem]($MAPtargetItem) (_url_)
-* [mappings]($MAPmappings) (_dictionary_)
-  * [fieldMapping](#MAPfieldMapping) (_array_)
-  * [cardMapping](#MAPcardMapping) (_array_)
-  * [fixedValueMapping](#MAPfixedValueMapping) (_array_)
+* [name]($name-string-2) (_string_)
+* [namespace]($namespace-string-2) (_string_)
+* [fqn]($fqn-string-2) (_string_)
+* [targetSpec]($targetSpec-string) (_string_)
+* [targetItem]($targetItem-string) (_string_)
+* [mappings]($mappings-dictionary) (_dictionary_)
+  * [fieldMapping](#fieldMapping-array) (_array_)
+  * [cardMapping](#cardMapping-array) (_array_)
+  * [fixedValueMapping](#fixedValueMapping-array) (_array_)
 
 ***
 
@@ -586,31 +586,60 @@ _Example:_
     ]
   ```
 
-
-
-
-* [rules](#rules-dictionary) (_dictionary_)
-  * [includesDescendants](#includesDescendants-array) (_array_)
-  * [includesFromCode](#includesFromCode-array) (_array_)
-  * [includesFromCodeSystem](#includesFromCodeSystem-array) (_array_)
-  * [excludesDescendants](#excludesDescendants-array) (_array_)
-
-
 ***
 
 ## Mappings
 
-#### Name
+#### Name (_string_)
 
 The name of the element being mapped.
 
-#### Namespace
+_Example:_
+```
+  "name": "AdverseEvent"
+```
+
+#### Namespace (_string_)
 
 The namespace to which the element and mapping belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
 
-#### FQN
+_Example:_
+```
+  "namespace": "shr.adverse"
+```
+
+#### FQN (_string_)
 
 The full identifier of the element being mapped, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
+
+_Example:_
+```
+  "fqn": "shr.adverse.AdverseEvent"
+```
+
+#### Target Spec (_string_)
+
+The version of the specification resources to which the element is being mapped, (e.g. FHIR).
+
+_Example:_
+```
+  "targetSpec": "FHIR_STU_3"
+```
+
+#### Target Item (_string_)
+
+The specific item of the resource to which the element is being mapped, (e.g. FHIR).
+
+_Example:_
+```
+  "targetSpec": "FHIR_STU_3"
+```
+
+
+* [mappings]($MAPmappings) (_dictionary_)
+  * [fieldMapping](#MAPfieldMapping) (_array_)
+  * [cardMapping](#MAPcardMapping) (_array_)
+  * [fixedValueMapping](#MAPfixedValueMapping) (_array_)
 
 
 ***
