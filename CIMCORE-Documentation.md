@@ -209,7 +209,7 @@ The `value` field takes the form of a dictionary object with following propertie
     
     Additionally, each constraint contains `lastModifiedBy` information detailing where in the element's hierarchy the constraint was latest defined or modified, identified in the form of a fully qualified name (FQN).
 
-    _Example:_
+    _Structure Example:_
     ```
       "constraints": {
         "valueSet": {
@@ -231,6 +231,7 @@ The `value` field takes the form of a dictionary object with following propertie
           ...
         }, 
     ```
+    _(see below for individual type examples)_
 
     1. ###### `valueSet` (_dictionary_)
         A constraint that fixes a value to be from a specific value set, with different levels of requirement. The value set constraint object has the following fields:
@@ -375,6 +376,18 @@ The `value` field takes the form of a dictionary object with following propertie
 #### `fields` (_array_)
 Fields is an array of object properties on the element, both defined at the element level and inherited from parents. 
 These are identical in form to [value](#value-dictionary).
+
+_Example:_
+```
+   "fields": [
+     {
+       "fqn": "shr.finding.Finding",
+       "valueType": "RefValue",
+       ...
+     }, 
+     ...
+   ]
+```
 
 ***
 
