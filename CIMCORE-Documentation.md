@@ -397,22 +397,61 @@ _Example:_
 
 The name of the value set.
 
+_Example:_
+```
+  "name": "BrcaReceptorStatusVS"
+```
+
 #### `namespace` (_string_)
 
 The namespace to which the value set belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
+
+_Example:_
+```
+  "namespace": "shr.oncology"
+```
 
 #### `fqn` (_string_)
 
 The full identifier of a value set, as a combination of its name and namespace, e.g. `shr.oncology.BrcaReceptorStatusVS`. 
 
+_Example:_
+```
+  "fqn": "shr.oncology.BrcaReceptorStatusVS"
+```
+
 #### `description` (_string_)
 
 The textual description of the value set.
+
+_Example:_
+```
+  "description": "Classification of receptor status in breast cancer."
+```
 
 #### `concepts` (_array_)
 
 An array of the element's corresponding concept codes. Each concept in the array is represented by a dictionary object identical in form to [DataElement's concepts](#concepts-array)
 
+_Example:_
+```
+  "concepts": [
+    {
+      "system": "http://ncimeta.nci.nih.gov",
+      "code": "C0925205",
+      "display": "Anatomical laterality"
+    }
+  ]
+```
+
+#### `url` (_url_)
+
+The URI Location of the value set.
+
+_Example:_
+```
+  "url": "http://standardhealthrecord.org/shr/oncology/vs/#BrcaReceptorStatusVS"
+```
 
 ***
 
