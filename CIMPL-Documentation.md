@@ -37,84 +37,159 @@ Value:          CodeableConcept is MTH#C0516918
 
 ## Namespace
 
-### Grammar
+#### Grammar
 Defines the grammar version.
 
 | Keywords | Example |
 |----------|---------|
 | `Grammar` | `Grammar: DataElement 4.1` |
 
-### Declaration
+#### Declaration
 Defines the name of the namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Namespace` | `Namespace: shr.environment` |
 
-### Description
+#### Description
 Provides a desription of the namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Description` | `Description: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
 
-### Uses
+#### Uses
 Provides a list of the namespaces used within the current namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
 
-### Url Shorthands
+#### Url Shorthands
 Allows for abbreviations of long urls.
 
 | Keywords | Example |
 |----------|---------|
 | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
 
-### External Codesystems
+#### External Codesystems
 Allows for abbrevations of codesystems.
 
 | Keywords | Example |
 |----------|---------|
 | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
 
-### Table
-| Name      | Description | Keywords   | Example |
-|-----------|-------------|------------|---------|
-| Grammar | Defines the grammar version | `Grammar` | `Grammar: DataElement 4.1` |
-| Namespace | Defines the name of the namespace | `Namespace` | `Namespace: shr.environment` |
-| Description | Provides a desription of the namespace | `Description` | `Descriptiotn: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
-| Uses | Provides a list of the namespaces used within the current namespace | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
-| Url Shorthands | Allows for abbreviations of long urls | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
-| External Codesystems | Allows for abbrevations of codesystems | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
-
 ## Data Element
 
-#### Required
+### Required
 
-| Name      | Description | Keywords   | Example |
-|-----------|-------------|------------|---------|
-| Declaration | The name of the element | `Element` or `EntryElement` | `EntryElement: FinancialSituation` |
-| Concept Code | Provides the concept code for the element | `Concept` | `Concept: MTH#C0516918` |
-| Inheritance | Provides the parent element from which the properties are inherited | `Based on` | `Based on: Panel` |
-| Description | The textual description of the element | `Description` | `Description: "Measures of the ability of the..."` |
+#### Declaration
+The name of the element.
 
-#### Fields
+| Keywords | Example |
+|----------|---------|
+| `Element` | `Element: Observation` |
+| `EntryElement` | `EntryElement: FinancialSituation` |
 
-| Name      | Description | Keywords   | Example |
-|-----------|-------------|------------|---------|
-| Value | Defines what the element is | `Value` | `Value: CodeableConcept from QualitativeLikelihoodVS` |
-| Field | Object properties on the element | | `0..1  Annual Income` |
-| Inherited Field | Object properties on the element inherited from the parent or other elements |  | `PanelCode is LNC#83335-0` |
+#### Concept Code
+Provides the concept code for the element.
 
-#### Constraints
-| Constraint | Description | Keywords | Example |
-|------------|-------------|----------|---------|
-| None | A field without constraints | `or` | `Value: unsignedInt or positiveInt`<br>`0..1 GeopoliticalLocation`<br>`CodeableConcept`|
-| Includes Code | Specifies specific codes to be included in the value | `includes` | `ProblemCategory includes #adverse_reaction` |
-| Type | Further defines a value to be a more specific type of the value | `is type` | `Quantity is type DollarAmount` |
-| Includes Type | Specifies the specific quantity of particular types of objects within the value | `includes` | `includes 0..1	PhysicalActivityLevel` |
-| Cardinal | How many instances of the value are to be expected |  | `0..* LanguageUsed`<br>`1..2 GovernmentIssuedID` |
-| Fixed Value | Fixes the value to a specifc code or boolean value | `is` | `ObservationCode is LNC#82810-3` |
-| Value Set | Fixes a value to be from a specific value set, with different levels of requirement | `must be, should be, could be, from, if covered` | `Substance from SubstanceOfAbuseVS`<br>`from VS if covered`<br>`X should be from VS`<br>`X could be from VS` |
+| Keywords | Example |
+|----------|---------|
+| `Concept` | `Concept: MTH#C0516918` |
+
+#### Inheritance
+Provides the parent element from which the properties are inherited.
+
+| Keywords | Example |
+|----------|---------|
+| `Based on` | `Based on: Panel` |
+
+#### Description
+The textual description of the element.
+
+| Keywords | Example |
+|----------|---------|
+ `Description` | `Description: "Measures of the ability of the..."` |
+
+### Fields
+
+#### Value
+Defines what the element is.
+
+| Keywords | Example |
+|----------|---------|
+| `Value` | `Value: CodeableConcept from QualitativeLikelihoodVS` |
+
+#### Field
+Object properties on the element.
+
+| Keywords | Example |
+|----------|---------|
+| `0..1  Annual Income` |
+
+#### Inherited Field
+Object properties on the element inherited from the parent or other elements.
+
+| Keywords | Example |
+|----------|---------|
+| `PanelCode is LNC#83335-0` |
+
+### Field Constraints
+
+#### No Constraint
+A field without constraints.
+
+| Keywords | Example |
+|----------|---------|
+|| `0..1 GeopoliticalLocation` |
+|| `CodeableConcept` |
+| `or` | `Value: unsignedInt or positiveInt` |
+
+#### Includes Code
+Specifies specific codes to be included in the value.
+
+| Keywords | Example |
+|----------|---------|
+| `includes` | `ProblemCategory includes #adverse_reaction` |
+| `includes` | `Category includes LNC#54511-1 "Behavior"` |
+
+#### Type
+Further defines a value to be a more specific type of the value.
+
+| Keywords | Example |
+|----------|---------|
+| `is type` | `Quantity is type DollarAmount` |
+
+#### Includes Type
+Specifies the specific quantity of particular types of objects within the value.
+
+| Keywords | Example |
+|----------|---------|
+| `includes` | `includes 0..1	PhysicalActivityLevel` |
+
+#### Cardinal
+How many instances of the value are to be expected.
+
+| Keywords | Example |
+|----------|---------|
+|| `0..* LanguageUsed` |
+|| `1..2 GovernmentIssuedID` |
+
+#### Fixed Type
+Fixes the value to a specifc code or boolean value.
+
+| Keywords | Example |
+|----------|---------|
+| `is` | `ObservationCode is LNC#82810-3` |
+
+#### Value Set
+Fixes a value to be from a specific value set, with different levels of requirement.
+
+| Keywords | Example |
+|----------|---------|
+| `from` | | `Substance from SubstanceOfAbuseVS` |
+| `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` |
+| `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` |
+| `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` |
+| `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` |
