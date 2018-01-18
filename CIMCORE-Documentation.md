@@ -11,7 +11,7 @@ _(note: this documentation is in the process of being further expanded and is an
 * [description](#description-string) (_string_)
 * [isEntry](#isentry-boolean) (_boolean_)
 * [isAbstract](#isabstract-boolean) (_boolean_)
-* [basedOn](#basedon-string) (_string[]_)
+* [basedOn](#basedon-string) (_array_)
 * [hierarchy](#hierarchy-array) (_array_)
 * [concepts](#concepts-array) (_array_)
 * [value](#value-dictionary) (_dictionary_)
@@ -27,7 +27,7 @@ _(note: this documentation is in the process of being further expanded and is an
     * [includesCode](#includescode-array) (_array_)
     * [fixedValue](#fixedvalue-dictionary) (_dictionary_)
     * [subpaths](#subpaths-dictionary) (_dictionary_)
-  * [inheritance](#inheritance-array) (_array_)
+  * [inheritance](#inheritance-array) (_dictionary_)
     * [status](#status-string) (_string_)
     * [from](#from-string) (_string_)
 * [fields](#fields-array) (_array_)
@@ -73,25 +73,55 @@ The architecture of it has three clinical information modeling and profile compo
 
 The name of the element.
 
+_Example:_
+```
+  "name": "DiseaseProgression"
+```
+
 #### `namespace` (_string_)
 
 The namespace to which the element belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
+
+_Example:_
+```
+  "namespace": "shr.condition"
+```
 
 #### `fqn` (_string_)
 
 The full identifier of an element, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
 
+_Example:_
+```
+  "fqn": "shr.condition.DiseaseProgression"
+```
+
 #### `description` (_string_)
 
 The textual description of the element.
+
+_Example:_
+```
+  "description": "A finding related to the current trend of a disease. This concept is most often used for chronic and incurable diseases where the status and trendline of the disease is an important determinant of therapy and prognosis. The specific disorder being evaluated must be cited in the AssessmentFocus as a reference to a Condition."
+```
 
 #### `isEntry` (_boolean_)
 
 The status of the element as an health record entry.
 
+_Example:_
+```
+  "isEntry": true
+```
+
 #### `isAbstract` (_boolean_)
 
 The status of the element as an abstract element.
+
+_Example:_
+```
+  "isAbstract": false,
+```
 
 #### `concepts` (_array_)
 
@@ -109,6 +139,19 @@ An array of the element's corresponding concept codes. Each concept in the array
 
   An optional external display name for this concept.
 
+_Example:_
+
+```
+  "concepts": [
+    {
+      "system": "http://ncimeta.nci.nih.gov",
+      "code": "C0421176",
+      "display": "Progression"
+    }
+  ]
+```
+
+
 #### `value` (_dictionary_)
 
 This is, in essence, what the element _is_. This generally takes the form of a `primitive`, a more advanced concept such as a `Coding` or a `CodeableConcept`, or an entirely separate element altogether (e.g. `Finding`, `ObservationComponent`, etc.)
@@ -123,6 +166,11 @@ The `value` field takes the form of a dictionary object with following propertie
   3. `RefValue`: A reference to a preexisting value, (as opposed to a new instance).
 
   A value of type `ChoiceValue` has a additional field `options` that is an array of `values`s.
+  
+  _Example:_
+  ```
+    "valueType": "IdentifiableValue"
+  ```
 
 
 * ##### `card` (_dictionary_)
@@ -139,6 +187,21 @@ The `value` field takes the form of a dictionary object with following propertie
   * ###### `history` (_array_)
    The history of value's cardinality constraints through each of the element's base elements, tracing it from its original definition. (TBD: expand documentation on history dictionary objects in array)
 
+  _Example:_
+  ```
+    "card": {
+      "min": 1,
+      "max": 1,
+      "history": [
+        {
+          "source": "shr.finding.Observation",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+  ```
+
 * ##### `constraints` 
     The collection of constraints applied to the value and its subfields (see: [subpaths](#subpaths) for the subfield constraints). This includes both constraints defined on the element level, and constraints inherited from the element's base elements. 
     
@@ -154,24 +217,69 @@ The `value` field takes the form of a dictionary object with following propertie
             3. `PREFERRED`
             4. `EXAMPLE`
         * `lastModifiedBy`
+
+        _Example:_
+         ```
+             "valueSet": {
+               "uri": "http://standardhealthrecord.org/shr/condition/vs/#ProgressionVS",
+               "bindingStrength": "REQUIRED",
+               "lastModifiedBy": "shr.condition.DiseaseProgression"
+             }
+         ```
     2. ###### `type` (_dictionary_)
         A constraint that further defines a value to be a more specific _type_ of the value, for example `Animal is type Dog`. (This is akin to casting to a subclass). The type constraint object has the following fields:
         * `fqn`: The fully qualified name that identifies the specific target type, e.g. `shr.finding.QuestionAnswer`.
         * `onValue`: A boolean that determines whether the value object itself is being constrained, or if the _value object's value_ is receiving the constraint. (TBD: refine documentation that explains `onValue`)
         * `lastModifiedBy`
+
+        _Example:_
+         ```
+             "type": {
+               "fqn": "shr.condition.Condition",
+               "onValue": false,
+               "lastModifiedBy": "shr.condition.DiseaseProgression"
+             }
+         ```
+
     3. ###### `includesType` (_array_)
         For a value that is a list of objects, this constraint specifies the specific quantity of particular types of objects within the value. The `includesType` field is an array that contains constraint objects of the following form:
         * `fqn`: The fully qualified name that identifies the included type, e.g. `shr.finding.QuestionAnswer`.
         * `card`: The final quantity of the included type of object, in essence, how _many_ instances of the object are to be expected. Contains a range of minimum and maximum expected quantity. 
            * `min`
            * `max`
-        * `isOnValue`: (TBD: this may be taken out of CIMCORE, documentation will be shortly updated to reflect decision)
+        * `onValue`: (TBD: this may be taken out of CIMCORE, documentation will be shortly updated to reflect decision)
         * `lastModifiedBy`
+
+        _Example:_
+         ```
+           "includesType": [
+             {
+               "fqn": "shr.behavior.FrequencyOfUse",
+               "card": {
+                 "min": 0,
+                 "max": 1
+               },
+               "onValue": false,
+               "lastModifiedBy": "shr.behavior.SubstanceUse"
+            },
+         ```
+
     4.  ###### `includesCode` (_array_)
         A constraint that specifies specific codes to be included in the value. The `includesCode` field is an array that contains constraint objects of the following form:
         * `system`: See [system](######system)
         * `code`: See [code](######code)
         * `lastModifiedBy`
+
+        _Example:_
+         ```
+            "includesCode": [
+              {
+                "system": "http://loinc.org",
+                "code": "54511-1",
+                "lastModifiedBy": "shr.behavior.BehavioralFinding"
+              }
+         ```
+
     5. ###### `fixedValue` (_dictionary_)
         A constraint that fixes the value to a specifc `code` or `boolean` value. The fixed value constraint object takes the following form: 
         * `type`: The type of the fixed value, either `code` or `boolean` (TBD: potentially expanding to other primitives, confirm for documentation) 
@@ -181,6 +289,18 @@ The `value` field takes the form of a dictionary object with following propertie
            * `system`: See [system](######system)
            * `code`: See [code](######code)
         * `lastModifiedBy`
+
+        _Example:_
+         ```
+            "fixedValue": {
+              "type": "code",
+              "value": {
+                "system": "http://ncimeta.nci.nih.gov",
+                "code": "C1963761"
+              },
+              "lastModifiedBy": "shr.adverse.NoAdverseEvent"
+            }
+         ```
 
     6. ###### `subpaths` (_dictionary_)
         To represent constraints on _subfields_ of values, e.g. (ObservationComponent.RouteIntoBody.CodeableConcept is MTH#C1522726), CIMCORE structures the constraints layer by layer with respective to each level of access. 
@@ -221,6 +341,13 @@ The `value` field takes the form of a dictionary object with following propertie
     *  ##### `from` (_string_)
         Identifies the original definer of the value by [fully qualified name](#fqn-string)
 
+    _Example:_
+    ```
+       "inheritance": {
+         "status": "overridden",
+         "from": "shr.finding.Observation"
+       }
+    ```
 #### `fields` (_array_)
 Fields is an array of object properties on the element, both defined at the element level and inherited from parents. 
 These are identical in form to [value](#value-dictionary).
