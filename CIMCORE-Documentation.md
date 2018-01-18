@@ -11,7 +11,7 @@ _(note: this documentation is in the process of being further expanded and is an
 * [description](#description-string) (_string_)
 * [isEntry](#isentry-boolean) (_boolean_)
 * [isAbstract](#isabstract-boolean) (_boolean_)
-* [basedOn](#basedon-string) (_string_)
+* [basedOn](#basedon-string) (_string[]_)
 * [hierarchy](#hierarchy-array) (_array_)
 * [concepts](#concepts-array) (_array_)
 * [value](#value-dictionary) (_dictionary_)
