@@ -453,8 +453,7 @@ _Example:_
   "url": "http://standardhealthrecord.org/shr/oncology/vs/#BrcaReceptorStatusVS"
 ```
 
-
-#### `values` (_url_)
+#### `values` (_array_)
 
 The values defined to be in the value set. These can either be custom newly created codes, or codes from existing code systems.
 
@@ -480,6 +479,37 @@ _Example:_
     }
   ]
 ```
+
+#### `rules` (_url_)
+
+The set of rules defining inclusion and exclusion relation with external code systems, codes, and descendants.
+
+_Example:_
+```
+  "rules": {
+    "includesDescendants": [
+      ...
+    ]
+    "includesFromCode": [
+      ...
+    ]
+    "includesFromCodeSystem": [
+       ...
+    ],
+
+```
+
+* ##### `includesDescendants` (_array_)
+* ##### `includesFromCode` (_array_)
+* ##### `includesFromCodeSystem` (_array_)
+* ##### `excludesDescendants` (_array_)
+
+* [rules](#rules-dictionary) (_dictionary_)
+  * [includesDescendants](#includesDescendants-array) (_array_)
+  * [includesFromCode](#includesFromCode-array) (_array_)
+  * [includesFromCodeSystem](#includesFromCodeSystem-array) (_array_)
+  * [excludesDescendants](#excludesDescendants-array) (_array_)
+
 
 ***
 
