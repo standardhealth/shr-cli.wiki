@@ -5,7 +5,7 @@ _(note: this documentation is in the process of being further expanded and is an
 #### [1. General Overview](#general-overview)
 #### [2. Namespace](#namespace)
 * [2.1 Grammar](#grammar)
-* [2.2 Declaration](#declaration)
+* [2.2 Declaration](#declaration-1)
 #### [3. Data Element](#data-element)
 
 ***
