@@ -47,12 +47,12 @@ _(note: this documentation is in the process of being further expanded and is an
   * [excludesDescendants](#excludesDescendants-array) (_array_)
 
 #### [Mappings](#mapping)
-* [name]($name-string-2) (_string_)
-* [namespace]($namespace-string-2) (_string_)
-* [fqn]($fqn-string-2) (_string_)
-* [targetSpec]($targetSpec-string) (_string_)
-* [targetItem]($targetItem-string) (_string_)
-* [mappings]($mappings-dictionary) (_dictionary_)
+* [name](#name-string-2) (_string_)
+* [namespace](#namespace-string-2) (_string_)
+* [fqn](#fqn-string-2) (_string_)
+* [targetSpec](#targetSpec-string) (_string_)
+* [targetItem](#targetItem-string) (_string_)
+* [mappings](#mappings-dictionary) (_dictionary_)
   * [fieldMapping](#fieldMapping-array) (_array_)
   * [cardMapping](#cardMapping-array) (_array_)
   * [fixedValueMapping](#fixedValueMapping-array) (_array_)
@@ -635,12 +635,84 @@ _Example:_
   "targetSpec": "FHIR_STU_3"
 ```
 
+#### Mappings (_dictionary_)
 
-* [mappings]($MAPmappings) (_dictionary_)
-  * [fieldMapping](#MAPfieldMapping) (_array_)
-  * [cardMapping](#MAPcardMapping) (_array_)
-  * [fixedValueMapping](#MAPfixedValueMapping) (_array_)
+The mappings rules for the element onto the resources. 
 
+_Example:_
+```
+  "mappings": {
+    "fieldMapping": [
+       ...
+    ],
+    "cardMapping: [
+       ...
+    ],
+    "fixedValueMapping": [
+       ...
+    ]
+```
+
+* ##### `fieldMapping` (_array_)
+  A mapping rule to map a field to a specific resource.
+
+  * ###### `target` (_string_)
+    The target resource.
+  * ###### `sourcePath` (_array_)
+    The hierarchical path of the field being mapped (i.e. an expansion of the 'dot structure').
+
+  _Example:_
+  ```
+    "fieldMapping": [
+      {
+        "target": "subject",
+        "sourcePath": [
+          "shr.base.Subject"
+        ]
+      }
+    ]
+  ```
+
+* ##### `cardMapping` (_array_)
+  A mapping rule to map a resource to a specific cardinality.
+
+  * ###### `target` (_string_)
+    The target resource.
+
+  * ###### `cardinality` (_dictionary_)
+    The fixed cardinality
+
+  _Example:_
+  ```
+    "cardMapping": [
+      {
+        "target": "notDone",
+        "cardinality": {
+          "min": 0,
+          "max": 0
+        }
+      }
+    ]
+  ```
+
+* ##### `fixedValueMapping` (_array_)
+  A mapping rule to map a resource to a specific fixed value.
+
+  * ###### `target` (_string_)
+    The target resource.
+
+  * ###### `fixedValue` (_string_)
+    The specific value or code to which the resource is mapped.
+
+  _Example:_
+  ```
+    "fixedValueMapping": [
+      {
+        "target": "related.type",
+        "fixedValue": "#has-member"
+      }
+    ]
+  ```
 
 ***
 
