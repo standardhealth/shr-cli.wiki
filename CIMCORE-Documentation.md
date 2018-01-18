@@ -208,6 +208,30 @@ The `value` field takes the form of a dictionary object with following propertie
     The structure of the `constraints` field divides the constraints into _types_ of constraint. Each type of constraint is either a single value in the form of a dictionary object, or it is an array of multiple dictionary objects, as defined below. 
     
     Additionally, each constraint contains `lastModifiedBy` information detailing where in the element's hierarchy the constraint was latest defined or modified, identified in the form of a fully qualified name (FQN).
+
+    _Example:_
+    ```
+      "constraints": {
+        "valueSet": {
+          ...
+        }, 
+        "type": {
+          ...
+          }, 
+        "includesType": [
+          ...
+        ], 
+        "includesCode": [
+          ...
+        ], 
+        "fixedValue": {
+          ...
+        }, 
+        "subpaths": {
+          ...
+        }, 
+    ```
+
     1. ###### `valueSet` (_dictionary_)
         A constraint that fixes a value to be from a specific value set, with different levels of requirement. The value set constraint object has the following fields:
         * `uri`: The uri reference of the value set. 
