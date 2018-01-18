@@ -2,11 +2,32 @@ _(note: this documentation is in the process of being further expanded and is an
 
 ## Table of Reference
 
-#### [1. General Overview](#general-overview)
-#### [2. Namespace](#namespace)
+#### [1 General Overview](#general-overview)
+#### [2 Namespace](#namespace)
 * [2.1 Grammar](#grammar)
-* [2.2 Declaration](#declaration-1)
+* [2.2 Declaration](#declaration)
+* [2.3 Description](#description)
+* [2.4 Uses](#uses)
+* [2.5 Url Shorthands](#url-shorthands)
+* [2.6 Codesystems](#codesystems)
 #### [3. Data Element](#data-element)
+* [3.1 Required](#required)
+  * [3.1.1 Declaration](#declaration-1)
+  * [3.1.2 Concept Code](#concept-code)
+  * [3.1.3 Inheritance](#inheritance)
+  * [3.1.4 Description](#description-1)
+* [3.2 Fields](#fields)
+  * [3.2.1 Value](#value)
+  * [3.2.2 Field](#field)
+  * [3.2.3 Inherited Field](#inherited-field)
+* [3.3 Field Constraints](#field-constraints)
+  * [3.3.1 No Constraint](#no-constraint)
+  * [3.3.2 Includes Code](#includes-code)
+  * [3.3.3 Type](#type)
+  * [3.3.1 Includes Type](includes-type)
+  * [3.3.2 Cardinal](#cardinal)
+  * [3.3.3 Fixed Type](#fixed-type)
+  * [3.3.3 Value Set](#value-set)
 
 ***
 
