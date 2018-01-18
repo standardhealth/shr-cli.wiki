@@ -391,7 +391,7 @@ _Example:_
 
 ***
 
-## Value Sets
+## Value Set
 
 #### `name` (_string_)
 
