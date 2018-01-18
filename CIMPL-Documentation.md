@@ -24,7 +24,7 @@ _(note: this documentation is in the process of being further expanded and is an
   * [3.3.1 No Constraint](#no-constraint)
   * [3.3.2 Includes Code](#includes-code)
   * [3.3.3 Type](#type)
-  * [3.3.1 Includes Type](includes-type)
+  * [3.3.1 Includes Type](#includes-type)
   * [3.3.2 Cardinal](#cardinal)
   * [3.3.3 Fixed Type](#fixed-type)
   * [3.3.3 Value Set](#value-set)
