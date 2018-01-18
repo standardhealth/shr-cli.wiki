@@ -38,13 +38,13 @@ _(note: this documentation is in the process of being further expanded and is an
 * [fqn](#fqn-string-1) (_string_)
 * [description](#description-string-1) (_string_)
 * [concepts](#concepts-1) (_array_)
-* [url](#VSurl) (_url_)
-* [values](#VSvalues) (_array_)
-* [rules](#VSrules) (_dictionary_)
-  * [includesDescendants](#VSincludesDescendants) (_array_)
-  * [includesFromCode](#VSincludesFromCode) (_array_)
-  * [includesFromCodeSystem](#VSincludesFromCodeSystem) (_array_)
-  * [excludesDescendants](#VSexcludesDescendants) (_array_)
+* [url](#url-url) (_url_)
+* [values](#values-array) (_array_)
+* [rules](#rules-dictionary) (_dictionary_)
+  * [includesDescendants](#includesDescendants-array) (_array_)
+  * [includesFromCode](#includesFromCode-array) (_array_)
+  * [includesFromCodeSystem](#includesFromCodeSystem-array) (_array_)
+  * [excludesDescendants](#excludesDescendants-array) (_array_)
 
 #### [Mappings](#mapping)
 * [name]($MAPname) (_string_)
@@ -451,6 +451,34 @@ The URI Location of the value set.
 _Example:_
 ```
   "url": "http://standardhealthrecord.org/shr/oncology/vs/#BrcaReceptorStatusVS"
+```
+
+
+#### `values` (_url_)
+
+The values defined to be in the value set. These can either be custom newly created codes, or codes from existing code systems.
+
+* ##### `system` (_string_)
+  The code system to which the value belongs.
+* ##### `code` (_string_)
+  The code itself (either an existing code from an existing code system, or a custom defined one)
+* ##### `description` (_string_)
+  The description of the code.
+
+_Example:_
+```
+  "values": [
+    {
+      "system": "http://standardhealthrecord.org/shr/base/cs/#ProposedStatusCS",
+      "code": "proposed",
+      "description": "The proposal has been proposed, but not accepted or rejected."
+    },
+    {
+      "system": "http://ncimeta.nci.nih.gov",
+      "code": "C1519275",
+      "description": "Severe Adverse Event. Daily activity is markedly reduced; some assistance usually required; medical intervention/therapy required, hospitalization or hospice care possible."
+    }
+  ]
 ```
 
 ***
