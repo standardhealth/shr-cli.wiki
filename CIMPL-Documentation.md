@@ -2,9 +2,11 @@ _(note: this documentation is in the process of being further expanded and is an
 
 ## Table of Reference
 
-#### [Overview](#general-overview)
-#### [Namespaces](#namespace)
-#### [Data Elements](#data-element)
+#### [1. General Overview](#general-overview)
+#### [2. Namespace](#namespace)
+* [2.1 Grammar](#grammar)
+* [2.2 Declaration](#declaration)
+#### [3. Data Element](#data-element)
 
 ***
 
@@ -126,14 +128,14 @@ Object properties on the element.
 
 | Keywords | Example |
 |----------|---------|
-| `0..1  Annual Income` |
+|| `0..1  Annual Income` |
 
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
 
 | Keywords | Example |
 |----------|---------|
-| `PanelCode is LNC#83335-0` |
+|| `PanelCode is LNC#83335-0` |
 
 ### Field Constraints
 
