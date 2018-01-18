@@ -20,7 +20,7 @@ _(note: this documentation is in the process of being further expanded and is an
   	* [min](#min-integer) (_integer_)
 	* [max](#max-integer) (_integer_)
 	* [history](#history-array) (_array_)
-  * [constraints](#constraints-array) (_array_)
+  * [constraints](#constraints-dictionary) (_dictionary_)
     * [valueSet](#valueset-dictionary) (_dictionary_)
     * [type](#type-dictionary) (_dictionary_)
     * [includesType](#includestype-array) (_array_)
@@ -202,7 +202,7 @@ The `value` field takes the form of a dictionary object with following propertie
     },
   ```
 
-* ##### `constraints` 
+* ##### `constraints` (_dictionary_)
     The collection of constraints applied to the value and its subfields (see: [subpaths](#subpaths) for the subfield constraints). This includes both constraints defined on the element level, and constraints inherited from the element's base elements. 
     
     The structure of the `constraints` field divides the constraints into _types_ of constraint. Each type of constraint is either a single value in the form of a dictionary object, or it is an array of multiple dictionary objects, as defined below. 
