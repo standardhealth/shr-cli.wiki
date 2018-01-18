@@ -500,9 +500,94 @@ _Example:_
 ```
 
 * ##### `includesDescendants` (_array_)
+  
+  The rule which defines which descendants are to be included in the value set:
+
+  * ###### `system` (_string_)
+  The code system to which the descendant belongs.
+  * ###### `code` (_string_)
+  The code of the descendant.
+  * ###### `description` (_string_)
+  The description of the descendent.
+
+  _Example:_
+  ```
+    "includesDescendants": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "64572001",
+        "description": "disease"
+      }
+    ]
+  ```
+
 * ##### `includesFromCode` (_array_)
+
+  The rule which defines values from which codes are to be included in the value set:
+
+  * ###### `system` (_string_)
+  The code system to which the code belongs.
+  * ###### `code` (_string_)
+  The code itself.
+  * ###### `description` (_string_)
+  The description of the code.
+
+  _Example:_
+  ```
+    "includesFromCode": [
+      {
+        "system": "https://evs.nci.nih.gov/ftp1/CDISC/SDTM/",
+        "code": "C99074",
+        "description": "CDISC SDTM Directionality Terminology"
+      }
+    ]
+  ```
+
 * ##### `includesFromCodeSystem` (_array_)
+
+  The rule which defines values from which code systems are to be included in the value set:
+
+  * ###### `system` (_string_)
+  The code system itself.
+  _Example:_
+  ```
+    "includesFromCodeSystem": [
+      {
+        "system": "http://loinc.org"
+      },
+      {
+        "system": "http://ncimeta.nci.nih.gov"
+      },
+      {
+        "system": "http://snomed.info/sct"
+      }
+    ]
+  ```
+
 * ##### `excludesDescendants` (_array_)
+  
+  The rule which defines which descendants are to be included in the value set:
+
+  * ###### `system` (_string_)
+  The code system to which the descendant belongs.
+  * ###### `code` (_string_)
+  The code of the descendant.
+  * ###### `description` (_string_)
+  The description of the descendent.
+
+  _Example:_
+  ```
+    "excludesDescendants": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "66091009",
+        "description": "Congenital Disease"
+      }
+    ]
+  ```
+
+
+
 
 * [rules](#rules-dictionary) (_dictionary_)
   * [includesDescendants](#includesDescendants-array) (_array_)
