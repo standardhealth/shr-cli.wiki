@@ -28,6 +28,10 @@ _(note: this documentation is in the process of being further expanded and is an
   * [3.3.2 Cardinal](#cardinal)
   * [3.3.3 Fixed Type](#fixed-type)
   * [3.3.3 Value Set](#value-set)
+#### [4. Mappings](#mappings-1)
+* [4.1 Sample Mapping](#sample-mapping-1)
+* [4.1 Element Mapping](#element-mapping-1)
+* [4.2 Field Mapping](#field-mapping-1)
 
 ***
 
@@ -37,8 +41,7 @@ The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**angu
 
 ***
 
-## Sample
-Below is a sample namespace with a single data element.
+## Sample Namespace and Data Element
 ```
 Grammar:        DataElement 4.1
 Namespace:      shr.environment
@@ -216,3 +219,32 @@ Fixes a value to be from a specific value set, with different levels of requirem
 | `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` |
 | `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` |
 | `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` |
+
+***
+
+## Mappings
+By default, new elements will appear as FHIR extensions unless the element is mapped to an existing FHIR element. These mapping allow for simpler slicing and fixed values.
+
+### Sample Mapping
+
+```
+Grammar:	Map 5.0
+Namespace:	shr.allergy
+Target:		FHIR_STU_3
+
+
+AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance:
+    Informant maps to asserter
+    Author maps to recorder
+    Value maps to code
+    ClinicalStatus maps to clinicalStatus
+    Entry.CreationTime maps to assertedDate
+    Subject maps to patient
+    Type maps to type
+```
+
+### Element Mapping
+
+
+
+### Field Mapping
