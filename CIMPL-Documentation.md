@@ -30,8 +30,19 @@ _(note: this documentation is in the process of being further expanded and is an
   * [3.3.3 Value Set](#value-set)
 #### [4. Mappings](#mappings)
 * [4.1 Sample Mapping](#sample-mapping)
-* [4.1 Element Mapping](#element-mapping)
-* [4.2 Field Mapping](#field-mapping)
+* [4.2 Grammar](#grammar-1)
+* [4.3 Namespace](#namespace-1)
+* [4.4 Element Mapping](#element-mapping)
+* [4.5 Field Mapping](#field-mapping)
+#### [5. Value Sets](#value-sets)
+* [5.1 Sample Value Set](#sample-value-set)
+* [5.2 Grammar](#grammar-2)
+* [5.3 Namespace](#namespace-2)
+* [5.4 Codesystems](#codesystems-1)
+* [5.5 Declaration](#declaration-2)
+* [5.6 Description](#description-2)
+* [5.7 Code-Value Declaration](#code-value-declaration)
+
 
 ***
 
@@ -98,7 +109,7 @@ Allows for abbreviations of long urls.
 |----------|---------|
 | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
 
-#### External Codesystems
+#### Codesystems
 Allows for abbrevations of codesystems.
 
 | Keywords | Example |
@@ -243,8 +254,93 @@ AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-co
     Type maps to type
 ```
 
+#### Grammar
+Defines the grammar version.
+
+| Keywords | Example |
+|----------|---------|
+| `Grammar` | `Grammar: Map 5.0` |
+
+#### Namespace
+Defines the name of the namespace.
+
+| Keywords | Example |
+|----------|---------|
+| `Namespace` | `Namespace:	shr.allergy` |
+
 ### Element Mapping
+Maps an shr element to a FHIR element.
 
-
+| Keywords | Example |
+|----------|---------|
+| `maps to` | `FinancialSituation maps to DiagnosticResult:` |
+|| `FinancialSituation:` |
 
 ### Field Mapping
+Maps an shr element field to a FHIR field.
+
+| Keywords | Example |
+|----------|---------|
+| `maps to` | `AdverseReaction.AllergenIrritant maps to reaction.substance` |
+| `slice on` | `Laterality maps to qualifier (slice on = coding.code)` |
+
+***
+
+## Value Sets
+The value set files are used to define custom value sets and codes when existing sources like HL7 v3, FHIR, VSAC, or PHIN VADS are insufficient.
+
+### Sample Value Set
+```
+Grammar:        ValueSet 5.0
+Namespace:      shr.base
+
+ValueSet:       ProposedStatusVS
+Description:    "The status of a proposal."
+#proposed       "The proposal has been proposed, but not accepted or rejected."
+#accepted       "The proposal was accepted."
+#rejected       "The proposal was rejected"
+```
+
+#### Grammar
+Defines the grammar version.
+
+| Keywords | Example |
+|----------|---------|
+| `Grammar` | `Grammar: ValueSet 5.0` |
+
+#### Namespace
+Defines the name of the namespace.
+
+| Keywords | Example |
+|----------|---------|
+| `Namespace` | `Namespace:	shr.base` |
+
+#### Codesystems
+Allows for abbrevations of codesystems.
+
+| Keywords | Example |
+|----------|---------|
+| `Codesystem` | `Codesystem: LNC = http://loinc.org` |
+
+#### Declaration
+Defines the name of the value set.
+
+| Keywords | Example |
+|----------|---------|
+| `ValueSet` | `ValueSet: ProposedStatusVS` |
+
+#### Description
+Defines the name of the value set.
+
+| Keywords | Example |
+|----------|---------|
+| `Description` | `Description: "The status of a proposal."` |
+
+#### Code-Value Declaration
+Define the code or value.
+
+| Keywords | Example |
+|----------|---------|
+|| `#proposed "The proposal has been proposed, but not accepted or rejected.""` |
+|| `CAP#29915		"None/Negative"`|
+
