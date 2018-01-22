@@ -28,10 +28,10 @@ _(note: this documentation is in the process of being further expanded and is an
   * [3.3.2 Cardinal](#cardinal)
   * [3.3.3 Fixed Type](#fixed-type)
   * [3.3.3 Value Set](#value-set)
-#### [4. Mappings](#mappings-1)
-* [4.1 Sample Mapping](#sample-mapping-1)
-* [4.1 Element Mapping](#element-mapping-1)
-* [4.2 Field Mapping](#field-mapping-1)
+#### [4. Mappings](#mappings)
+* [4.1 Sample Mapping](#sample-mapping)
+* [4.1 Element Mapping](#element-mapping)
+* [4.2 Field Mapping](#field-mapping)
 
 ***
 
