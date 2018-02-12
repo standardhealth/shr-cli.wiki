@@ -24,7 +24,7 @@
 | 01001 | No project configuration file found, currently using default EXAMPLE identifiers. Auto-generating a proper 'config.json' in your specifications folder | Open the 'config.json' file and customize it for your project.
 | 01002 | Config file missing key: `$KEY`, using default key: `$DEFAULT VALUE` instead.   | Open the 'config.json' file and add your project specific details for that key.
 | 02001 | Potentially mismatched targets: `$CLASS` maps to `$ITEM`, but based on class (`$CLASS`) maps to `$ITEM`, and `$ITEM` is not based on `$ELEMENT` in `$CLASS`.' | You're overwriting an inherited mapping. This is not necessarily an issue, but is definitely something to be cautious of. |
-| 03001 | Trying to map `$PROFILE` to `$CODE`, but `$PROFILE` was previously mapped to it | 
+| 03001 | Trying to map `$PROFILE` to `$CODE`, but `$PROFILE` was previously mapped to it |
 | 03002 | Choice has equivalent types, so choice options may overwrite or override each other when mapped to FHIR. |
 | 03003 | Overriding extensible value set constraint from `$VS` to `$VS`.  Only allowed when new codes do not overlap meaning of old codes. |
 | 03004 | Element profiled on Basic. Consider a more specific mapping. | The Basic profile should not be used in most cases. Consider a more specific profile mapping that categorizes the Element being mapped. |
@@ -153,6 +153,16 @@
 | 13046          | Mapping to `MAP_TARGET`'s `RULE_TARGET`: slice could not be found. |
 | 13047          | Couldn't find sd to unroll | 
 | 13048          | Cannot override code constraint from `$SYSTEM`\|`$CODE` to `$SYSTEM`\|`$CODE`' |
+| 13049          | Unexpected error processing mapping to FHIR. |
+| 13050          | Unexpected error processing mapping rule. |
+| 13051          | Unexpected error adding extension. |
+| 13054          | Using profile that is currently in the middle of processing: `$PROFILE_ID`. |
+| 13055          | Using extension that is currently in the middle of processing: `$EXTENSION_ID`. |
+| 13056          | Can't fix `$TARGET` to `$VALUE` since `$TARGET` is not one of: `$ALLOWABLE_TYPES`. |
+| 13057          | Could not fix `$TARGET` to `$VALUE`; failed to detect compatible type for value `$VALUE`. |
+| 13058          | Cannot fix `$TARGET` to `$VALUE` since it is not a `$TYPE` type. |
+| 13059          | Cannot fix `$TARGET` to `$VALUE` since it is already fixed to `$OTHER_VALUE`. |
+| 13060          | Could not determine how to map nested value (`$ELEMENT_PATH`) to FHIR profile. |
 
 # Code Number Explanation
 
