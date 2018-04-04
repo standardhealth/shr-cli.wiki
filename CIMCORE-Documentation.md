@@ -2,7 +2,7 @@ _(note: this documentation is in the process of being further expanded and is an
 
 ## General Overview
 
-The SHR CIMCORE (**C**linical **I**nformation **M**odeling **Co**mputable **Re**presentation) is easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as **simple** enough to easily store model information for parsing and cross language interoperability.
+The SHR CIMCORE (**C**linical **I**nformation **M**odeling **Co**mputable **Re**presentation) is an easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as **simple** enough to easily store model information for parsing and cross language interoperability.
 
 The architecture of it has three clinical information modeling and profile components: `DataElements`, `ValueSets`, and Profile `Mappings`, with each separate definition generated into a discrete file. These files are organized into folders on the namespace level. Additionally, there should be project level and namespace level meta data files. The structures of these files are defined below.
 
