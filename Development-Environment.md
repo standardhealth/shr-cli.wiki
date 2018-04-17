@@ -85,10 +85,10 @@ cd ~/dev/standardhealth/shr-cli
 ./switch-all-branches foo
 ```
 
-_NOTE: This will only switch branches on projects that have a `foo` branch.  Projects without a `foo` branch will remain on the same branch they already were on.  Also note that if a branch added _new_ dependencies, you may need to `rebuild-all` before it works properly.
+_NOTE: This will only switch branches on projects that have a `foo` branch.  Projects without a `foo` branch will remain on the same branch they already were on.  Also note that if a branch added _new_ dependencies, you may need to `rebuild-all` before it works properly._
 
-For more advanced branch management functionality, see `./switch-all-brances -h`.
-_
+_For more advanced branch management functionality, see `./switch-all-brances -h`._
+
 
 # Pulling Latest Changes
 
