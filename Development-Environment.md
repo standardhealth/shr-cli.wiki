@@ -78,7 +78,7 @@ _NOTE: As shown above, you always want to rebuild after unlinking, as unlinking 
 
 # Switching Branches
 
-Once strategy we often employ is to use the same branch name across multiple `shr-*` projects when they depend on changes in each other.  In these cases, we may want matching `foo` branches on as many of the `shr-*` projects that have `foo` branches.  We've created a script to make this easy:
+One strategy we often employ is to use the same branch name across multiple `shr-*` projects when they depend on changes in each other.  In these cases, we may want matching `foo` branches on as many of the `shr-*` projects that have `foo` branches.  We've created a script to make this easy:
 
 ```bash
 cd ~/dev/standardhealth/shr-cli
@@ -87,3 +87,11 @@ cd ~/dev/standardhealth/shr-cli
 
 _NOTE: This will only switch branches on projects that have a `foo` branch.  Projects without a `foo` branch will remain on the same branch they already were on.  Also note that if a branch added _new_ dependencies, you may need to `rebuild-all` before it works properly._
 
+# Pulling Latest Changes
+
+In order to get the latest changes from the GitHub repository, the following script can be used (to avoid having to `cd` to every directory and run the command randomly):
+
+```bash
+cd ~/dev/standardhealth/shr-cli
+./pull-all
+```
