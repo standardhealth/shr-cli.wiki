@@ -628,11 +628,11 @@ _Example:_
 
 #### Target Item (_string_)
 
-The specific item of the resource to which the element is being mapped, (e.g. FHIR).
+The specific item of the resource to which the element is being mapped.
 
 _Example:_
 ```
-  "targetSpec": "FHIR_STU_3"
+  "targetItem": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition"
 ```
 
 #### Mappings (_dictionary_)
