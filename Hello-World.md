@@ -1,5 +1,3 @@
-# Hello World
-
 Let’s do a “Hello, World” using CIMPL. First go to https://github.com/standardhealth/shr-cli/releases and download the latest release source code package as a zip file, and unzip it to any location on your machine (let’s call it `rootdirectory`). Follow the README instructions to set up your environment: 
 
 1. Install [Node.js](https://nodejs.org/en/download/)
