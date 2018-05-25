@@ -9,6 +9,7 @@ CIMPL is purpose-built to create clear, concise object models independent of the
 * JSON
 * JSON-Schema
 * ModelDoc
+
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
 ## Data Models, Maps, and Value Sets
