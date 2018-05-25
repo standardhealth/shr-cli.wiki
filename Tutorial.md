@@ -13,6 +13,10 @@ CIMPL is purpose-built to create clear, concise object models independent of the
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
 ## Data Models, Maps, and Value Sets
+With a few exceptions, CIMPL input files are either Data Models, Maps, or Value Sets.
+* **Data Models** are the backbone of your input - they define individual data elements, whether those data elements are nested within other data elements, and the cardinalities of those data elements, among other things
+* **Map** files dictate how the elements defined in your data model should be represented in a target implementation (for now, FHIR is the only output supported).
+* **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
 * TODO: What is the tutorial use case?
 
