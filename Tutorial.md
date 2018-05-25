@@ -1,5 +1,11 @@
 # First Steps
-Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.  It assumes that you are comfortable with using a code editor and the command line and that you have a basic understanding of data modeling, constraints, and transformation.
+Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.
+
+This tutorial assumes that you are already comfortable with:
+* Using a code editor (e.g., [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/))
+* Using the command line (preferably on a unix-based OS)
+* Data modeling (e.g., what separates a code from a value, what is a codeable concept)
+* Data constraints (e.g., an element SHALL contain a specific code, another element MAY exist)
 
 ## Why use a modeling tool?
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
