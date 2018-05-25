@@ -2,7 +2,9 @@
 Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.  It assumes that you are comfortable with using a code editor and the command line and that you have a basic understanding of data modeling, constraints, and transformation.
 
 ## Why use a modeling tool?
-CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  By default, `shr-cli` takes CIMPL models and exports several files:
+CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.
+
+By default, `shr-cli` takes CIMPL models and exports several files:
 * **CIMCORE** (Clinical Information Modeling Computable Representation) is an easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as simple enough to easily store model information for parsing and cross language interoperability.  For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
 * **ES6** TODO: what is the importance of this output?
 * **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
