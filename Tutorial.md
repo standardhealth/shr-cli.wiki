@@ -1,8 +1,18 @@
 # First Steps
 Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.  It assumes that you are comfortable with using a code editor and the command line and that you have a basic understanding of data modeling, constraints, and transformation.
 
-* TODO: Why modeling?
-* TODO: What are Data Models, Maps, Value Sets
+## Why use a modeling tool?
+CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  By default, `shr-cli` takes CIMPL models and exports several files:
+* CIMCORE
+* ES6
+* FHIR
+* JSON
+* JSON-Schema
+* ModelDoc
+Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
+
+## Data Models, Maps, and Value Sets
+
 * TODO: What is the tutorial use case?
 
 # Building Your First Data Model
