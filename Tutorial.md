@@ -18,9 +18,9 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Map** files dictate how the elements defined in your data model should be represented in a target implementation (for now, FHIR is the only output supported).
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
+# Building Your First Data Model
 TODO: What is the tutorial use case?
 
-# Building Your First Data Model
 ## Data Elements
 In CIMPL, each file begins with a line that describes what the file is:
 ```
