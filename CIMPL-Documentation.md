@@ -3,6 +3,10 @@ _(note: this documentation is in the process of being further expanded and is an
 ## Table of Reference
 
 #### [1 General Overview](#general-overview)
+* [1.1 Conventions and Constraints](#conventions-and-constraints)
+  * [1.1.1 Whitespace](#whitespace)
+  * [1.1.2 Naming Conventions](#naming-conventions)
+  * [1.1.3 Ordinality](#ordinality)
 #### [2 Namespace](#namespace)
 * [2.1 Grammar](#grammar)
 * [2.2 Declaration](#declaration)
@@ -51,7 +55,9 @@ _(note: this documentation is in the process of being further expanded and is an
 The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles. 
 
 ### Conventions and Constraints
-**Whitespace:** Repeated whitespace is generally not meaningful within CIMPL files. So this:
+
+#### Whitespace
+Repeated whitespace is generally not meaningful within CIMPL files. So this:
 ```
 Grammar: DataElement 5.0
 Namespace: poplin.ps
@@ -62,9 +68,11 @@ Grammar:        DataElement 5.0
 
   Namespace:    poplin.ps
 ```
-* TODO: File Naming Conventions
-* TODO: Variable/ValueSet/Code Naming Conventions
-* TODO: Ordinality within files
+#### Naming Conventions
+TODO
+
+#### Ordinality
+TODO
 
 ***
 
