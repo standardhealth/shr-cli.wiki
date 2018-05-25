@@ -3,12 +3,12 @@ Before we begin, you should know that this is an extensive tutorial, meant to ed
 
 ## Why use a modeling tool?
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  By default, `shr-cli` takes CIMPL models and exports several files:
-* CIMCORE
-* ES6
-* FHIR
-* JSON
-* JSON-Schema
-* ModelDoc
+* **CIMCORE** (Clinical Information Modeling Computable Representation) is an easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as simple enough to easily store model information for parsing and cross language interoperability.  For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **ES6** TODO: what is the importance of this output?
+* **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
+* **JSON** TODO: what is the importance of this output?
+* **JSON-Schema** TODO: what is the importance of this output?
+* **ModelDoc** TODO: what is the importance of this output?
 
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
@@ -18,7 +18,7 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Map** files dictate how the elements defined in your data model should be represented in a target implementation (for now, FHIR is the only output supported).
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
-* TODO: What is the tutorial use case?
+TODO: What is the tutorial use case?
 
 # Building Your First Data Model
 ## Data Elements
