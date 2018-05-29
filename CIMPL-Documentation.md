@@ -318,7 +318,7 @@ Maps an shr element field to a FHIR field.
 ***
 
 ## Value Sets
-The value set files are used to define custom value sets and codes when existing sources like HL7 v3, FHIR, VSAC, or PHIN VADS are insufficient.
+The value set files are used to define custom value sets and codes when existing sources like [HL7 v3](https://www.hl7.org/fhir/terminologies-v3.html), [FHIR](https://www.hl7.org/fhir/terminologies-systems.html), [VSAC](https://vsac.nlm.nih.gov/), or [PHIN VADS](https://phinvads.cdc.gov/) are insufficient.
 
 ### Sample Value Set
 ```
