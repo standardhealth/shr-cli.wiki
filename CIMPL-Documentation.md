@@ -315,6 +315,11 @@ Maps an shr element field to a FHIR field.
 | `maps to` | `AdverseReaction.AllergenIrritant maps to reaction.substance` |
 | `slice on` | `Laterality maps to qualifier (slice on = coding.code)` |
 
+* TODO: Introduction to slicing and discriminators
+* TODO: `slice at`
+* TODO: `slice on`
+* TODO: `slice strategy`
+
 ***
 
 ## Value Sets
