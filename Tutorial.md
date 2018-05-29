@@ -44,7 +44,7 @@ Next, add your file to a `namespace`:
 ```
 Namespace: TODO.TODO
 ```
-The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited. _TODO: Is this a convention or is it enforced in code? Does it have a particular meaning?_
+The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited. TODO: Is this a convention or is it enforced in code? Does it have a particular meaning?
 
 * TODO: Description (are there any limitations on the description? where does this end up in the output)
 * TODO: Uses (what items do I _need_ to include? what items _should_ I include?  why don't I need to include other items in the same namespace?)
@@ -56,7 +56,7 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 * TODO: Defining child elements and setting element values
 
 ## Value Sets
-* TODO: Introduction to Value Set file
+* TODO: Introduction to Value Set file (is this the only optional file of the three types? why would you want to use a value set file?)
 * TODO: Grammar and namespace example
 * TODO: ValueSet example
 
@@ -73,6 +73,7 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 
 # Advanced Topics
 * TODO: config.json and IG declarations
+* TODO: URL shorthands
 * TODO: Debugging
 * TODO: Others?
 
@@ -80,4 +81,4 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 TODO: What is the expected workflow for someone developing CIMPL definitions – do I start with FHIR and figure out how to map the resources to various data elements for my use case or do I start with the data elements I know I need to model and map to FHIR?  Do I need to trace elements all the way back to basic concepts (e.g., RelatedPerson -> Role -> Party -> Content -> Any) like SHR does, or can I just define them as-is?
 
 ## Development Environments
-Most CIMPL developers use Visual Studio Code.  A [CIMPL syntax highlight extension](https://marketplace.visualstudio.com/items?itemName=okeefm.vscode-language-cimpl) has been developed for ease of use.
+Many CIMPL developers use Visual Studio Code.  A [CIMPL syntax highlight extension](https://marketplace.visualstudio.com/items?itemName=okeefm.vscode-language-cimpl) has been developed for ease of use.
