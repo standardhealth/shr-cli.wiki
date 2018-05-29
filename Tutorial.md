@@ -27,9 +27,11 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
 # Building Your First Data Model
-TODO: What is the tutorial use case?
+TODO: What is the tutorial use case - should it be a healthcare-specific one or something completely independent?
 
 ## Data Elements
+* TODO: Introduction to DataElement file
+
 In CIMPL, each file begins with a line that describes what the file is:
 ```
 Grammar: DataElement 5.0
@@ -42,28 +44,38 @@ Namespace: TODO.TODO
 ```
 The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited. _TODO: Is this a convention or is it enforced in code? Does it have a particular meaning?_
 
-* TODO: Description
-* TODO: Uses (shr.core, shr.base)
-* TODO: CodeSystem declarations
-* TODO: EntryElement
-* TODO: Based on
-* TODO: Concept
-* TODO: Description
-* TODO: Fields with various cardinalities
+* TODO: Description (are there any limitations on the description? where does this end up in the output)
+* TODO: Uses (what items do I _need_ to include? what items _should_ I include?  why don't I need to include other items in the same namespace?)
+* TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?)
+* TODO: EntryElement (What distinguishes an `Element` from an `Abstract Element` from an `EntryElement` (and why the discrepancy in spacing between `Abstract Element` and `EntryElement`?))
+* TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
+* TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?)
+* TODO: Child Elements with various cardinalities (What cardinalities are possible? How do I fix elements to a single code or set of codes?)
+* TODO: Defining child elements and setting element values
 
 ## Value Sets
-TODO
+* TODO: Introduction to Value Set file
+* TODO: Grammar and namespace example
+* TODO: ValueSet example
 
 ## Maps
-TODO
+* TODO: Introduction to Map file
+* TODO: Grammar and namespace example
+* TODO: Target (what are the available targets?)
+* TODO: Element mapping example
+* TODO: Simple slicing example (should this go in advanced topics?)
 
 ## Execution
 * TODO: Running shr-cli
+* TODO: Running FHIR IG generator
 
 # Advanced Topics
-* TODO: Fixed values
 * TODO: config.json and IG declarations
 * TODO: Debugging
+* TODO: Others?
+
+## Workflow
+TODO: What is the expected workflow for someone developing CIMPL definitions – do I start with FHIR and figure out how to map the resources to various data elements for my use case or do I start with the data elements I know I need to model and map to FHIR?  Do I need to trace elements all the way back to basic concepts (e.g., RelatedPerson -> Role -> Party -> Content -> Any) like SHR does, or can I just define them as-is?
 
 ## Development Environments
 Most CIMPL developers use Visual Studio Code.  A [CIMPL syntax highlight extension](https://marketplace.visualstudio.com/items?itemName=okeefm.vscode-language-cimpl) has been developed for ease of use.
