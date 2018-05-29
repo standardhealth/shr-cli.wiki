@@ -390,3 +390,4 @@ Define the code or value.
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
 * Are there any plans to support output of [Open API Specification](https://github.com/OAI/OpenAPI-Specification) files?
+* Inclusive output generation, for people that only care about generating FHIR profiles and don't want to wait for other docs to generate
