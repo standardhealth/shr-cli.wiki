@@ -9,6 +9,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [1.1.1 Whitespace](#whitespace)
   * [1.1.2 Naming Conventions](#naming-conventions)
   * [1.1.3 Ordinality](#ordinality)
+  * [1.1.3 Naming Collisions](#naming-collisions)
 #### [2 Namespace](#namespace)
 * [2.1 Grammar](#grammar)
 * [2.2 Declaration](#declaration)
@@ -80,6 +81,9 @@ Grammar:        DataElement 5.0
 
 #### Ordinality
 TODO
+
+#### Naming Collisions
+TODO: What happens when two elements in the same namespace have the same name?  What happens when two elements in a different namespace (but one is called in `Uses`) have the same name?
 
 ***
 
@@ -158,6 +162,9 @@ The name of the element.
 |----------|---------|
 | `Element` | `Element: Observation` |
 | `EntryElement` | `EntryElement: FinancialSituation` |
+
+* TODO: `Abstract Element` example
+* TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
 
 #### Concept Code
 Provides the concept code for the element.
