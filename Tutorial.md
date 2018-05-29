@@ -73,7 +73,8 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 
 # Advanced Topics
 * TODO: config.json and IG declarations
-* TODO: URL shorthands
+* TODO: Advanced slicing
+* TODO: various shorthands/naming conventions
 * TODO: Debugging
 * TODO: Others?
 
