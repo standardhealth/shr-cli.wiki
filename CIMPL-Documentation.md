@@ -48,6 +48,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [5.5 Declaration](#declaration-2)
 * [5.6 Description](#description-2)
 * [5.7 Code-Value Declaration](#code-value-declaration)
+#### [5. Future Architectural Considerations](#future-architectural-considerations)
 
 
 ***
@@ -374,3 +375,5 @@ Define the code or value.
 || `#proposed "The proposal has been proposed, but not accepted or rejected.""` |
 || `CAP#29915		"None/Negative"`|
 
+## Future Architectural Considerations
+* To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
