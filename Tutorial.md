@@ -1,5 +1,5 @@
 # First Steps
-Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.
+Before we begin, you should know that this is an extensive tutorial, meant to educate people about many different aspects of CIMPL.  If you're looking for a quick introduction to CIMPL and `shr-cli` environment setup, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World).  If you're looking for detailed guidance on CIMPL syntax, try the [CIMPL documentation](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Documentation).
 
 This tutorial assumes that you are already comfortable with:
 * Using a code editor (e.g., [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/))
