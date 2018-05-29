@@ -11,12 +11,12 @@ This tutorial assumes that you are already comfortable with:
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
 
 By default, `shr-cli` takes CIMPL models and exports several files:
-* **CIMCORE** (Clinical Information Modeling Computable Representation) is an easily computable health care modeling representation, designed to be comprehensive and intelligently structured, as well as simple enough to easily store model information for parsing and cross language interoperability.  For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
 * **ES6** TODO: what is the importance of this output?
 * **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
 * **JSON** TODO: what is the importance of this output?
 * **JSON-Schema** TODO: what is the importance of this output?
-* **ModelDoc** TODO: what is the importance of this output?
+* **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
 
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
