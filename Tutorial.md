@@ -2,7 +2,7 @@ _This is an extensive tutorial, meant to educate people about many different asp
 
 TODO: Table of Contents
 
-# First Steps
+# Background
 This tutorial assumes that you are already comfortable with:
 * Using a code editor (e.g., [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/))
 * Using the command line (preferably on a unix-based OS)
