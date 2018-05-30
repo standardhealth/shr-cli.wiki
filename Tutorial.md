@@ -65,6 +65,7 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 * TODO: Grammar and namespace example
 * TODO: Target (what are the available targets?)
 * TODO: Element mapping example
+* TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
 * TODO: Simple slicing example (should this go in advanced topics?)
 
 ## Execution
