@@ -86,14 +86,14 @@ Namespace: shr.oncology
 _Note: The organization name is recommended, but not required,_ ```Namespace: oncology``` _is also allowed._
 
 ##### Elements
-Elements are conventionally defined in [Pascal Casting](http://wiki.c2.com/?PascalCase). For example: 
+Elements are conventionally defined in [Pascal Casing](http://wiki.c2.com/?PascalCase). For example: 
 ```
 Element: GeologicalLocation
 ```
 _Note: Letters, numbers, and `-`'s are allowed. However, it is required that an element name begins with an uppercase letter._
 
 ##### Value Sets
-Value Sets are conventionally defined in [Pascal Casting](http://wiki.c2.com/?PascalCase), with an additional "VS" suffix. For example:
+Value Sets are conventionally defined in [Pascal Casing](http://wiki.c2.com/?PascalCase), with an additional "VS" suffix. For example:
 ```
 ValueSet: HomeEnvironmentRiskVS
 ```
