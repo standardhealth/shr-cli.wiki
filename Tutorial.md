@@ -66,6 +66,7 @@ The `namespace` allows you to define a scope for value sets, data elements, and 
 * TODO: Target (what are the available targets?)
 * TODO: Element mapping example
 * TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
+* TODO: What happens to child elements of an EntryElement that are not mapped?  Are they created as FHIR extensions?  How are they represented in other output files?
 * TODO: Simple slicing example (should this go in advanced topics?)
 
 ## Execution
