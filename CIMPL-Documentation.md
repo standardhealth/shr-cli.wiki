@@ -73,14 +73,46 @@ Grammar:        DataElement 5.0
   Namespace:    poplin.ps
 ```
 #### Naming Conventions
-* TODO: File names
-* TODO: Namespaces
-* TODO: Elements
-* TODO: Value Sets
-* TODO: Code Sets
+##### File names
+* Data Element files: `namespace.txt`
+* Value Set files: `namespace_vs.txt`
+* Mapping files: `namespace_map.txt`
+
+##### Namespaces: 
+A namespace conventionally is denominated by the authoring organization and the broad category of elements the namespace defines, delineated by a period. For example:
+```
+Namespace: shr.oncology
+```
+_Note: The organization name is recommended, but not required,_ ```Namespace: oncology``` _is also allowed._
+
+##### Elements
+Elements are conventionally defined in [Pascal Casting](http://wiki.c2.com/?PascalCase). For example: 
+```
+Element: GeologicalLocation
+```
+_Note: Letters, numbers, and `-`'s are allowed. However, it is required that an element name begins with an uppercase letter._
+
+##### Value Sets
+Value Sets are conventionally defined in [Pascal Casting](http://wiki.c2.com/?PascalCase), with an additional "VS" suffix. For example:
+```
+ValueSet: HomeEnvironmentRiskVS
+```
+_Note: It is required that an Value Set name begins with an uppercase letter._
+
+##### Code Sets
+Within a custom value set, the individual codes are conventionally written in underscored [Snake Casing](https://en.wikipedia.org/wiki/Snake_case). For example:
+```
+ValueSet:          HomeEnvironmentRiskVS
+#smoke_detectors   "No Smoke Detectors"
+#radiation         "Radon or other radiation source"
+#swimming_pool     "Swimming Pool"
+```
 
 #### Ordinality
-TODO
+CIMPL does not enforce or require ordinality in any of its definitions, i.e. an element defined at the bottom of the file can be used as field on an element defined at the top.
+
+There is, however, a requirement for a file's header information to be at the top of the file, before any definitions.
+See: #namespace and #sample-namespace-and-data-element
 
 #### Naming Collisions
 TODO: What happens when two elements in the same namespace have the same name?  What happens when two elements in a different namespace (but one is called in `Uses`) have the same name?
