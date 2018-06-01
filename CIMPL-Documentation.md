@@ -114,7 +114,7 @@ ValueSet:          HomeEnvironmentRiskVS
 CIMPL does not enforce or require ordinality in any of its definitions, i.e. an element defined at the bottom of the file can be used as field on an element defined at the top.
 
 There is, however, a requirement for a file's header information to be at the top of the file, before any definitions.
-See: [Namespace](#namespace) and [Sample Namespace And Data Element])#sample-namespace-and-data-element)
+See: [Namespace](#namespace) and [Sample Namespace And Data Element](#sample-namespace-and-data-element)
 
 #### Naming Collisions
 TODO: What happens when two elements in the same namespace have the same name?  What happens when two elements in a different namespace (but one is called in `Uses`) have the same name?
