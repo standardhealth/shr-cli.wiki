@@ -78,7 +78,7 @@ Grammar:        DataElement 5.0
 * Value Set files: `namespace_vs.txt`
 * Mapping files: `namespace_map.txt`
 
-_...with any periods in the namespace replaced by underscores_
+_Note: any periods in the `namespace` should be replaced by underscores_
 
 ##### Namespaces: 
 A namespace conventionally is denominated by the authoring organization and the broad category of elements the namespace defines, delineated by a period. For example:
