@@ -590,7 +590,7 @@ _Example:_
 
 ## Mappings
 
-#### Name (_string_)
+#### `name` (_string_)
 
 The name of the element being mapped.
 
@@ -599,7 +599,7 @@ _Example:_
   "name": "AdverseEvent"
 ```
 
-#### Namespace (_string_)
+#### `namespace` (_string_)
 
 The namespace to which the element and mapping belongs. It is good practice to prefix the namespace with an organization identifier, e.g. `shr.oncology`.
 
@@ -608,7 +608,7 @@ _Example:_
   "namespace": "shr.adverse"
 ```
 
-#### FQN (_string_)
+#### `fqn` (_string_)
 
 The full identifier of the element being mapped, as a combination of its name and namespace, e.g. `shr.oncology.TNMStage`. 
 
@@ -617,7 +617,7 @@ _Example:_
   "fqn": "shr.adverse.AdverseEvent"
 ```
 
-#### Target Spec (_string_)
+#### `targetSpec` (_string_)
 
 The version of the specification resources to which the element is being mapped, (e.g. FHIR).
 
@@ -626,7 +626,7 @@ _Example:_
   "targetSpec": "FHIR_STU_3"
 ```
 
-#### Target Item (_string_)
+#### `targetItem` (_string_)
 
 The specific item of the resource to which the element is being mapped.
 
@@ -635,7 +635,7 @@ _Example:_
   "targetItem": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition"
 ```
 
-#### Mappings (_dictionary_)
+#### `mappings` (_dictionary_)
 
 The mappings rules for the element onto the resources. 
 
