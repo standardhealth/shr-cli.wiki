@@ -49,7 +49,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [5.5 Declaration](#declaration-2)
 * [5.6 Description](#description-2)
 * [5.7 Code-Value Declaration](#code-value-declaration)
-#### [5. Future Architectural Considerations](#future-architectural-considerations)
+#### [6. Future Architectural Considerations](#future-architectural-considerations)
 
 
 ***
