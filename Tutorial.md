@@ -16,7 +16,7 @@ By default, `shr-cli` takes CIMPL models and exports several files:
 * **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
 * **ES6** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
 * **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
-* **JSON** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
+* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by CIMCORE.
 * **JSON-Schema** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
 * **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
 
