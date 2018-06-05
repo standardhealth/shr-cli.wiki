@@ -150,12 +150,19 @@ Defines the grammar version.
 |----------|---------|
 | `Grammar` | `Grammar: DataElement 4.1` |
 
+TODO: Allowable values
+TODO: Versioning information
+
 #### Declaration
 Defines the name of the namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Namespace` | `Namespace: shr.environment` |
+
+TODO: Allowable Values
+TODO: Best practice
+TODO: Conflicts
 
 #### Description
 Provides a desription of the namespace.
@@ -164,12 +171,22 @@ Provides a desription of the namespace.
 |----------|---------|
 | `Description` | `Description: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
 
+TODO: Null description
+TODO: Best practice:
+TODO: Allowable text
+TODO: Unique
+
 #### Uses
 Provides a list of the namespaces used within the current namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
+
+TODO: What is necessary
+TODO: Explain namespace inheritance
+TODO: Namespace collision 
+TODO: Ordinality
 
 #### Url Shorthands
 Allows for abbreviations of long urls.
@@ -178,12 +195,18 @@ Allows for abbreviations of long urls.
 |----------|---------|
 | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
 
+TODO: Necessary? Why?
+TODO: Explain parts
+
 #### Codesystems
 Allows for abbrevations of codesystems.
 
 | Keywords | Example |
 |----------|---------|
 | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
+
+TODO: Necessary? Why?
+TODO: Explain parts (ALL CAPS)
 
 ## Data Element
 
@@ -198,6 +221,7 @@ The name of the element.
 | `EntryElement` | `EntryElement: FinancialSituation` |
 
 * TODO: `Abstract Element` example
+* TODO: Explain spacing discrepancy
 * TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
 
 #### Concept Code
@@ -207,6 +231,10 @@ Provides the concept code for the element.
 |----------|---------|
 | `Concept` | `Concept: MTH#C0516918` |
 
+* TODO: Explain what concept is
+* TODO: Explain where it goes
+* TODO: Explain why it is or isn't needed
+
 #### Inheritance
 Provides the parent element from which the properties are inherited.
 
@@ -214,12 +242,17 @@ Provides the parent element from which the properties are inherited.
 |----------|---------|
 | `Based on` | `Based on: Panel` |
 
+* TODO: Explain: Multiple inheritance / Alternatives
+* TODO: Explain Selective inheritance
+
 #### Description
 The textual description of the element.
 
 | Keywords | Example |
 |----------|---------|
  `Description` | `Description: "Measures of the ability of the..."` |
+
+* TODO: Why description / uniqueness / ibid
 
 ### Fields
 
@@ -230,12 +263,21 @@ Defines what the element is.
 |----------|---------|
 | `Value` | `Value: CodeableConcept from QualitativeLikelihoodVS` |
 
+* TODO: Explain what value is
+* TODO: Explain what you can do with a value element side
+* TODO: Explain what you can do with a value mapping side
+* TODO: Explain value quirkiness
+
 #### Field
 Object properties on the element.
 
 | Keywords | Example |
 |----------|---------|
-|| `0..1  Annual Income` |
+|| `0..1  AnnualIncome` |
+
+* TODO: Allowable cardinalities
+* TODO: How to refer to fields (naming collisions)
+* TODO: explain ref()
 
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
@@ -244,7 +286,11 @@ Object properties on the element inherited from the parent or other elements.
 |----------|---------|
 || `PanelCode is LNC#83335-0` |
 
+* TODO: Weirdness with right hand of constraints
+
 ### Field Constraints
+
+* TODO: Beef up explanations
 
 #### No Constraint
 A field without constraints.
@@ -306,6 +352,9 @@ Fixes a value to be from a specific value set, with different levels of requirem
 ***
 
 ## Mappings
+
+* TODO: Rewrite
+
 By default, new elements will appear as FHIR extensions unless the element is mapped to an existing FHIR element. These mapping allow for simpler slicing and fixed values.
 
 ### Sample Mapping
@@ -341,12 +390,15 @@ Defines the name of the namespace.
 | `Namespace` | `Namespace:	shr.allergy` |
 
 ### Element Mapping
-Maps an shr element to a FHIR element.
+Maps a cimpl element to a FHIR element.
 
 | Keywords | Example |
 |----------|---------|
 | `maps to` | `FinancialSituation maps to DiagnosticResult:` |
 || `FinancialSituation:` |
+
+TODO: Explain top level grammar
+TODO: Explain left and right grammar convention and exceptions.
 
 ### Field Mapping
 Maps an shr element field to a FHIR field.
@@ -420,6 +472,8 @@ Define the code or value.
 |----------|---------|
 || `#proposed "The proposal has been proposed, but not accepted or rejected.""` |
 || `CAP#29915		"None/Negative"`|
+
+TODO: Includes/excludes
 
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
