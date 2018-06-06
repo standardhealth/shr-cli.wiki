@@ -29,53 +29,131 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
 # Building Your First Data Model
-TODO: What is the tutorial use case - should it be a healthcare-specific one or something completely independent?
+* TODO: We built a zoo (big picture english)
+* TODO: Introduce the first data model (animal)
 
-## Data Elements
-* TODO: Introduction to DataElement file
+The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
 
-In CIMPL, each file begins with a line that describes what the file is:
+Create a file called `zoo_animal.txt` and open it.  
+
+## Data Elements Header
+To give our `zoo_animal.txt` file some context, we need to include some header information. Let's start with a line that describes what the file is:
 ```
 Grammar: DataElement 5.0
 ```
-Every CIMPL file starts by defining the `Grammar`.  The common CIMPL files are `DataElement`, `Map`, and `ValueSet`.  We'll get into `Map` and `ValueSet` later.
+Every CIMPL file starts by defining the `Grammar`.  The common CIMPL files are `DataElement`, `Map`, and `ValueSet`.  We'll get into `Map` and `ValueSet` later.  This file is a `DataElement` file that is using CIMPL version `5.0`.
 
 Next, add your file to a `namespace`:
 ```
-Namespace: TODO.TODO
+Grammar: DataElement 5.0
+Namespace: zoo.animal
 ```
-The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited. TODO: Is this a convention or is it enforced in code? Does it have a particular meaning?
+The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited.
 
-* TODO: Description (are there any limitations on the description? where does this end up in the output)
-* TODO: Uses (what items do I _need_ to include? what items _should_ I include?  why don't I need to include other items in the same namespace?)
-* TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?)
-* TODO: EntryElement (What distinguishes an `Element` from an `Abstract Element` from an `EntryElement` (and why the discrepancy in spacing between `Abstract Element` and `EntryElement`?))
-* TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
-* TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?)
-* TODO: Child Elements with various cardinalities (What cardinalities are possible? How do I fix elements to a single code or set of codes?)
-* TODO: Defining child elements and setting element values
+While we're at it, let's give this file a description:
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+```
+Descriptions can include any characters and be as long as you need, but it is good practice to keep them short and simple.
+
+By default, we'll need to include some basic modeling building blocks with the `uses` keyword:
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+```
+Once our zoo gets more complicated, we will need to add more to the `uses` statement, but for now we're just including the basic building blocks that all CIMPL models would not want to redefine (e.g.,  `Entry`, `Quantity`, `CodeSystem`, etc.).
+
+Great!  That's it for the `DataElement` file header.
+
+## Create an Animal
+With the header information out of the way, we can start defining our first data element:
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+```
+Since we plan to map this element to some output (we'll get into mapping later), we're using the term `EntryElement` to describe our `Animal`.  Eventually, this element will have data _entered_ directly into it, thus `EntryElement` and not just `Element`.
+
+Let's start with some simple attributes for our animal:
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+0..1 AnimalType
+1..1 DeceasedStatus
+```
+* TODO: date, string, code, boolean
+* TODO: explain why we need a value set for Animal Type
+
+Create a file called `zoo_animal_vs.txt` and open it.
 
 ## Value Sets
-* TODO: Introduction to Value Set file (is this the only optional file of the three types? why would you want to use a value set file?)
-* TODO: Grammar and namespace example
-* TODO: ValueSet example
+TODO: Build header
+```
+Grammar: ValueSet 5.0
+Namespace: zoo.animal
+```
+TODO: Build `AnimalTypeVS`
+```
+Grammar: ValueSet 5.0
+Namespace: zoo.animal
+
+ValueSet: AnimalTypeVS // These are the major classes of animal that we want to model.
+#invertebrate   "Invertebrates are characterized by their lack of backbones and internal skeletons"
+#fish           "Fish breathe using gills, and are equipped with "lateral lines" that detect water currents and even electricity"
+#amphibian      "Amphibians are characterized by their semi-aquatic lifestyles (they have to stay near bodies of water, both to maintain the moisture of their skin and to lay their eggs)"
+#reptile        "Reptiles are characterized by their cold-blooded metabolisms, their scaly skin, and their leathery eggs, which, unlike amphibians, they can lay some distance away from bodies of water."
+#bird           "Birds are characterized by their coats of feathers, their warm-blooded metabolisms, their memorable songs (at least in certain species), and their ability to adapt to a wide range of habitats"
+#mammal         "Mammals are characterized by their hair or fur (which all species possess during some stage of their life cycles), the milk with which they suckle their young, and their warm-blooded metabolisms"
+```
 
 ## Maps
 * TODO: Introduction to Map file
-* TODO: Grammar and namespace example
-* TODO: Target (what are the available targets?)
-* TODO: Element mapping example
-* TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
-* TODO: What happens to child elements of an EntryElement that are not mapped?  Are they created as FHIR extensions?  How are they represented in other output files?
-* TODO: Simple slicing example (should this go in advanced topics?)
+```
+Grammar: Map 5.0
+Namespace: zoo.animal
+Target: FHIR_STU_3
 
-## Execution
-* TODO: Running shr-cli
-* TODO: Running FHIR IG generator
+Animal Maps to Patient:
+  Name maps to name
+  DateOfBirth maps to birthDate
+  DeceasedStatus maps to deceased.deceasedBoolean
+```
+* TODO: Explain Target
+* TODO: Explain Mapping from Animal to Patient
+* TODO: Explain `maps to` syntax
+* TODO: Explain deceased.deceasedBoolean structure
+* TODO: Explain that AnimalType will be created as an extension
+
+## Execution and Error Identification
+* TODO: Run shr-cli and fail because DateOfBirth, Name, DateOfBirth, and DeceasedStatus are not defined
+* TODO: Define DateOfBirth, Name, DateOfBirth, and DeceasedStatus
+* TODO: Re-run shr-cli
+
+# Improving your First Data Model
+* TODO: Other namespaces
+* TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
+* TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?)
+* TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?)
+* TODO: Other Data Models
 
 # Advanced Topics
+* TODO: Running FHIR IG generator
 * TODO: config.json and IG declarations
 * TODO: Advanced slicing
+* TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
 * TODO: various shorthands/naming conventions
 * TODO: Debugging
 * TODO: Others?
