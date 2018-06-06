@@ -4,7 +4,7 @@ TODO: Table of Contents
 
 # Background
 This tutorial assumes that you are already comfortable with:
-* Using a code editor (e.g., [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/))
+* Using a code editor (e.g., [Visual Studio Code](https://code.visualstudio.com/))
 * Using the command line (preferably on a unix-based OS)
 * Data modeling (e.g., what separates a code from a value, what is a codeable concept)
 * Data constraints (e.g., an element SHALL contain a specific code, another element MAY exist)
