@@ -264,11 +264,37 @@ Animal maps to Patient:
   DateOfBirth maps to birthDate
   DeceasedStatus maps to deceased[x].boolean
 ```
-That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of the fields on the FHIR Patient resource.  There are fields for `Animal.
-* TODO: Explain that `AnimalType` will be created as an extension
+That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of the fields on the FHIR Patient resource.  There are fields for `animal.species`, `animal.breed`, and `animal.genderStatus`, but there isn't anything that maps well to our custom animal class codes.  That's okay!  If we simple leave off a mapping for the `AnimalType`, it will be created as an extension on the FHIR Patient resource.  More information about [FHIR extensions](https://www.hl7.org/fhir/extensibility.html) is available in the FHIR documentation.
+
+With all of our data elements, custom value sets, and mapping defined for our `Animal` element, it's time to run the `shr-cli` tool.
 
 ## Execution and Error Identification
-* TODO: Run shr-cli and fail because `AnimalType` is not defined as an element
+From the `shr-cli` directory, run the following command:
+```
+node . ../zoo -o ../zoo/out
+```
+Uh-oh.  You should see the following output:
+```
+[15:21:21.846Z]  INFO shr: Starting CLI Import/Export
+[15:21:24.435Z] ERROR shr: Mismatched types. Cannot map zoo.animal.Name[Value: string] to [HumanName]. ERROR_CODE:13022 (module=shr-fhir-export, shrId=zoo.animal.Animal, target=Patient, mappingRule="Name maps to name")
+[15:21:25.410Z]  INFO shr: Compiling Documentation for 3 namespaces... (module=shr-json-javadoc)
+[15:21:25.492Z]  INFO shr: Building documentation pages for 31 elements... (module=shr-json-javadoc)
+[15:21:25.669Z]  INFO shr: Finished CLI Import/Export
+------------------------------------------------------------
+Elapsed time: 3.829s
+1 errors (shr-fhir-export)
+0 warnings
+------------------------------------------------------------
+```
+Huh - it looks like we have an error.  That's okay!  This is pretty common in developing CIMPL files and the output from the `shr-cli` tool can help us troubleshoot.  In, particular, this line tells us where we need to make changes:
+```
+[15:21:24.435Z] ERROR shr: Mismatched types. Cannot map zoo.animal.Name[Value: string] to [HumanName]. ERROR_CODE:13022 (module=shr-fhir-export, shrId=zoo.animal.Animal, target=Patient, mappingRule="Name maps to name")
+```
+We defined our `Name` element as a `string`, but the `name` attribute on the FHIR `Patient` record has the type of `HumanName`.  We have two options:
+1. We can redefine the `Name` element as a `HumanName`, define the `HumanName` datatype, and redo the mapping so the `Name` element is properly mapped to FHIR fields
+2. We can remove the mapping from `Name` to the `name` attribute on the FHIR patient and allow the `Name` to be created as an extension
+Let's take the easiest path.
+
 * TODO: Define `AnimalType` element
 * TODO: Re-run `shr-cli`
 * TODO: Open FHIR output and explain how items were mapped
