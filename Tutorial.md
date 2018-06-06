@@ -38,7 +38,7 @@ Let's get started with a data model using an example.  Say we've just [purchased
 * etc.
 
 ## CIMPL Environment Setup
-Before we develop any models, let's make sure our environment is set up.  If you haven't already done so, [download the latest version](https://github.com/standardhealth/shr-cli/releases) of `shr-cli`, the command-line utility for compiling CIMPL files.  The the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) documentation can help you through a basic test of this tool.
+Before we develop any models, let's make sure our environment is set up.  If you haven't already done so, [download the latest version](https://github.com/standardhealth/shr-cli/releases) of `shr-cli`, the command-line utility for compiling CIMPL files.  The [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) documentation can help you through a basic test of this tool.
 
 Create a directory that shares the same parent folder as your `shr-cli` installation and name it `zoo`.  Your directory structure should look like this:
 ```
@@ -174,8 +174,6 @@ Namespace: zoo.animal
 ValueSet: AnimalTypeVS // These are the major classes of animal that we want to model.
 ```
 By convention, all value sets should be Pascal case and end with `VS`.  You may notice that we've added a comment to the value set after the double-slash (`//`).  CIMPL uses [JavaScript comment syntax](https://www.w3schools.com/js/js_comments.asp) and you can add comments in your files to give extra context to certain items.  They aren't required, but could be helpful later on when you are reviewing the file.
-
-TODO: Why isn't there a colon after the `ValueSet` name like there is for `Element` and `Map` files?
 
 With the value set named, let's go ahead and add some values:
 ```
