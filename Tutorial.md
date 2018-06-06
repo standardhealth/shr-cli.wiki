@@ -35,11 +35,7 @@ Create a directory that shares the same parent folder as your `shr-cli` installa
 [parent directory]
 |- shr-cli
 |- zoo
-<<<<<<< Updated upstream
 ```
-Enter the `zoo` directory (`cd zoo`).
-=======
-``` 
 Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files into the zoo directory to ensure that the `shr-cli` tool runs properly.  From the `zoo directory`, run the following commands:
 * `cp ../poplin_cimpl/core* .`
 * `cp ../poplin_cimpl/base* .`
@@ -55,7 +51,6 @@ Your directory structureshould now look like this:
   |- core_vs.txt
   |- core.txt
 ```
->>>>>>> Stashed changes
 
 ## Data Elements Header
 The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
