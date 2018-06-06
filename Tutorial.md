@@ -12,16 +12,6 @@ This tutorial assumes that you are already comfortable with:
 ## Why use a modeling tool?
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
 
-By default, `shr-cli` takes CIMPL models and exports several files:
-* **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
-* **ES6** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
-* **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
-* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by CIMCORE.
-* **JSON-Schema** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
-* **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
-
-Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
-
 ## Data Models, Maps, and Value Sets
 With a few exceptions, CIMPL input files are either Data Models, Maps, or Value Sets.
 * **Data Models** are the backbone of your input - they define individual data elements, whether those data elements are nested within other data elements, and the cardinalities of those data elements, among other things
@@ -45,8 +35,27 @@ Create a directory that shares the same parent folder as your `shr-cli` installa
 [parent directory]
 |- shr-cli
 |- zoo
+<<<<<<< Updated upstream
 ```
 Enter the `zoo` directory (`cd zoo`).
+=======
+``` 
+Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files into the zoo directory to ensure that the `shr-cli` tool runs properly.  From the `zoo directory`, run the following commands:
+* `cp ../poplin_cimpl/core* .`
+* `cp ../poplin_cimpl/base* .`
+
+Your directory structureshould now look like this:
+```
+[parent directory]
+|- shr-cli
+|- zoo
+  |- base_map.txt
+  |- base.txt
+  |- core_map.txt
+  |- core_vs.txt
+  |- core.txt
+```
+>>>>>>> Stashed changes
 
 ## Data Elements Header
 The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
@@ -188,7 +197,7 @@ ValueSet: AnimalTypeVS // These are the major classes of animal that we want to 
 #bird           "Birds are characterized by their coats of feathers, their warm-blooded metabolisms, their memorable songs (at least in certain species), and their ability to adapt to a wide range of habitats"
 #mammal         "Mammals are characterized by their hair or fur (which all species possess during some stage of their life cycles), the milk with which they suckle their young, and their warm-blooded metabolisms"
 ```
-Each value is prefaced by a hash symbol (`#`) and followed by a description enclosed in quotation marks. By convention, each value should use [snake_case formatting](https://en.wikipedia.org/wiki/Snake_case).
+Each value is prefaced by a hash symbol (`#`) and followed by a description enclosed in quotation marks. By convention, each value should use lowercase [snake_case formatting](https://en.wikipedia.org/wiki/Snake_case).
 
 We've defined our custom `ValueSet` but we still need to add it to our `DataElement` file, so open `zoo_animal.txt` and add the full definition for our `AnimalType`:
 ```
@@ -293,13 +302,60 @@ Huh - it looks like we have an error.  That's okay!  This is pretty common in de
 We defined our `Name` element as a `string`, but the `name` attribute on the FHIR `Patient` record has the type of `HumanName`.  We have two options:
 1. We can redefine the `Name` element as a `HumanName`, define the `HumanName` datatype, and redo the mapping so the `Name` element is properly mapped to FHIR fields
 2. We can remove the mapping from `Name` to the `name` attribute on the FHIR patient and allow the `Name` to be created as an extension
-Let's take the easiest path.
 
-* TODO: Define `AnimalType` element
-* TODO: Re-run `shr-cli`
-* TODO: Open FHIR output and explain how items were mapped
-* TODO: Run FHIR IG generator
-* TODO: Open FHIR IG and explain parts of the generated profile
+Let's take the easier path of removing the mapping for `Name`.  Change your `zoo_animal_map.txt` file to:
+```
+Grammar: Map 5.0
+Namespace: zoo.animal
+Target: FHIR_STU_3
+
+Animal maps to Patient:
+  DateOfBirth maps to birthDate
+  DeceasedStatus maps to deceased[x].boolean
+```
+With the `Name` field removed from the mapping, the `shr-cli` output should run without errors:
+```
+computer:shr-cli username$ node . ../zoo -o ../zoo/out
+[18:06:56.010Z]  INFO shr: Starting CLI Import/Export
+[18:07:00.775Z]  INFO shr: Compiling Documentation for 3 namespaces... (module=shr-json-javadoc)
+[18:07:00.881Z]  INFO shr: Building documentation pages for 31 elements... (module=shr-json-javadoc)
+[18:07:01.135Z]  INFO shr: Finished CLI Import/Export
+------------------------------------------------------------
+Elapsed time: 5.136s
+0 errors
+0 warnings
+------------------------------------------------------------
+```
+Excellent.  You should find that the `out` directory in your `zoo` folder now contains quite a bit of material.  We'll explore its contents in the next section.
+
+## CIMPL Outputs
+By default, `shr-cli` takes CIMPL models and exports several files:
+* **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **ES6** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
+* **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
+* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by CIMCORE.
+* **JSON-Schema** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
+* **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
+
+Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
+
+For this tutorial, we will focus on the FHIR output.  Open the following file:
+```
+zoo/out/fhir/profiles/zoo-animal-Animal.json
+```
+This is a JSON representation of a FHIR profile.  It's a bit difficult to read in this form, but we can make it slightly more legible by creating a FHIR Implementation Guide.  From the `zoo` directory, run:
+```
+yarn run ig:publish -ig ../zoo/out/fhir/guide/ig.json
+```
+* TODO: try this on OuterNet and determine whether the syntax is correct
+
+_Note: if this fails, see the `shr-cli` README for more [detailed instructions on running the FHIR IG generator](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide)._
+
+Open the following file:
+```
+zoo/out/fhir/guide/output/qa.html
+```
+
 
 # Improving your First Data Model
 
