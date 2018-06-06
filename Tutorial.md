@@ -355,57 +355,48 @@ AnimalType is #bird
 
 Looks like this zoo has quite the display! We've added three specific animals to our model, `Lion`, `Shark`, and `Eagle`. Here you can see we did a couple new things:
 
-Firstly, because all three are animals, so we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This let's `Lion`, `Shark`, and `Eagle` inherit all of the properties (and mappings!) of `Animal`, so that we don't have to redefine them each time.
+Firstly, because all three are animals, so we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This let's `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. The best part is that since these animals are all based on `Animal`, it also inherits its `Mapping`, so until we want to add new fields, we don't have to create new mappings!
 
-Secondly, we've added a `Description` to each of the animals, that tell us a little more about the various animals in our zoo.
+Secondly, we've added a `Description` to each of the animals, that tell us a little more about the various animals in our zoo. As you can see from some our previous models, this is optional, but it can be helpful to give additional detail.
 
 Lastly, we've `constrained` each of these animals' `AnimalType` to make the model a little more specific to our creatures. If you remember in the original `AnimalType` definition, we said that its code must come from the `AnimalTypeVS` value set we defined. Looking at that value set, `#mammal`, `#fish`, and `#bird` all help categorize our creatures a little better. TODO: Explain constraint syntax
 
 _(This concept of `Constraints` is important to CIMPL and to making the models we develop as accurate as possible. We will keep coming back to this concept.)_
 
+
+
 * TODO: Other namespaces
 
+Now that our zoo is full of animals, the next question we have to ask ourselves, is where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.enclosure` namespace.
+
+Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_enclosure.txt` and create our header.
+
+
 ```
-Namespace: zoo.enclosures
+Namespace: zoo.enclosure
+Description: "Enclosure environments of the zoo"
+Uses: shr.core, shr.base
+```
+
+Now let's add an `Enclosure` and add a couple more specific types of enclosures:
+
+```
+Namespace: zoo.enclosure
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 
 EntryElement: Enclosure
-1..1 DateOfBirth
-0..* Name
-1..1 DeceasedStatus
-0..1 AnimalType
+1..* Environment
+1..1 Dimensions
+1..1 Capacity
 
-  Element: DateOfBirth
-  Description: "A date of birth"
-  Value: date
+EntryElement: Jungle
 
-  Element: Name
-  Description: "A name used to refer to an animal"
-  Value: string
+EntryElement: Aquarium
 
-  Element: DeceasedStatus
-  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
-  Value: boolean
+EntryElement: Aviary
 
-  Element: AnimalType
-  Description: "Classification code of an animal"
-  Value: code from AnimalTypeVS
-
-EntryElement: Lion
-Based on: Animal
-Description: "The king of the jungle."
-AnimalType is #mammal
-
-EntryElement: Shark
-Based on: Animal
-Description: "The king of the ocean."
-AnimalType is #fish
-
-EntryElement: Eagle
-Based on: Animal
-Description: "The king of the sky."
-AnimalType is #bird
+TODO: Finish Enclosure and external namespaces
 ```
 
 
