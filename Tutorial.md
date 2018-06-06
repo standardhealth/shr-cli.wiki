@@ -37,8 +37,8 @@ Create a directory that shares the same parent folder as your `shr-cli` installa
 |- zoo
 ```
 Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files into the zoo directory to ensure that the `shr-cli` tool runs properly.  From the `zoo directory`, run the following commands:
-* `cp ../poplin_cimpl/core* .`
-* `cp ../poplin_cimpl/base* .`
+* `cp ../shr-cli/core* .`
+* `cp ../shr-cli/base* .`
 
 Your directory structureshould now look like this:
 ```
@@ -456,7 +456,6 @@ TODO: Finish Enclosure and external namespaces
 * TODO: Other Data Models
 
 # Advanced Topics
-* TODO: Running FHIR IG generator
 * TODO: config.json and IG declarations
 * TODO: Advanced slicing
 * TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
