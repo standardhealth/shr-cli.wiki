@@ -45,13 +45,13 @@ Create a directory that shares the same parent folder as your `shr-cli` installa
 [parent directory]
 |- shr-cli
 |- zoo
-``` 
+```
 Enter the `zoo` directory (`cd zoo`).
 
 ## Data Elements Header
 The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
 
-Create a file called `zoo_animal.txt` and open it.  
+Create a file called `zoo_animal.txt` and open it.
 
 To give our `zoo_animal.txt` file some context, we need to include some header information. Let's start with a line that describes what the file is:
 ```
@@ -302,8 +302,113 @@ Let's take the easiest path.
 * TODO: Open FHIR IG and explain parts of the generated profile
 
 # Improving your First Data Model
-* TODO: Other namespaces
+
+Now that we've built very simple models that help us capture Animal, we can expand it and make it a little more comprehensive.
+
+
 * TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
+
+Let's start by making a few more animals:
+
+```
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+
+  Element: Name
+  Description: "A name used to refer to an animal"
+  Value: string
+
+  Element: DeceasedStatus
+  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
+  Value: boolean
+
+  Element: AnimalType
+  Description: "Classification code of an animal"
+  Value: code from AnimalTypeVS
+
+EntryElement: Lion
+Based on: Animal
+Description: "The king of the jungle."
+AnimalType is #mammal
+
+EntryElement: Shark
+Based on: Animal
+Description: "The king of the ocean."
+AnimalType is #fish
+
+EntryElement: Eagle
+Based on: Animal
+Description: "The king of the sky."
+AnimalType is #bird
+```
+
+Looks like this zoo has quite the display! We've added three specific animals to our model, `Lion`, `Shark`, and `Eagle`. Here you can see we did a couple new things:
+
+Firstly, because all three are animals, so we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This let's `Lion`, `Shark`, and `Eagle` inherit all of the properties (and mappings!) of `Animal`, so that we don't have to redefine them each time.
+
+Secondly, we've added a `Description` to each of the animals, that tell us a little more about the various animals in our zoo.
+
+Lastly, we've `constrained` each of these animals' `AnimalType` to make the model a little more specific to our creatures. If you remember in the original `AnimalType` definition, we said that its code must come from the `AnimalTypeVS` value set we defined. Looking at that value set, `#mammal`, `#fish`, and `#bird` all help categorize our creatures a little better. TODO: Explain constraint syntax
+
+_(This concept of `Constraints` is important to CIMPL and to making the models we develop as accurate as possible. We will keep coming back to this concept.)_
+
+* TODO: Other namespaces
+
+```
+Namespace: zoo.enclosures
+Description: "Enclosure environments of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Enclosure
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+
+  Element: Name
+  Description: "A name used to refer to an animal"
+  Value: string
+
+  Element: DeceasedStatus
+  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
+  Value: boolean
+
+  Element: AnimalType
+  Description: "Classification code of an animal"
+  Value: code from AnimalTypeVS
+
+EntryElement: Lion
+Based on: Animal
+Description: "The king of the jungle."
+AnimalType is #mammal
+
+EntryElement: Shark
+Based on: Animal
+Description: "The king of the ocean."
+AnimalType is #fish
+
+EntryElement: Eagle
+Based on: Animal
+Description: "The king of the sky."
+AnimalType is #bird
+```
+
+
 * TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?)
 * TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?)
 * TODO: Other Data Models
