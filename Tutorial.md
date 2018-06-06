@@ -29,8 +29,12 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
 # Building Your First Data Model
-* TODO: We built a zoo (big picture english)
-* TODO: Introduce the first data model (animal)
+Let's get started with a data model using an example.  Say we've just [purchased a zoo](https://www.imdb.com/title/tt1389137/) and we want to define a data model for our new zoo, which will include things like:
+* Animals
+* Staff
+* Facilities
+* Food
+* etc.
 
 The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
 
@@ -48,7 +52,7 @@ Next, add your file to a `namespace`:
 Grammar: DataElement 5.0
 Namespace: zoo.animal
 ```
-The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited.
+The `namespace` allows you to define a scope for value sets, data elements, and data mappings. By convention, the `namespace` is period-delimited.  The filename (`zoo_animal.txt`) doesn't have to match, but it's good practice to keep the two consistent, albeit with underscores instead of periods.
 
 While we're at it, let's give this file a description:
 ```
@@ -56,7 +60,7 @@ Grammar: DataElement 5.0
 Namespace: zoo.animal
 Description: "Animal residents of the zoo"
 ```
-Descriptions can include any characters and be as long as you need, but it is good practice to keep them short and simple.
+Descriptions can include any characters (except quotation marks) and be as long as you need, but it is good practice to keep them short and simple.
 
 By default, we'll need to include some basic modeling building blocks with the `uses` keyword:
 ```
@@ -65,7 +69,7 @@ Namespace: zoo.animal
 Description: "Animal residents of the zoo"
 Uses: shr.core, shr.base
 ```
-Once our zoo gets more complicated, we will need to add more to the `uses` statement, but for now we're just including the basic building blocks that all CIMPL models would not want to redefine (e.g.,  `Entry`, `Quantity`, `CodeSystem`, etc.).
+Once our zoo gets more complicated, we will need to add more to the `uses` statement, but for now we're just including the basic building blocks that all CIMPL models would not want to redefine (e.g., `Entry`, `Quantity`, `CodeSystem`, etc.).
 
 Great!  That's it for the `DataElement` file header.
 
@@ -81,7 +85,7 @@ EntryElement: Animal
 ```
 Since we plan to map this element to some output (we'll get into mapping later), we're using the term `EntryElement` to describe our `Animal`.  Eventually, this element will have data _entered_ directly into it, thus `EntryElement` and not just `Element`.
 
-Let's start with some simple attributes for our animal:
+Let's add some attributes to our animal:
 ```
 Grammar: DataElement 5.0
 Namespace: zoo.animal
@@ -91,33 +95,92 @@ Uses: shr.core, shr.base
 EntryElement: Animal
 1..1 DateOfBirth
 0..* Name
-0..1 AnimalType
 1..1 DeceasedStatus
+0..1 AnimalType
 ```
-* TODO: date, string, code, boolean
-* TODO: explain why we need a value set for Animal Type
+We've added four separate attributes to this `Animal`: `DateOfBirth`, `Name`,  `AnimalType`, and `DeceasedStatus`.  Users familiar with traditional [cardinality notation for data modeling](https://en.wikipedia.org/wiki/Cardinality_(data_modeling)#Application_program_modeling_approaches) will notice that the `DateOfBirth` and `DeceasedStatus` fields are required and can only appear once, while the `AnimalType` is optional and an Animal can have an arbitrary number of `Name`s.
 
-Create a file called `zoo_animal_vs.txt` and open it.
+Currenlty, CIMPL doesn't know how to interpret these child elements, so let's define them, starting with `DateofBirth`:
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+```
+We've defined `DateOfBirth` as an `Element`, added a short `Description`, and assigned a `Value` of `date`, which is one of the primitive data types that CIMPL accepts (TODO: link to CIMPL primitives).  CIMPL is whitespace-agnostic, so the indentation is not necessary, but it is good practice to indent child elements underneath their parents.  `Element`s can get more complicated but let's leave it at that.
+
+Now that you know the basic structure of an `Element`, let's define `Name` and `DeceasedStatus` (as a `string` and `boolean`, respectively):
+```
+Grammar: DataElement 5.0
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+
+  Element: Name
+  Description: "A name used to refer to an animal"
+  Value: string
+
+  Element: DeceasedStatus
+  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
+  Value: boolean
+```
+Since we want `AnimalType` to be restricted to a certain set of values, we need to define a custom `ValueSet` file.  Create a file called `zoo_animal_vs.txt` and open it.
 
 ## Value Sets
-TODO: Build header
+Just like we did for the `DataElement` file, we need to define some header information for our `ValueSet` file:
 ```
 Grammar: ValueSet 5.0
 Namespace: zoo.animal
 ```
-TODO: Build `AnimalTypeVS`
+That's it!  Since the `ValueSet` file is in the same `namespace` as our `DataElement` file, we don't need to add a `Description`.
+
+Start defining our `AnimalType` value set by giving it a name:
+```
+Grammar: ValueSet 5.0
+Namespace: zoo.animal
+
+ValueSet: AnimalTypeVS // These are the major classes of animal that we want to model.
+```
+By convention, all value sets should be Pascal case and end with `VS`.  You may notice that we've added a comment to the value set after the double-slash (`//`).  CIMPL uses [JavaScript comment syntax](https://www.w3schools.com/js/js_comments.asp) and you can add comments in your files to give extra context to certain items.  They aren't required, but could be helpful later on when you are reviewing the file.
+
+TODO: Why isn't there a colon after the `ValueSet` name like there is for `Element` and `Map` files?
+
+With the value set named, let's go ahead and add some values:
 ```
 Grammar: ValueSet 5.0
 Namespace: zoo.animal
 
 ValueSet: AnimalTypeVS // These are the major classes of animal that we want to model.
 #invertebrate   "Invertebrates are characterized by their lack of backbones and internal skeletons"
-#fish           "Fish breathe using gills, and are equipped with "lateral lines" that detect water currents and even electricity"
+#fish           "Fish breathe using gills, and are equipped with 'lateral lines' that detect water currents and even electricity"
 #amphibian      "Amphibians are characterized by their semi-aquatic lifestyles (they have to stay near bodies of water, both to maintain the moisture of their skin and to lay their eggs)"
-#reptile        "Reptiles are characterized by their cold-blooded metabolisms, their scaly skin, and their leathery eggs, which, unlike amphibians, they can lay some distance away from bodies of water."
+#reptile        "Reptiles are characterized by their cold-blooded metabolisms, their scaly skin, and their leathery eggs, which, unlike amphibians, they can lay some distance away from bodies of water"
 #bird           "Birds are characterized by their coats of feathers, their warm-blooded metabolisms, their memorable songs (at least in certain species), and their ability to adapt to a wide range of habitats"
 #mammal         "Mammals are characterized by their hair or fur (which all species possess during some stage of their life cycles), the milk with which they suckle their young, and their warm-blooded metabolisms"
 ```
+Each value is prefaced by a hash symbol (`#`) and followed by a description enclosed in quotation marks. By convention, each value should use [snake_case formatting](https://en.wikipedia.org/wiki/Snake_case).
+
+That's it!  We have defined our `DataElement` file and a custom `ValueSet` for `AnimalType`, so we can map our model to its output.  Create a file called `zoo_animal_map.txt` and open it.
 
 ## Maps
 * TODO: Introduction to Map file
@@ -131,16 +194,19 @@ Animal Maps to Patient:
   DateOfBirth maps to birthDate
   DeceasedStatus maps to deceased.deceasedBoolean
 ```
-* TODO: Explain Target
-* TODO: Explain Mapping from Animal to Patient
+* TODO: Explain `Target` (and link to available options?)
+* TODO: Explain Mapping from `Animal` to `Patient`
 * TODO: Explain `maps to` syntax
-* TODO: Explain deceased.deceasedBoolean structure
-* TODO: Explain that AnimalType will be created as an extension
+* TODO: Explain `deceased.deceasedBoolean` structure
+* TODO: Explain that `AnimalType` will be created as an extension
 
 ## Execution and Error Identification
-* TODO: Run shr-cli and fail because DateOfBirth, Name, DateOfBirth, and DeceasedStatus are not defined
-* TODO: Define DateOfBirth, Name, DateOfBirth, and DeceasedStatus
-* TODO: Re-run shr-cli
+* TODO: Run shr-cli and fail because `AnimalType` is not defined as an element
+* TODO: Define `AnimalType` element
+* TODO: Re-run `shr-cli`
+* TODO: Open FHIR output and explain how items were mapped
+* TODO: Run FHIR IG generator
+* TODO: Open FHIR IG and explain parts of the generated profile
 
 # Improving your First Data Model
 * TODO: Other namespaces
@@ -158,6 +224,7 @@ Animal Maps to Patient:
 * TODO: Debugging
 * TODO: Others?
 
+TODO: Move everything below to the CIMPL documentation?
 ## Workflow
 TODO: What is the expected workflow for someone developing CIMPL definitions – do I start with FHIR and figure out how to map the resources to various data elements for my use case or do I start with the data elements I know I need to model and map to FHIR?  Do I need to trace elements all the way back to basic concepts (e.g., RelatedPerson -> Role -> Party -> Content -> Any) like SHR does, or can I just define them as-is?
 
