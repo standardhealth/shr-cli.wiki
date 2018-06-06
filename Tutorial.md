@@ -29,18 +29,30 @@ With a few exceptions, CIMPL input files are either Data Models, Maps, or Value 
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
 
 # Building Your First Data Model
-Let's get started with a data model using an example.  Say we've just [purchased a zoo](https://www.imdb.com/title/tt1389137/) and we want to define a data model for our new zoo, which will include things like:
+Let's get started with a data model using an example.  Say we've just [purchased a zoo](https://www.imdb.com/title/tt1389137/) and we want to define a data model for the animal clinic at our new zoo, which could include things like:
 * Animals
 * Staff
 * Facilities
+* Medicines
 * Food
 * etc.
 
+## CIMPL Environment Setup
+Before we develop any models, let's make sure our environment is set up.  If you haven't already done so, [download the latest version](https://github.com/standardhealth/shr-cli/releases) of `shr-cli`, the command-line utility for compiling CIMPL files.  The the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) documentation can help you through a basic test of this tool.
+
+Create a directory that shares the same parent folder as your `shr-cli` installation and name it `zoo`.  Your directory structure should look like this:
+```
+[parent directory]
+|- shr-cli
+|- zoo
+``` 
+Enter the `zoo` directory (`cd zoo`).
+
+## Data Elements Header
 The core part of any data model is the definition of its data elements.  Many modeling tools use diagrams or database tables to define their data elements, but CIMPL is defined using plain text.
 
 Create a file called `zoo_animal.txt` and open it.  
 
-## Data Elements Header
 To give our `zoo_animal.txt` file some context, we need to include some header information. Let's start with a line that describes what the file is:
 ```
 Grammar: DataElement 5.0
@@ -180,24 +192,81 @@ ValueSet: AnimalTypeVS // These are the major classes of animal that we want to 
 ```
 Each value is prefaced by a hash symbol (`#`) and followed by a description enclosed in quotation marks. By convention, each value should use [snake_case formatting](https://en.wikipedia.org/wiki/Snake_case).
 
+We've defined our custom `ValueSet` but we still need to add it to our `DataElement` file, so open `zoo_animal.txt` and add the full definition for our `AnimalType`:
+```
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+
+  Element: Name
+  Description: "A name used to refer to an animal"
+  Value: string
+
+  Element: DeceasedStatus
+  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
+  Value: boolean
+
+  Element: AnimalType
+  Description: "Classification code of an animal"
+  Value: code from AnimalTypeVS
+```
+Now, `AnimalType` will be restricted to the values defined in our custom value set, thanks to the `code from [ValueSet]` syntax.
+
 That's it!  We have defined our `DataElement` file and a custom `ValueSet` for `AnimalType`, so we can map our model to its output.  Create a file called `zoo_animal_map.txt` and open it.
 
 ## Maps
-* TODO: Introduction to Map file
+Our data model is fully defined, but we still need to map it to an output format.  Currently, CIMPL only supports output to various versions of the [FHIR specification](http://hl7.org/fhir/patient.html).
+
+Let's create the file header for our map:
+```
+Grammar: Map 5.0
+Namespace: zoo.animal
+Target: FHIR_STU_3
+```
+In this case, we plan to map our data model to FHIR resources, so we are using `FHIR_STU_3` as our target model (TODO: link to available target options?).
+
+Next, we map our `EntryElement` to its FHIR counterpart:
 ```
 Grammar: Map 5.0
 Namespace: zoo.animal
 Target: FHIR_STU_3
 
-Animal Maps to Patient:
+Animal maps to Patient:
+```
+For our clinic, it makes sense to map animals as [`Patient` resources in FHIR](http://hl7.org/fhir/patient.html), since they will be the entities receiving care.  In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
+
+Let's map our animal attributes. The `name` and `birthDate` fields exist in the [FHIR Patient resource](http://hl7.org/fhir/patient.html), so it looks like they will be simple mappings from our `Name` and `DateOfBirth` attributes:
+```
+Grammar: Map 5.0
+Namespace: zoo.animal
+Target: FHIR_STU_3
+
+Animal maps to Patient:
   Name maps to name
   DateOfBirth maps to birthDate
-  DeceasedStatus maps to deceased.deceasedBoolean
 ```
-* TODO: Explain `Target` (and link to available options?)
-* TODO: Explain Mapping from `Animal` to `Patient`
-* TODO: Explain `maps to` syntax
-* TODO: Explain `deceased.deceasedBoolean` structure
+The FHIR Patient resouce has a boolean to indicate whether the patient is deceased, but it isn't a direct field on the Patient resource.  Instead, it is part of a `deceased[x]` hierarchy.  Since this allows for a choice of data types, we have to map specifically to the deceased boolean:
+```
+Grammar: Map 5.0
+Namespace: zoo.animal
+Target: FHIR_STU_3
+
+Animal maps to Patient:
+  Name maps to name
+  DateOfBirth maps to birthDate
+  DeceasedStatus maps to deceased[x].boolean
+```
+That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of the fields on the FHIR Patient resource.  There are fields for `Animal.
 * TODO: Explain that `AnimalType` will be created as an extension
 
 ## Execution and Error Identification
