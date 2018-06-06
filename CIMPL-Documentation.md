@@ -56,7 +56,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 
 ## General Overview
 
-The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles. 
+The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles.
 
 ### Conventions and Constraints
 
@@ -80,7 +80,7 @@ Grammar:        DataElement 5.0
 
 _Note: any periods in the `namespace` should be replaced by underscores_
 
-##### Namespaces: 
+##### Namespaces:
 A namespace conventionally is denominated by the authoring organization and the broad category of elements the namespace defines, delineated by a period. For example:
 ```
 Namespace: shr.oncology
@@ -88,7 +88,7 @@ Namespace: shr.oncology
 _Note: The organization name is recommended, but not required,_ ```Namespace: oncology``` _is also allowed._
 
 ##### Elements
-Elements are conventionally defined in [Pascal Casing](http://wiki.c2.com/?PascalCase). For example: 
+Elements are conventionally defined in [Pascal Casing](http://wiki.c2.com/?PascalCase). For example:
 ```
 Element: GeologicalLocation
 ```
@@ -117,15 +117,30 @@ There is, however, a requirement for a file's header information to be at the to
 See: [Namespace](#namespace) and [Sample Namespace And Data Element](#sample-namespace-and-data-element)
 
 #### Naming Collisions
-TODO: What happens when two elements in the same namespace have the same name?  What happens when two elements in a different namespace (but one is called in `Uses`) have the same name?
+
+CIMPL does not support duplicate element names within a namespace. However, you are allowed to reuse an element name across different namespaces. In the case that you come across a collision due to an included namespace in `Uses`, you have to refer to the element by its [Fully Qualified Name](#fqn).
+
+#### Versioning
+
+CIMPL follows the [Semantic Versioning](https://semver.org) convention (MAJOR.MINOR.PATCH).
+
+* MAJOR: A breaking change. This is reserved for drastic grammar overhauls. Does not support backwards compatibility to other major version releases.
+* MINOR: Feature updates. Allows for backwards compatability within the major version.
+* PATCH: Minor updates and bug fixes. Allows for backwards compatability within the major version.
+
+CIMPL is currently on major version 5.
+
+For a full changelog, see the [Release Notes](https://github.com/standardhealth/shr-cli/releases).
+
+TODO: Find MAJOR release differences
 
 ***
 
 ## Sample Namespace and Data Element
 ```
-Grammar:        DataElement 4.1
+Grammar:        DataElement 5.0
 Namespace:      shr.environment
-Description:    "The SHR Environment domain contains definitions related to 
+Description:    "The SHR Environment domain contains definitions related to
                 surroundings experienced by the person of record."
 Uses:           shr.core, shr.base, shr.allergy, shr.observation, shr.medication
 Codesystem:     LNC = http://loinc.org
@@ -148,45 +163,59 @@ Defines the grammar version.
 
 | Keywords | Example |
 |----------|---------|
-| `Grammar` | `Grammar: DataElement 4.1` |
+| `Grammar` | `Grammar: DataElement 5.0` |
 
-TODO: Allowable values
-TODO: Versioning information
+The grammar version gives information on the _file type_ and the _version_.
+
+There are three possible options for file type:
+1. `DataElement`
+2. `ValueSet`
+3. `Mapping`
+
+The version details the MAJOR and MINOR version the file was written for. The language is backwards compatibile within the MAJOR version number, i.e. `DataElement 5.0` files will compile without problems on the `5.9.0` tooling. For more information, see [Versioning](#versioning).
 
 #### Declaration
-Defines the name of the namespace.
+Defines the name of the namespace, which serves as a broad grouping of DataElements, ValueSets and Mappings within a domain.
 
 | Keywords | Example |
 |----------|---------|
 | `Namespace` | `Namespace: shr.environment` |
 
-TODO: Allowable Values
-TODO: Best practice
-TODO: Conflicts
+The namespace can be any number of lowercase period delimited words.
+
+Best practice is to follow the naming convention pattern of `organization`.`domain` (followed by subdomains if necessary).
+
+The tooling will not allow for duplicate namespaces.
+
+_(Note: While it is best practice to use only lower case letters, the strict requirements only require the word to begin with a lowercase letter. The rest of the namespace allows for mixed casing and hyphens)_
 
 #### Description
-Provides a desription of the namespace.
+Provides a description of the namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Description` | `Description: "The SHR Environment domain contains definitions related to surroundings experienced by the person of record."` |
 
-TODO: Null description
-TODO: Best practice:
-TODO: Allowable text
-TODO: Unique
+The namespace description is optional, but recommended.
+
+Best practice is to write human readable text using the [ASCII](https://en.wikipedia.org/wiki/ASCII) standard.
+
+There is no strict requirement for unique descriptions, and as such you will not run into description collisions.
+
+_(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://unicode.org/standard/WhatIsUnicode.html) characters within enclosed double quotation marks (`"`), certain exporters such as the FHIR exporter will object to non-[ASCII](https://en.wikipedia.org/wiki/ASCII) text.)_
 
 #### Uses
-Provides a list of the namespaces used within the current namespace.
+Provides a list of the namespaces used within the current namespace. Namespace inclusion allows you to use `DataElement`s and `ValueSet`s defined in other namespaces.
 
 | Keywords | Example |
 |----------|---------|
 | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
 
-TODO: What is necessary
-TODO: Explain namespace inheritance
-TODO: Namespace collision 
-TODO: Ordinality
+Currently in CIMPL 5, it is *required* that you import `shr.core` and `shr.base` for the tooling to run.
+
+ _(In the case of name collisions, you will have to indicidate `DataElement`s by their [Fully Qualified Name](#fqn))._
+
+The order of inclusion has no effect.
 
 #### Url Shorthands
 Allows for abbreviations of long urls.
@@ -195,18 +224,25 @@ Allows for abbreviations of long urls.
 |----------|---------|
 | `Path` | `Path: FHIR = http://hl7.org/fhir/ValueSet` |
 
-TODO: Necessary? Why?
-TODO: Explain parts
+This functionality is completely optional, but it is provided to make authoring easier.
+
+The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)._
 
 #### Codesystems
-Allows for abbrevations of codesystems.
+Allows for abbrevations of codesystems. In order to use code systems in a DataElement definition or constraint, it is necessary to first define them in the file header (this is largely due to the complexity of codesystems' direct code references).
 
 | Keywords | Example |
 |----------|---------|
 | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
 
-TODO: Necessary? Why?
-TODO: Explain parts (ALL CAPS)
+You must define each codesystem you use in separate definitions across multiple lines, e.g.
+
+```
+Codesystem: LNC = http://loinc.org
+Codesystem: SCT = http://sct.org
+```
+
+The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)_.
 
 ## Data Element
 
@@ -219,31 +255,30 @@ The name of the element.
 |----------|---------|
 | `Element` | `Element: Observation` |
 | `EntryElement` | `EntryElement: FinancialSituation` |
+| `Abstract Element` | `Abstract Element: Any` |
 
-* TODO: `Abstract Element` example
 * TODO: Explain spacing discrepancy
 * TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
 
 #### Concept Code
-Provides the concept code for the element.
+Provides the concept code for the element. Concept codes for the meaning of the defined structure (SNOMED CT and LOINC codes, as an example). While optional, it is recommended you define the concept of an element.
 
 | Keywords | Example |
 |----------|---------|
 | `Concept` | `Concept: MTH#C0516918` |
 
-* TODO: Explain what concept is
-* TODO: Explain where it goes
-* TODO: Explain why it is or isn't needed
+To see how it relates to FHIR output, see [StructureDefinition.keyword](http://hl7.org/fhir/structuredefinition-definitions.html#StructureDefinition.keyword).
 
 #### Inheritance
-Provides the parent element from which the properties are inherited.
+Provides the parent element from which the properties are inherited. This works similar to class inheritance in object orientated programming. Additionally, mappings are inherited alongside properties.
 
 | Keywords | Example |
 |----------|---------|
 | `Based on` | `Based on: Panel` |
 
-* TODO: Explain: Multiple inheritance / Alternatives
-* TODO: Explain Selective inheritance
+Multiple inheritance is currently removed from CIMPL support.
+
+Selective inheritance is achievable through 'zeroing out' inherited properties. See [Cardinality](#cardinality)
 
 #### Description
 The textual description of the element.
@@ -252,20 +287,34 @@ The textual description of the element.
 |----------|---------|
  `Description` | `Description: "Measures of the ability of the..."` |
 
-* TODO: Why description / uniqueness / ibid
+The element description is optional, but recommended.
+
+Best practice is to write human readable text using the [ASCII](https://en.wikipedia.org/wiki/ASCII) standard.
+
+There is no strict requirement for unique descriptions, and as such you will not run into description collisions.
+
+To see how it relates to FHIR output, see [StructureDefinition.description](http://hl7.org/fhir/structuredefinition-definitions.html#StructureDefinition.description).
+
+_(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://unicode.org/standard/WhatIsUnicode.html) characters within enclosed double quotation marks (`"`), certain exporters such as the FHIR exporter will object to non-[ASCII](https://en.wikipedia.org/wiki/ASCII) text.)_
 
 ### Fields
 
 #### Value
-Defines what the element is.
+Defines what the element is. You are allowed to declare a value to be either a [primitive](#primitives) or a DataElement.
+
+* TODO: make primitive description
 
 | Keywords | Example |
 |----------|---------|
-| `Value` | `Value: CodeableConcept from QualitativeLikelihoodVS` |
+| `Value` | `Value: CodeableConcept` |
+|         | `Value: string` |
 
-* TODO: Explain what value is
-* TODO: Explain what you can do with a value element side
-* TODO: Explain what you can do with a value mapping side
+Value is an optional special field on an element that correspond more heavily to what the element _is_.
+
+You are also allowed to constrain the value similar to other [fields](#field).
+
+On the mapping side, you are able to map the value like any other field.
+
 * TODO: Explain value quirkiness
 
 #### Field
@@ -275,9 +324,9 @@ Object properties on the element.
 |----------|---------|
 || `0..1  AnnualIncome` |
 
-* TODO: Allowable cardinalities
-* TODO: How to refer to fields (naming collisions)
-* TODO: explain ref()
+In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fqn);
+
+In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
 
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
@@ -306,8 +355,15 @@ Specifies specific codes to be included in the value.
 
 | Keywords | Example |
 |----------|---------|
-| `includes` | `ProblemCategory includes #adverse_reaction` |
 | `includes` | `Category includes LNC#54511-1 "Behavior"` |
+| `includes` | `ProblemCategory includes #adverse_reaction` |
+
+* TODO: confirm the functionality of this constraint
+
+The first example above expands `Category` to include `54511-1` from the LOINC codesystem. Additionally, it is given a brief textual description of `"Behavior"`.
+
+The second example above expands the allowable codes in `ProblemCategory` to include `#adverse_reaction`. Unlike the first example, the value set does not precede the code, because it has defined on `ProblemCategory`'s parent using a [`from`](#value-set) statement. Additionally, there is no textual description, as that is optional.
+
 
 #### Type
 Further defines a value to be a more specific type of the value.
@@ -316,6 +372,8 @@ Further defines a value to be a more specific type of the value.
 |----------|---------|
 | `is type` | `Quantity is type DollarAmount` |
 
+Use case: If we have an abstract element, and we are making a more specific version of that element, we also want to make its fields more specific. For instance, if we have a DataElement `Person` which has a field `Pet`, and we making a more specific person `DogOwner` and we want to further specify its pet. In this case, we could constrain `Pet is type Dog`.
+
 #### Includes Type
 Specifies the specific quantity of particular types of objects within the value.
 
@@ -323,13 +381,29 @@ Specifies the specific quantity of particular types of objects within the value.
 |----------|---------|
 | `includes` | `includes 0..1	PhysicalActivityLevel` |
 
+An includes code constraint is made of the following structure:
+```
+`Element` includes (`Codesystem`)#`code` (`"Display"`)
+```
+
+
 #### Cardinal
 How many instances of the value are to be expected.
+
+The first digit indicates the minimum quantity, and additionally by setting it to `0` or to `1`, has the effect of making a field optional or required.
+
+The second digit expresses the upper bound. To express no upper bound, a `*` can be used in place of a number.
+
+When constraining an inherited field, you can only retain the previous cardinality, or constrain it to be narrower.
+
+_Note: By constraining it to 0..0, you can remove an inherited field from an element._
 
 | Keywords | Example |
 |----------|---------|
 || `0..* LanguageUsed` |
 || `1..2 GovernmentIssuedID` |
+
+
 
 #### Fixed Type
 Fixes the value to a specifc code or boolean value.
@@ -382,12 +456,16 @@ Defines the grammar version.
 |----------|---------|
 | `Grammar` | `Grammar: Map 5.0` |
 
+Refer to [Grammar](#grammar-1)
+
 #### Namespace
 Defines the name of the namespace.
 
 | Keywords | Example |
 |----------|---------|
 | `Namespace` | `Namespace:	shr.allergy` |
+
+Refer to [Namespace](#namespace-1)
 
 ### Element Mapping
 Maps a cimpl element to a FHIR element.
