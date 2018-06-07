@@ -2,10 +2,11 @@ _This is an extensive tutorial, meant to educate people about many different asp
 
 # Table of Contents
 
-#### [1 Background](#background)
+**[1 Background](#background)**
 * [1.1 Why use a modeling tool?](#why-use-a-modeling-tool)
 * [1.2 Data Models, Maps, and Value Sets](#data-models-maps-and-value-sets)
-#### [2 Building Your First Data Model](#building-your-first-data-model)
+
+**[2 Building Your First Data Model](#building-your-first-data-model)**
 * [2.1 CIMPL Environment Setup](#cimpl-environment-setup)
 * [2.2 Data Elements Header](#data-elements-header)
 * [2.3 Create an Animal](#create-an-animal)
@@ -13,8 +14,10 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [2.5 Maps](#maps)
 * [2.6 Execution and Error Identification](#execution-and-error-identification)
 * [2.7 CIMPL Outputs](#cimpl-outputs)
-#### [3 Improving Your First Data Model](#improving-your-first-data-model)
-#### [4 Advanced Topics](#advanced-topics)
+
+**[3 Improving Your First Data Model](#improving-your-first-data-model)**
+
+**[4 Advanced Topics](#advanced-topics)**
 
 # Background
 This tutorial assumes that you are already comfortable with:
