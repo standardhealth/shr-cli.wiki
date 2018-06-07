@@ -15,7 +15,7 @@
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
 | 11001          | Element name '`$NAME`' should begin with a capital letter          | Rename the specified Element |
 | 03005          | No mapping to '`$ELEMENT PATH`'. This property is core to the target resource and usually should be mapped.
-| 13022          | Mismatched types. Cannot map `$SOURCE_VALUE` to `$MAPPING`. |
+| 13022          | Mismatched types. Cannot map `$SOURCE_VALUE` to `$MAPPING`. | Find the `EntryElement` referenced in the error details and change it to match the data type of the target field.
 
 # All Warning Codes
 
@@ -126,7 +126,7 @@
 | 13019          | Cannot constrain cardinality to `$CARD` because there is no tail cardinality min that can get us there |
 | 13020          | Cannot constrain cardinality to `$CARD` because there is no tail cardinality max that can get us there |
 | 13021          | Cannot constrain cardinality to `$CARD` because there is no tail cardinality that can get us there |
-| 13022          | Mismatched types. Cannot map `$SOURCE_VALUE` to `$MAPPING`. |
+| 13022          | Mismatched types. Cannot map `$SOURCE_VALUE` to `$MAPPING`. | Find the `EntryElement` referenced in the error details and change it to match the data type of the target field.
 | 13023          | Cannot resolve element definition for `$ELEMENT` |
 | 13024          | Failed to resolve element path from `$ELEMENT` to `$PATH` |
 | 13025          | Applying constraints to profiled children not yet supported. SHR doesn\ |

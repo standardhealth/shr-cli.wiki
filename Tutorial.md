@@ -316,6 +316,8 @@ We defined our `Name` element as a `string`, but the `name` attribute on the FHI
 1. We can redefine the `Name` element as a `HumanName`, define the `HumanName` datatype, and redo the mapping so the `Name` element is properly mapped to FHIR fields
 2. We can remove the mapping from `Name` to the `name` attribute on the FHIR patient and allow the `Name` to be created as an extension
 
+_Note: for more information about possible errors, see the [Error Message Documentation](https://github.com/standardhealth/shr-cli/wiki/Error-Message-Documentation)_
+
 Let's take the easier path of removing the mapping for `Name`.  Change your `zoo_animal_map.txt` file to:
 ```
 Grammar: Map 5.0
