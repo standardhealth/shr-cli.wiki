@@ -25,8 +25,9 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [3.4 Description](#description-1)
 * [3.5 Fields](#fields)
   * [3.5.1 Value](#value)
-  * [3.5.2 Field](#field)
-  * [3.5.3 Inherited Field](#inherited-field)
+  * [3.5.2 Primitives](#primitives)
+  * [3.5.3 Field](#field)
+  * [3.5.4 Inherited Field](#inherited-field)
 * [3.6 Field Constraints](#field-constraints)
   * [3.6.1 No Constraint](#no-constraint)
   * [3.6.2 Cardinality](#cardinality)
@@ -314,11 +315,31 @@ Defines what the element is. You are allowed to declare a value to be either a [
 
 Value is an optional special field on an element that correspond more heavily to what the element _is_.
 
-You are also allowed to constrain the value similar to other [fields](#field).
+You are also allowed to [constrain the value](#field-constraints) similar to other fields.
 
 On the mapping side, you are able to map the value like any other field.
 
 * TODO: Explain value quirkiness
+
+#### Primitives
+CIMPL allows users to define fields as the following primitive data types:
+* [boolean](https://www.hl7.org/fhir/datatypes.html#boolean)
+* [integer](https://www.hl7.org/fhir/datatypes.html#integer)
+* [string](https://www.hl7.org/fhir/datatypes.html#string)
+* [decimal](https://www.hl7.org/fhir/datatypes.html#decimal)
+* [uri](https://www.hl7.org/fhir/datatypes.html#uri)
+* [base64Binary](https://www.hl7.org/fhir/datatypes.html#base64Binary)
+* [instant](https://www.hl7.org/fhir/datatypes.html#instant)
+* [date](https://www.hl7.org/fhir/datatypes.html#date)
+* [dateTime](https://www.hl7.org/fhir/datatypes.html#dateTime)
+* [time](https://www.hl7.org/fhir/datatypes.html#time)
+* [code](https://www.hl7.org/fhir/datatypes.html#code)
+* [oid](https://www.hl7.org/fhir/datatypes.html#oid)
+* [id](https://www.hl7.org/fhir/datatypes.html#id)
+* [markdown](https://www.hl7.org/fhir/datatypes.html#markdown)
+* [unsignedInt](https://www.hl7.org/fhir/datatypes.html#unsignedInt)
+* [positiveInt](https://www.hl7.org/fhir/datatypes.html#positiveInt)
+* [xhtml](https://www.hl7.org/fhir/datatypes.html#xhtml)
 
 #### Field
 Object properties on the element.
