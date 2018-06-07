@@ -17,6 +17,8 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [2.8 FHIR Output](#fhir-output)
 
 **[3 Improving Your First Data Model](#improving-your-first-data-model)**
+* [1.1 Inheritance](#inheritance)
+* [1.2 Managing Mulitple Namespaces](#managing-multiple-namespaces)
 
 **[4 Advanced Topics](#advanced-topics)**
 
@@ -54,20 +56,25 @@ Create a directory that shares the same parent folder as your `shr-cli` installa
 |- shr-cli
 |- zoo
 ```
-Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files into the zoo directory to ensure that the `shr-cli` tool runs properly.  From the `zoo directory`, run the following commands:
-* `cp ../shr-cli/core* .`
-* `cp ../shr-cli/base* .`
+Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files from the SHR specification into the zoo directory to ensure that the `shr-cli` tool runs properly.  Download the following files and place them in the `zoo` directory:
+* https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base.txt
+* https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base_map.txt
+* https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core.txt
+* https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core_map.txt
+* https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core_vs.txt
+
+TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself.
 
 Your directory structureshould now look like this:
 ```
 [parent directory]
 |- shr-cli
 |- zoo
-  |- base_map.txt
-  |- base.txt
-  |- core_map.txt
-  |- core_vs.txt
-  |- core.txt
+  |- shr_base_map.txt
+  |- shr_base.txt
+  |- shr_core_map.txt
+  |- shr_core_vs.txt
+  |- shr_core.txt
 ```
 
 ## Data Elements Header
@@ -449,6 +456,7 @@ This looks a lot more like the `DataElement` file.  All four of our `Animal` att
 
 Now that we've built very simple models that help us capture Animal, we can expand it and make it a little more comprehensive.
 
+## Inheritance
 
 * TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
 
@@ -499,15 +507,17 @@ AnimalType is #bird
 
 Looks like this zoo has quite the display! We've added three specific animals to our model, `Lion`, `Shark`, and `Eagle`. Here you can see we did a couple new things:
 
-Firstly, because all three are animals, so we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This let's `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. The best part is that since these animals are all based on `Animal`, it also inherits its `Mapping`, so until we want to add new fields, we don't have to create new mappings!
+Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. This includes `Mapping` inheritance, so until we want to add new fields, we don't have to create new mappings!
 
-Secondly, we've added a `Description` to each of the animals, that tell us a little more about the various animals in our zoo. As you can see from some our previous models, this is optional, but it can be helpful to give additional detail.
+Also, we've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
 
-Lastly, we've `constrained` each of these animals' `AnimalType` to make the model a little more specific to our creatures. If you remember in the original `AnimalType` definition, we said that its code must come from the `AnimalTypeVS` value set we defined. Looking at that value set, `#mammal`, `#fish`, and `#bird` all help categorize our creatures a little better. TODO: Explain constraint syntax
+Finally, we've `constrained` each of these animals' `AnimalType` to make the model more specific to our creatures. If you remember in the original `AnimalType` definition, we said that its code must come from the `AnimalTypeVS` value set we defined. Looking at that value set, `#mammal`, `#fish`, and `#bird` all help categorize our creatures a little better.
+
+* TODO: Explain constraint syntax
 
 _(This concept of `Constraints` is important to CIMPL and to making the models we develop as accurate as possible. We will keep coming back to this concept.)_
 
-
+## Managing Multiple Namespaces
 
 * TODO: Other namespaces
 
