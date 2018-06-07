@@ -9,44 +9,45 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [1.1.1 Whitespace](#whitespace)
   * [1.1.2 Naming Conventions](#naming-conventions)
   * [1.1.3 Ordinality](#ordinality)
-  * [1.1.3 Naming Collisions](#naming-collisions)
-#### [2 Namespace](#namespace)
+  * [1.1.4 Naming Collisions](#naming-collisions)
+  * [1.1.5 Versioning](#versioning)
+#### [2 File Headers](#file-headers)
 * [2.1 Grammar](#grammar)
-* [2.2 Declaration](#declaration)
-* [2.3 Description](#description)
+* [2.2 Namespace Declaration](#namespace-declaration)
+* [2.3 File Description](#file-description)
 * [2.4 Uses](#uses)
 * [2.5 Url Shorthands](#url-shorthands)
 * [2.6 Codesystems](#codesystems)
 #### [3. Data Element](#data-element)
-* [3.1 Required](#required)
-  * [3.1.1 Declaration](#declaration-1)
-  * [3.1.2 Concept Code](#concept-code)
-  * [3.1.3 Inheritance](#inheritance)
-  * [3.1.4 Description](#description-1)
-* [3.2 Fields](#fields)
-  * [3.2.1 Value](#value)
-  * [3.2.2 Field](#field)
-  * [3.2.3 Inherited Field](#inherited-field)
-* [3.3 Field Constraints](#field-constraints)
-  * [3.3.1 No Constraint](#no-constraint)
-  * [3.3.2 Includes Code](#includes-code)
-  * [3.3.3 Type](#type)
-  * [3.3.1 Includes Type](#includes-type)
-  * [3.3.2 Cardinal](#cardinal)
-  * [3.3.3 Fixed Type](#fixed-type)
-  * [3.3.3 Value Set](#value-set)
+* [3.1 Element Name Declaration](#element-name-declaration)
+* [3.2 Concept Code](#concept-code)
+* [3.3 Inheritance](#inheritance)
+* [3.4 Description](#description-1)
+* [3.5 Fields](#fields)
+  * [3.5.1 Value](#value)
+  * [3.5.2 Field](#field)
+  * [3.5.3 Inherited Field](#inherited-field)
+* [3.6 Field Constraints](#field-constraints)
+  * [3.6.1 No Constraint](#no-constraint)
+  * [3.6.2 Cardinality](#cardinality)
+  * [3.6.3 Fixed Value](#fixed-value)
+  * [3.6.4 Type](#type)
+  * [3.6.5 Value Set](#value-set)
+  * [3.6.6 Includes Code](#includes-code)
+  * [3.6.7 Includes Type](#includes-type)
 #### [4. Mappings](#mappings)
 * [4.1 Sample Mapping](#sample-mapping)
-* [4.2 Grammar](#grammar-1)
-* [4.3 Namespace](#namespace-1)
+* [4.2 Mapping Grammar](#mapping-grammar)
+* [4.3 Mapping Namespace](#mapping-namespace)
 * [4.4 Element Mapping](#element-mapping)
 * [4.5 Field Mapping](#field-mapping)
+* [4.6 Slicing](#slicing)
 #### [5. Value Sets](#value-sets)
 * [5.1 Sample Value Set](#sample-value-set)
-* [5.2 Grammar](#grammar-2)
-* [5.3 Namespace](#namespace-2)
+* [5.2 Value Set Grammar](#value-set-grammar)
+* [5.3 Value Set Namespace](#value-set-namespace)
 * [5.4 Codesystems](#codesystems-1)
-* [5.5 Declaration](#declaration-2)
+* [5.5 Value Set Declaration](#value-set-declaration)
 * [5.6 Description](#description-2)
 * [5.7 Code-Value Declaration](#code-value-declaration)
 #### [6. Future Architectural Considerations](#future-architectural-considerations)
@@ -136,7 +137,7 @@ TODO: Find MAJOR release differences
 
 ***
 
-## Sample Namespace and Data Element
+## Sample Data Element
 ```
 Grammar:        DataElement 5.0
 Namespace:      shr.environment
@@ -155,17 +156,19 @@ Value:          CodeableConcept is MTH#C0516918
 0..1            AnnualIncome
 0..*            IncomeSource
 ```
+TODO: What's with the weird indentation on `PanelCode` in the above example?
 
-## Namespace
+## File Headers
+Each CIMPL file contains header information that describes the file type, its scope and inheritance, and its purpose.  It also allows developers to create aliases for urls and code systems.
 
 #### Grammar
-Defines the grammar version.
+The `Grammar` keyword is used to define the file type and the version of CIMPL used in development/parsing.  This is required for all CIMPL files.
 
 | Keywords | Example |
 |----------|---------|
 | `Grammar` | `Grammar: DataElement 5.0` |
-
-The grammar version gives information on the _file type_ and the _version_.
+| `Grammar` | `Grammar: ValueSet 5.0` |
+| `Grammar` | `Grammar: Map 5.0` |
 
 There are three possible options for file type:
 1. `DataElement`
@@ -174,8 +177,8 @@ There are three possible options for file type:
 
 The version details the MAJOR and MINOR version the file was written for. The language is backwards compatibile within the MAJOR version number, i.e. `DataElement 5.0` files will compile without problems on the `5.9.0` tooling. For more information, see [Versioning](#versioning).
 
-#### Declaration
-Defines the name of the namespace, which serves as a broad grouping of DataElements, ValueSets and Mappings within a domain.
+#### Namespace Declaration
+The `Namespace` keyword defines the scope of the file and serves as a broad grouping of `DataElement`, `ValueSet` and `Map` files within a domain.
 
 | Keywords | Example |
 |----------|---------|
@@ -189,8 +192,8 @@ The tooling will not allow for duplicate namespaces.
 
 _(Note: While it is best practice to use only lower case letters, the strict requirements only require the word to begin with a lowercase letter. The rest of the namespace allows for mixed casing and hyphens)_
 
-#### Description
-Provides a description of the namespace.
+#### File Description
+The `Description` keyword provides the user the ability to define the purpose of the file, within the confines of a project.
 
 | Keywords | Example |
 |----------|---------|
@@ -205,20 +208,20 @@ There is no strict requirement for unique descriptions, and as such you will not
 _(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://unicode.org/standard/WhatIsUnicode.html) characters within enclosed double quotation marks (`"`), certain exporters such as the FHIR exporter will object to non-[ASCII](https://en.wikipedia.org/wiki/ASCII) text.)_
 
 #### Uses
-Provides a list of the namespaces used within the current namespace. Namespace inclusion allows you to use `DataElement`s and `ValueSet`s defined in other namespaces.
+The `Uses` keyword provides a list of the namespaces used within the current namespace. Namespace inclusion allows you to use `DataElement`s and `ValueSet`s defined in other namespaces.
 
 | Keywords | Example |
 |----------|---------|
 | `Uses` | `Uses: shr.core, shr.base, shr.allergy, shr.observation, shr.medication` |
 
-Currently in CIMPL 5, it is *required* that you import `shr.core` and `shr.base` for the tooling to run.
+In CIMPL version 5 and below, it is *required* that you import `shr.core` and `shr.base` for the tooling to run.
 
  _(In the case of name collisions, you will have to indicidate `DataElement`s by their [Fully Qualified Name](#fqn))._
 
 The order of inclusion has no effect.
 
 #### Url Shorthands
-Allows for abbreviations of long urls.
+The `Path` keyword allows for abbreviations of long urls.
 
 | Keywords | Example |
 |----------|---------|
@@ -229,7 +232,7 @@ This functionality is completely optional, but it is provided to make authoring 
 The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)._
 
 #### Codesystems
-Allows for abbrevations of codesystems. In order to use code systems in a DataElement definition or constraint, it is necessary to first define them in the file header (this is largely due to the complexity of codesystems' direct code references).
+The `Codesystem` keyword allows for abbrevations of codesystems. In order to use code systems in a DataElement definition or constraint, it is necessary to first define them in the file header (this is largely due to the complexity of codesystems' direct code references).
 
 | Keywords | Example |
 |----------|---------|
@@ -246,10 +249,8 @@ The abbreviation by convention should be be an all UPPER CASE word. _(Although, 
 
 ## Data Element
 
-### Required
-
-#### Declaration
-The name of the element.
+### Element Name Declaration
+The `Element` keyword allows users to define the name of the element and the lines following the `Element` keyword comprise the definition of that element.
 
 | Keywords | Example |
 |----------|---------|
@@ -260,16 +261,18 @@ The name of the element.
 * TODO: Explain spacing discrepancy
 * TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
 
-#### Concept Code
-Provides the concept code for the element. Concept codes for the meaning of the defined structure (SNOMED CT and LOINC codes, as an example). While optional, it is recommended you define the concept of an element.
+### Concept Code
+The `Concept` keyword is used to define the concept code for the element.  These are numerical codes that identify clinical terms, primitive or defined, organized in hierarchies.
 
 | Keywords | Example |
 |----------|---------|
 | `Concept` | `Concept: MTH#C0516918` |
 
+Concept codes for the meaning of the defined structure (SNOMED CT and LOINC codes, as an example). While optional, it is recommended you define the concept of an element.
+
 To see how it relates to FHIR output, see [StructureDefinition.keyword](http://hl7.org/fhir/structuredefinition-definitions.html#StructureDefinition.keyword).
 
-#### Inheritance
+### Inheritance
 Provides the parent element from which the properties are inherited. This works similar to class inheritance in object orientated programming. Additionally, mappings are inherited alongside properties.
 
 | Keywords | Example |
@@ -280,7 +283,7 @@ Multiple inheritance is currently removed from CIMPL support.
 
 Selective inheritance is achievable through 'zeroing out' inherited properties. See [Cardinality](#cardinality)
 
-#### Description
+### Description
 The textual description of the element.
 
 | Keywords | Example |
@@ -326,6 +329,8 @@ Object properties on the element.
 
 In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fqn);
 
+TODO: Describe FQN somewhere
+
 In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
 
 #### Inherited Field
@@ -339,56 +344,25 @@ Object properties on the element inherited from the parent or other elements.
 
 ### Field Constraints
 
-* TODO: Beef up explanations
+Fields can be constrained to further specify their acceptable values using [cardinalities](#cardinality) and keywords, e.g.:
+* [`is`](#fixed-value)
+* [`is type`](#type)
+* [`from`](#value-set)
+* [`includes`](#includes-code)
+
+TODO: Beef up explanations
 
 #### No Constraint
-A field without constraints.
+Fields can exist without any constraints.  They can also be constrained to a data type (or set of data types) without further constraining the possible values within that data type.
 
 | Keywords | Example |
 |----------|---------|
 || `0..1 GeopoliticalLocation` |
-|| `CodeableConcept` |
+|| `Value: CodeableConcept` |
 | `or` | `Value: unsignedInt or positiveInt` |
 
-#### Includes Code
-Specifies specific codes to be included in the value.
-
-| Keywords | Example |
-|----------|---------|
-| `includes` | `Category includes LNC#54511-1 "Behavior"` |
-| `includes` | `ProblemCategory includes #adverse_reaction` |
-
-* TODO: confirm the functionality of this constraint
-
-The first example above expands `Category` to include `54511-1` from the LOINC codesystem. Additionally, it is given a brief textual description of `"Behavior"`.
-
-The second example above expands the allowable codes in `ProblemCategory` to include `#adverse_reaction`. Unlike the first example, the value set does not precede the code, because it has defined on `ProblemCategory`'s parent using a [`from`](#value-set) statement. Additionally, there is no textual description, as that is optional.
-
-
-#### Type
-Further defines a value to be a more specific type of the value.
-
-| Keywords | Example |
-|----------|---------|
-| `is type` | `Quantity is type DollarAmount` |
-
-Use case: If we have an abstract element, and we are making a more specific version of that element, we also want to make its fields more specific. For instance, if we have a DataElement `Person` which has a field `Pet`, and we making a more specific person `DogOwner` and we want to further specify its pet. In this case, we could constrain `Pet is type Dog`.
-
-#### Includes Type
-Specifies the specific quantity of particular types of objects within the value.
-
-| Keywords | Example |
-|----------|---------|
-| `includes` | `includes 0..1	PhysicalActivityLevel` |
-
-An includes code constraint is made of the following structure:
-```
-`Element` includes (`Codesystem`)#`code` (`"Display"`)
-```
-
-
-#### Cardinal
-How many instances of the value are to be expected.
+#### Cardinality
+Cardinality defines the number of instances should exist for a value.
 
 The first digit indicates the minimum quantity, and additionally by setting it to `0` or to `1`, has the effect of making a field optional or required.
 
@@ -403,25 +377,62 @@ _Note: By constraining it to 0..0, you can remove an inherited field from an ele
 || `0..* LanguageUsed` |
 || `1..2 GovernmentIssuedID` |
 
-
-
-#### Fixed Type
-Fixes the value to a specifc code or boolean value.
+#### Fixed Value
+The `is` keyword limits the field to a specifc value (e.g., a `code`, a specific `string`, or a `boolean` value).
 
 | Keywords | Example |
 |----------|---------|
 | `is` | `ObservationCode is LNC#82810-3` |
 
-#### Value Set
-Fixes a value to be from a specific value set, with different levels of requirement.
+#### Type
+The `is type` keywords limits the data type of a field to a previously defined element.
 
 | Keywords | Example |
 |----------|---------|
-| `from` | | `Substance from SubstanceOfAbuseVS` |
+| `is type` | `Quantity is type DollarAmount` |
+
+Use case: If we have an abstract element, and we are making a more specific version of that element, we also want to make its fields more specific. For instance, if we have a DataElement `Person` which has a field `Pet`, and we making a more specific person `DogOwner` and we want to further specify its pet. In this case, we could constrain `Pet is type Dog`.
+
+#### Value Set
+The `from` keyword limits the value of a field to be from a specific value set, with different levels of requirement.
+
+| Keywords | Example |
+|----------|---------|
+| `from`   | `Substance from SubstanceOfAbuseVS` |
 | `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` |
 | `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` |
 | `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` |
 | `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` |
+
+TODO: what does `if covered` mean?
+
+#### Includes Code
+For fields that are already defined with a data type of `code`, the `includes` keyword expands the allowable entries for that field.
+
+| Keywords | Example |
+|----------|---------|
+| `includes` | `Category includes LNC#54511-1 "Behavior"` |
+| `includes` | `ProblemCategory includes #adverse_reaction` |
+
+* TODO: confirm the functionality of this constraint
+
+The first example above expands `Category` to include `54511-1` from the LOINC codesystem. Additionally, it is given a brief textual description of `"Behavior"`.
+
+The second example above expands the allowable codes in `ProblemCategory` to include `#adverse_reaction`. Unlike the first example, the value set does not precede the code, because it has defined on `ProblemCategory`'s parent using a [`from`](#value-set) statement. Additionally, there is no textual description, as that is optional.
+
+#### Includes Type
+* TODO: What is this?  Where is it useful?
+
+Specifies the quantity of particular types of objects within the value.
+
+| Keywords | Example |
+|----------|---------|
+| `includes` | `includes 0..1	PhysicalActivityLevel` |
+
+An includes code constraint is made of the following structure:
+```
+`Element` includes (`Codesystem`)#`code` (`"Display"`)
+```
 
 ***
 
@@ -449,7 +460,7 @@ AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-co
     Type maps to type
 ```
 
-#### Grammar
+#### Mapping Grammar
 Defines the grammar version.
 
 | Keywords | Example |
@@ -458,7 +469,7 @@ Defines the grammar version.
 
 Refer to [Grammar](#grammar-1)
 
-#### Namespace
+#### Mapping Namespace
 Defines the name of the namespace.
 
 | Keywords | Example |
@@ -484,6 +495,11 @@ Maps an shr element field to a FHIR field.
 | Keywords | Example |
 |----------|---------|
 | `maps to` | `AdverseReaction.AllergenIrritant maps to reaction.substance` |
+
+### Slicing
+
+| Keywords | Example |
+|----------|---------|
 | `slice on` | `Laterality maps to qualifier (slice on = coding.code)` |
 
 * TODO: Introduction to slicing and discriminators
@@ -508,14 +524,14 @@ Description:    "The status of a proposal."
 #rejected       "The proposal was rejected"
 ```
 
-#### Grammar
+#### Value Set Grammar
 Defines the grammar version.
 
 | Keywords | Example |
 |----------|---------|
 | `Grammar` | `Grammar: ValueSet 5.0` |
 
-#### Namespace
+#### Value Set Namespace
 Defines the name of the namespace.
 
 | Keywords | Example |
@@ -529,7 +545,7 @@ Allows for abbrevations of codesystems.
 |----------|---------|
 | `Codesystem` | `Codesystem: LNC = http://loinc.org` |
 
-#### Declaration
+#### Value Set Declaration
 Defines the name of the value set.
 
 | Keywords | Example |
