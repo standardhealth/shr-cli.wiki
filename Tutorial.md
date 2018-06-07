@@ -17,7 +17,7 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [2.8 FHIR Output](#fhir-output)
 
 **[3 Improving Your First Data Model](#improving-your-first-data-model)**
-* [1.1 Inheritance](#inheritance)
+* [1.1 Inheritance and Constraints](#inheritance-and-constraints)
 * [1.2 Managing Mulitple Namespaces](#managing-multiple-namespaces)
 
 **[4 Advanced Topics](#advanced-topics)**
@@ -454,9 +454,9 @@ This looks a lot more like the `DataElement` file.  All four of our `Animal` att
 
 # Improving your First Data Model
 
-Now that we've built very simple models that help us capture Animal, we can expand it and make it a little more comprehensive.
+Now that we've built a very simple model for our animals, we can expand it using other aspects of the CIMPL language.
 
-## Inheritance
+## Inheritance and Constraints
 
 * TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
 
@@ -505,27 +505,23 @@ Description: "The king of the sky."
 AnimalType is #bird
 ```
 
-Looks like this zoo has quite the display! We've added three specific animals to our model, `Lion`, `Shark`, and `Eagle`. Here you can see we did a couple new things:
+Looks like this zoo has quite the display! We've added three animals to our model (`Lion`, `Shark`, and `Eagle`) to show additional CIMPL functionality:
+* **`Based on`:** Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. This includes `Mapping` inheritance, so until we want to add new fields, we don't have to create new mappings!
+* **`Description` for an `EntryElement`:** We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
+* **Constraints:** We've constrained each of these animals' `AnimalType` using `{element} is {value}` to make the model more specific to our creatures. In our `AnimalType` definition, we established that its code must come from the custom `AnimalTypeVS` value set. From that value set, the `#mammal`, `#fish`, and `#bird` codes are relevant for those animals.
 
-Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. This includes `Mapping` inheritance, so until we want to add new fields, we don't have to create new mappings!
+TODO: Explain constraint syntax
 
-Also, we've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
-
-Finally, we've `constrained` each of these animals' `AnimalType` to make the model more specific to our creatures. If you remember in the original `AnimalType` definition, we said that its code must come from the `AnimalTypeVS` value set we defined. Looking at that value set, `#mammal`, `#fish`, and `#bird` all help categorize our creatures a little better.
-
-* TODO: Explain constraint syntax
-
-_(This concept of `Constraints` is important to CIMPL and to making the models we develop as accurate as possible. We will keep coming back to this concept.)_
+_Constraints (e.g., `is`) are an important capability in CIMPL that lead to more accurate, specific models. We will keep coming back to this concept._
 
 ## Managing Multiple Namespaces
 
 * TODO: Other namespaces
+* TODO: Should this namespace be `zoo.facility` instead of `zoo.enclosure`? That will allow for enclosures, buildings, etc.
 
 Now that our zoo is full of animals, the next question we have to ask ourselves, is where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.enclosure` namespace.
 
 Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_enclosure.txt` and create our header.
-
-
 ```
 Namespace: zoo.enclosure
 Description: "Enclosure environments of the zoo"
