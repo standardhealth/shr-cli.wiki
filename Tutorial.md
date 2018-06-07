@@ -406,8 +406,8 @@ Open the following file:
 zoo/out/fhir/guide/output/qa.html
 ```
 It should look something like this:
-[!IG Home](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_home.png?raw=true "IG Home")
 
+![IG Home](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_home.png?raw=true)
 
 # Improving your First Data Model
 
