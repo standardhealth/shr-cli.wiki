@@ -354,7 +354,7 @@ By default, `shr-cli` takes CIMPL models and exports several files:
 
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
-## FHIR Ouptut
+## FHIR Output
 
 For this tutorial, we will focus on the FHIR output.  Open the following file:
 ```
