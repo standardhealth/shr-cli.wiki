@@ -4,21 +4,23 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 
 ## Table of Reference
 
-#### [1 General Overview](#general-overview)
+**[1 General Overview](#general-overview)**
 * [1.1 Conventions and Constraints](#conventions-and-constraints)
   * [1.1.1 Whitespace](#whitespace)
   * [1.1.2 Naming Conventions](#naming-conventions)
   * [1.1.3 Ordinality](#ordinality)
   * [1.1.4 Naming Collisions](#naming-collisions)
   * [1.1.5 Versioning](#versioning)
-#### [2 File Headers](#file-headers)
+
+**[2 File Headers](#file-headers)**
 * [2.1 Grammar](#grammar)
 * [2.2 Namespace Declaration](#namespace-declaration)
 * [2.3 File Description](#file-description)
 * [2.4 Uses](#uses)
 * [2.5 Url Shorthands](#url-shorthands)
 * [2.6 Codesystems](#codesystems)
-#### [3. Data Element](#data-element)
+
+**[3. Data Element](#data-element)**
 * [3.1 Element Name Declaration](#element-name-declaration)
 * [3.2 Concept Code](#concept-code)
 * [3.3 Inheritance](#inheritance)
@@ -36,24 +38,27 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [3.6.5 Value Set](#value-set)
   * [3.6.6 Includes Code](#includes-code)
   * [3.6.7 Includes Type](#includes-type)
-#### [4. Mappings](#mappings)
+
+**[4. Mappings](#mappings)**
 * [4.1 Sample Mapping](#sample-mapping)
 * [4.2 Element Mapping](#element-mapping)
 * [4.3 Field Mapping](#field-mapping)
 * [4.4 Slicing](#slicing)
-#### [5. Value Sets](#value-sets)
+
+**[5. Value Sets](#value-sets)**
 * [5.1 Sample Value Set](#sample-value-set)
 * [5.2 Value Set Declaration](#value-set-declaration)
 * [5.3 Value Set Description](#value-set-description)
 * [5.4 Code-Value Declaration](#code-value-declaration)
-#### [6. Future Architectural Considerations](#future-architectural-considerations)
+
+**[6. Future Architectural Considerations](#future-architectural-considerations)**
 
 
 ***
 
 ## General Overview
 
-The SHR CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles.
+CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles.
 
 ### Conventions and Constraints
 
