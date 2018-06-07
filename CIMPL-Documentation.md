@@ -38,19 +38,14 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [3.6.7 Includes Type](#includes-type)
 #### [4. Mappings](#mappings)
 * [4.1 Sample Mapping](#sample-mapping)
-* [4.2 Mapping Grammar](#mapping-grammar)
-* [4.3 Mapping Namespace](#mapping-namespace)
-* [4.4 Element Mapping](#element-mapping)
-* [4.5 Field Mapping](#field-mapping)
-* [4.6 Slicing](#slicing)
+* [4.2 Element Mapping](#element-mapping)
+* [4.3 Field Mapping](#field-mapping)
+* [4.4 Slicing](#slicing)
 #### [5. Value Sets](#value-sets)
 * [5.1 Sample Value Set](#sample-value-set)
-* [5.2 Value Set Grammar](#value-set-grammar)
-* [5.3 Value Set Namespace](#value-set-namespace)
-* [5.4 Codesystems](#codesystems-1)
-* [5.5 Value Set Declaration](#value-set-declaration)
-* [5.6 Description](#description-2)
-* [5.7 Code-Value Declaration](#code-value-declaration)
+* [5.2 Value Set Declaration](#value-set-declaration)
+* [5.3 Value Set Description](#value-set-description)
+* [5.4 Code-Value Declaration](#code-value-declaration)
 #### [6. Future Architectural Considerations](#future-architectural-considerations)
 
 
@@ -464,7 +459,6 @@ An includes code constraint is made of the following structure:
 By default, new elements will appear as FHIR extensions unless the element is mapped to an existing FHIR element. These mapping allow for simpler slicing and fixed values.
 
 ### Sample Mapping
-
 ```
 Grammar:	Map 5.0
 Namespace:	shr.allergy
@@ -480,25 +474,6 @@ AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-co
     Subject maps to patient
     Type maps to type
 ```
-
-#### Mapping Grammar
-Defines the grammar version.
-
-| Keywords | Example |
-|----------|---------|
-| `Grammar` | `Grammar: Map 5.0` |
-
-Refer to [Grammar](#grammar-1)
-
-#### Mapping Namespace
-Defines the name of the namespace.
-
-| Keywords | Example |
-|----------|---------|
-| `Namespace` | `Namespace:	shr.allergy` |
-
-Refer to [Namespace](#namespace-1)
-
 ### Element Mapping
 Maps a cimpl element to a FHIR element.
 
@@ -545,27 +520,6 @@ Description:    "The status of a proposal."
 #rejected       "The proposal was rejected"
 ```
 
-#### Value Set Grammar
-Defines the grammar version.
-
-| Keywords | Example |
-|----------|---------|
-| `Grammar` | `Grammar: ValueSet 5.0` |
-
-#### Value Set Namespace
-Defines the name of the namespace.
-
-| Keywords | Example |
-|----------|---------|
-| `Namespace` | `Namespace:	shr.base` |
-
-#### Codesystems
-Allows for abbrevations of codesystems.
-
-| Keywords | Example |
-|----------|---------|
-| `Codesystem` | `Codesystem: LNC = http://loinc.org` |
-
 #### Value Set Declaration
 Defines the name of the value set.
 
@@ -573,7 +527,7 @@ Defines the name of the value set.
 |----------|---------|
 | `ValueSet` | `ValueSet: ProposedStatusVS` |
 
-#### Description
+#### Value Set Description
 Defines the name of the value set.
 
 | Keywords | Example |
