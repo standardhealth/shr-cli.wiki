@@ -409,6 +409,20 @@ It should look something like this:
 
 ![IG Home](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_home.png?raw=true)
 
+Let's take a look at the items that CIMPL generated.  Click the 'Profiles' link and you should see this:
+
+![IG Profiles](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_profiles.png?raw=true)
+
+Since we only have one profile, that screen isn't terribly helpful.  Click on the 'Animal' link to see the profile we just generated:
+
+![IG Animal Profile](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_animal_profile.png?raw=true)
+
+That's much more helpful.  You can see a few of the things we defined in `config.json`, the `Name` and `AnimalType` extensions defined in our mapping, and other bindings and constraints created by the `shr-cli` tool.  For a more compact view of the profiled resource, click on the `Differential Table` tab:
+
+![IG Animal Profile Differential](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/ig_animal_profile_differential.png?raw=true)
+
+This looks a lot more like the `DataElement` file.  All four of our `Animal` attributes are present and the `AnimalType` is explicitly bound to our `AnimalTypeVS` value set.  You may notice that the `Type` for `birthDate` is not listed here.  That is because it is already explicitly defined on the FHIR Patient resource as a `date`.  This 'Differential Table' view only shows the differences between the generated profile and the FHIR resources on which they are based.
+
 # Improving your First Data Model
 
 Now that we've built very simple models that help us capture Animal, we can expand it and make it a little more comprehensive.
