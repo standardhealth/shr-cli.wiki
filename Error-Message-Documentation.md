@@ -164,7 +164,7 @@
 | 13059          | Cannot fix `$TARGET` to `$VALUE` since it is already fixed to `$OTHER_VALUE`. |
 | 13060          | Could not determine how to map nested value (`$ELEMENT_PATH`) to FHIR profile. |
 
-# Code Number Explanation
+# Error Code Structure
 
 ***1*** 2 3 4 5 <br>
 &nbsp;↳&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;First digit tells whether it is an warning or error. 0 = warning, 1 = error <br>
