@@ -1,21 +1,33 @@
+# Table of Contents
+
+**[1. Common Error Codes](#common-error-codes)**
+
+**[2. All Warning Codes](#all-warning-codes)**
+
+**[3. All Error Codes](#all-error-codes)**
+
+**[4. Mapping Errors](#mapping-errors)**
+
+**[5. Error Code Structure](#error-code-structure)**
+
 # Common Error Codes
 
 | Number        | Message       | Solution |
 | ------------  | ------------- | -------- |
-| 11013          | Failed to resolve definition for `$ELEMENT_NAME`  | The referenced Element doesn't exist in the current namespace, or in any of its inherited parents. Check spelling errors as well as imports. |
-| 13041          | Unable to establish namespace for `$ELEMENT_NAME`  | Double check imports and element name spelling. |
 | 02001          | WARN shr: Potentially mismatched targets. Based on class (shr.core.Duration) maps to Duration. |
 | 03004          | Element profiled on Basic. Consider a more specific mapping. | The Basic profile should not be used in most cases. Consider a more specific profile mapping that categorizes the Element being mapped.
+| 03005          | No mapping to '`$ELEMENT PATH`'. This property is core to the target resource and usually should be mapped.
+| 11001          | Element name '`$NAME`' should begin with a capital letter          | Rename the specified Element |
+| 11013          | Failed to resolve definition for `$ELEMENT_NAME`  | The referenced Element doesn't exist in the current namespace, or in any of its inherited parents. Check spelling errors as well as imports. |
 | 11015          | token recognition error at: `$CHARACTER` | This is usually a typo issue. Investigate keywords and missing colons around the specificed text input.
 | 11016          | mismatched input `$INPUT` expecting `$LIST_OF_KEYWORDS` | This is usually a typo issue. Investigate spelling and keywords used around the specificied text input.
 | 11023          | extraneous input `$INPUT` expecting `$LIST_OF_KEYWORDS` | This is usually a typo issue. Investigate spelling and keywords used around the specificied text input.
-| 12004          | No cardinality found for field: `$FIELD`                           | Explicity define cardinality for that field. |
-| 12010          | Cannot constrain cardinality of `$NAME` from `$SMALL_CARDINALITY` to `$BIGGER_CARDINALITY`              | You can only narrow the cardinality. You cannot constrain it to have a larger range than its parent |
-| 12005          | Cannot override `$OLD_VALUE` with `$NEW_VALUE`                     | Double check types match. |
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
-| 11001          | Element name '`$NAME`' should begin with a capital letter          | Rename the specified Element |
-| 03005          | No mapping to '`$ELEMENT PATH`'. This property is core to the target resource and usually should be mapped.
+| 12004          | No cardinality found for field: `$FIELD`                           | Explicity define cardinality for that field. |
+| 12005          | Cannot override `$OLD_VALUE` with `$NEW_VALUE`                     | Double check types match. |
+| 12010          | Cannot constrain cardinality of `$NAME` from `$SMALL_CARDINALITY` to `$BIGGER_CARDINALITY`              | You can only narrow the cardinality. You cannot constrain it to have a larger range than its parent |
 | 13022          | Mismatched types. Cannot map `$SOURCE_VALUE` to `$MAPPING`. | Find the `EntryElement` referenced in the error details and change it to match the data type of the target field.
+| 13041          | Unable to establish namespace for `$ELEMENT_NAME`  | Double check imports and element name spelling. |
 
 # All Warning Codes
 
