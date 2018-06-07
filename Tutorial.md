@@ -14,6 +14,7 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [2.5 Maps](#maps)
 * [2.6 Execution and Error Identification](#execution-and-error-identification)
 * [2.7 CIMPL Outputs](#cimpl-outputs)
+* [2.8 FHIR Output](#fhir-output)
 
 **[3 Improving Your First Data Model](#improving-your-first-data-model)**
 
@@ -350,6 +351,8 @@ By default, `shr-cli` takes CIMPL models and exports several files:
 * **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
 
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
+
+## FHIR Ouptut
 
 For this tutorial, we will focus on the FHIR output.  Open the following file:
 ```
