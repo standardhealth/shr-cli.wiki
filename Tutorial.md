@@ -425,7 +425,7 @@ _Note: if this fails, see the `shr-cli` README for more [detailed instructions o
 
 Open the following file:
 ```
-zoo/out/fhir/guide/output/qa.html
+zoo/out/fhir/guide/output/index.html
 ```
 It should look something like this:
 
