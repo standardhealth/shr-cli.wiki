@@ -4,14 +4,14 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 
 ## Table of Reference
 
-**[1 General Overview](#general-overview)**
+**[1. General Overview](#general-overview)**
 * [1.1 Whitespace](#whitespace)
 * [1.2 Naming Conventions](#naming-conventions)
 * [1.3 Ordinality](#ordinality)
 * [1.4 Naming Collisions](#naming-collisions)
 * [1.5 Versioning](#versioning)
 
-**[2 File Headers](#file-headers)**
+**[2. File Headers](#file-headers)**
 * [2.1 Sample File Header](#sample-file-header)
 * [2.2 Grammar](#grammar)
 * [2.3 Namespace Declaration](#namespace-declaration)
