@@ -193,7 +193,7 @@ Just like we did for the `DataElement` file, we need to define some header infor
 Grammar: ValueSet 5.0
 Namespace: zoo.animal
 ```
-That's it!  Since the `ValueSet` file is in the same `namespace` as our `DataElement` file, we don't need to add a `Description`.
+That's it!  Since the `ValueSet` file is in the same `namespace` as our `DataElement` file, we don't need to add a `Description` or set up inheritance with a `Uses` statement.
 
 Start defining our `AnimalType` value set by giving it a name:
 ```
