@@ -439,6 +439,8 @@ The `is` keyword limits the field to a specifc value (e.g., a `code`, a specific
 |----------|---------|
 | `is` | `ObservationCode is LNC#82810-3` |
 
+_Note: The `is` keyword locks the code for all instances of the data element.  If you only need to lock the code for one particular mapping, do so using the [`fix`](#fix) keyword in the mapping file._
+
 #### Type
 The `is type` keywords limits the data type of a field to a previously defined element.
 
@@ -538,15 +540,16 @@ Maps an shr element field to a FHIR field.
 * TODO: Add more complex examples to the sample map file
 
 ### Fix
-* TODO: What does this do and when should it be used?
+Similar to the [`is`](#fix-value) keyword, the `fix` keyword allows for fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
 
 | Keywords | Example |
 |----------|---------|
 | `fix` | `fix status to #completed` |
 * TODO: What is the syntax?  What are the allowable options?
+* TODO: Verify that this is correct.
 
 ### Constrain
-* TODO: What does this do and when should it be used?
+The `constrain` keyword allows for constraints on output models 
 
 | Keywords | Example |
 |----------|---------|
