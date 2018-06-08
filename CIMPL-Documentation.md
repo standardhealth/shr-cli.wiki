@@ -31,6 +31,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [3.6.2 Primitives](#primitives)
   * [3.6.3 Field](#field)
   * [3.6.4 Inherited Field](#inherited-field)
+  * [3.6.5 References](#references)
 * [3.7 Field Constraints](#field-constraints)
   * [3.7.1 No Constraint](#no-constraint)
   * [3.7.2 Cardinality](#cardinality)
@@ -374,6 +375,15 @@ Object properties on the element inherited from the parent or other elements.
 || `PanelCode is LNC#83335-0` |
 
 * TODO: Weirdness with right hand of constraints
+
+#### References
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `ref()` | `PartOf value is type ref(Organization)` |
+
+* TODO: What is the syntax?  What are the allowable options?
 
 ### Field Constraints
 
