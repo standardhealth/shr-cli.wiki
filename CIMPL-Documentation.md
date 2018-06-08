@@ -540,7 +540,7 @@ Maps an shr element field to a FHIR field.
 * TODO: Add more complex examples to the sample map file
 
 ### Fix
-Similar to the [`is`](#fix-value) keyword, the `fix` keyword allows for fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
+Similar to the [`is`](#fixed-value) keyword, the `fix` keyword allows for fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
 
 | Keywords | Example |
 |----------|---------|
