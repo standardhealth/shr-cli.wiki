@@ -22,7 +22,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [2.7 Codesystems](#codesystems)
 
 **[3. Data Element](#data-element)**
-* [3.1 Sample Data Element](#sample-data-element
+* [3.1 Sample Data Element](#sample-data-element)
 * [3.2 Element Name Declaration](#element-name-declaration)
 * [3.3 Concept Code](#concept-code)
 * [3.4 Inheritance](#inheritance)
