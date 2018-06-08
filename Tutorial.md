@@ -65,7 +65,7 @@ Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files from the SH
 
 TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself.
 
-Your directory structureshould now look like this:
+Your directory structure should now look like this:
 ```
 [parent directory]
 |- shr-cli
