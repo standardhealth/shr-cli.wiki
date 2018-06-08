@@ -506,7 +506,7 @@ AnimalType is #bird
 ```
 
 Looks like this zoo has quite the display! We've added three animals to our model (`Lion`, `Shark`, and `Eagle`) to show additional CIMPL functionality:
-* **`Based on`:** Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal`, so that we don't have to redefine them each time. This includes `Mapping` inheritance, so until we want to add new fields, we don't have to create new mappings!
+* **`Based on`:** Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal` (i.e., `DateOfBirth`, `Name`, etc.), so we don't have to redefine them on the more specific animals. This includes `Mapping` inheritance, so if we don't add new fields, we don't have to create new mappings!
 * **`Description` for an `EntryElement`:** We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
 * **Constraints:** We've constrained each of these animals' `AnimalType` using `{element} is {value}` to make the model more specific to our creatures. In our `AnimalType` definition, we established that its code must come from the custom `AnimalTypeVS` value set. From that value set, the `#mammal`, `#fish`, and `#bird` codes are relevant for those animals.
 
