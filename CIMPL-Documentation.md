@@ -21,8 +21,8 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [2.6 Url Shorthands](#url-shorthands)
 * [2.7 Codesystems](#codesystems)
 
-**[3. Data Element](#data-element)**
-* [3.1 Sample Data Element](#sample-data-element)
+**[3. Data Element File](#data-element-file)**
+* [3.1 Sample Data Element File](#sample-data-element-file)
 * [3.2 Element Name Declaration](#element-name-declaration)
 * [3.3 Concept Code](#concept-code)
 * [3.4 Inheritance](#inheritance)
@@ -41,14 +41,14 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [3.7.6 Includes Code](#includes-code)
   * [3.7.7 Includes Type](#includes-type)
 
-**[4. Mappings](#mappings)**
-* [4.1 Sample Mapping](#sample-mapping)
+**[4. Map File](#map-file)**
+* [4.1 Sample Map File](#sample-map-file)
 * [4.2 Element Mapping](#element-mapping)
 * [4.3 Field Mapping](#field-mapping)
 * [4.4 Slicing](#slicing)
 
-**[5. Value Sets](#value-sets)**
-* [5.1 Sample Value Set](#sample-value-set)
+**[5. Value Set File](#value-set-file)**
+* [5.1 Sample Value Set File](#sample-value-set-file)
 * [5.2 Value Set Declaration](#value-set-declaration)
 * [5.3 Value Set Description](#value-set-description)
 * [5.4 Code-Value Declaration](#code-value-declaration)
@@ -239,9 +239,9 @@ Codesystem: SCT = http://sct.org
 
 The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)_.
 
-## Data Element
+## Data Element File
 
-### Sample Data Element
+### Sample Data Element File
 ```
 Grammar:        DataElement 5.0
 Namespace:      shr.environment
@@ -469,13 +469,13 @@ An includes code constraint is made of the following structure:
 
 ***
 
-## Mappings
+## Map File
 
 * TODO: Rewrite
 
 By default, new elements will appear as FHIR extensions unless the element is mapped to an existing FHIR element. These mapping allow for simpler slicing and fixed values.
 
-### Sample Mapping
+### Sample Map File
 ```
 Grammar:	Map 5.0
 Namespace:	shr.allergy
@@ -522,10 +522,10 @@ Maps an shr element field to a FHIR field.
 
 ***
 
-## Value Sets
+## Value Set File
 The value set files are used to define custom value sets and codes when existing sources like [HL7 v3](https://www.hl7.org/fhir/terminologies-v3.html), [FHIR](https://www.hl7.org/fhir/terminologies-systems.html), [VSAC](https://vsac.nlm.nih.gov/), or [PHIN VADS](https://phinvads.cdc.gov/) are insufficient.
 
-### Sample Value Set
+### Sample Value Set File
 ```
 Grammar:        ValueSet 5.0
 Namespace:      shr.base
