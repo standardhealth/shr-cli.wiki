@@ -10,6 +10,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [1.3 Ordinality](#ordinality)
 * [1.4 Naming Collisions](#naming-collisions)
 * [1.5 Versioning](#versioning)
+* [1.6 Comments](#comments)
 
 **[2. File Headers](#file-headers)**
 * [2.1 Sample File Header](#sample-file-header)
@@ -138,6 +139,17 @@ CIMPL is currently on major version 5.
 For a full changelog, see the [Release Notes](https://github.com/standardhealth/shr-cli/releases).
 
 TODO: Find MAJOR release differences
+
+### Comments
+CIMPL follows [JavaScript syntax](https://www.w3schools.com/js/js_comments.asp) for code comments:
+```
+// Use the double-slash for comments on a single line
+
+/*
+Use slash-asterisk and asterisk slash for larger block comments.
+These comments can take up multiple lines. 
+*/
+```
 
 ***
 
