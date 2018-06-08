@@ -13,31 +13,33 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
   * [1.1.5 Versioning](#versioning)
 
 **[2 File Headers](#file-headers)**
-* [2.1 Grammar](#grammar)
-* [2.2 Namespace Declaration](#namespace-declaration)
-* [2.3 File Description](#file-description)
-* [2.4 Uses](#uses)
-* [2.5 Url Shorthands](#url-shorthands)
-* [2.6 Codesystems](#codesystems)
+* [2.1 Sample File Header](#sample-file-header)
+* [2.2 Grammar](#grammar)
+* [2.3 Namespace Declaration](#namespace-declaration)
+* [2.4 File Description](#file-description)
+* [2.5 Uses](#uses)
+* [2.6 Url Shorthands](#url-shorthands)
+* [2.7 Codesystems](#codesystems)
 
 **[3. Data Element](#data-element)**
-* [3.1 Element Name Declaration](#element-name-declaration)
-* [3.2 Concept Code](#concept-code)
-* [3.3 Inheritance](#inheritance)
-* [3.4 Description](#description-1)
-* [3.5 Fields](#fields)
-  * [3.5.1 Value](#value)
-  * [3.5.2 Primitives](#primitives)
-  * [3.5.3 Field](#field)
-  * [3.5.4 Inherited Field](#inherited-field)
-* [3.6 Field Constraints](#field-constraints)
-  * [3.6.1 No Constraint](#no-constraint)
-  * [3.6.2 Cardinality](#cardinality)
-  * [3.6.3 Fixed Value](#fixed-value)
-  * [3.6.4 Type](#type)
-  * [3.6.5 Value Set](#value-set)
-  * [3.6.6 Includes Code](#includes-code)
-  * [3.6.7 Includes Type](#includes-type)
+* [3.1 Sample Data Element](#sample-data-element
+* [3.2 Element Name Declaration](#element-name-declaration)
+* [3.3 Concept Code](#concept-code)
+* [3.4 Inheritance](#inheritance)
+* [3.5 Description](#description-1)
+* [3.6 Fields](#fields)
+  * [3.6.1 Value](#value)
+  * [3.6.2 Primitives](#primitives)
+  * [3.6.3 Field](#field)
+  * [3.6.4 Inherited Field](#inherited-field)
+* [3.7 Field Constraints](#field-constraints)
+  * [3.7.1 No Constraint](#no-constraint)
+  * [3.7.2 Cardinality](#cardinality)
+  * [3.7.3 Fixed Value](#fixed-value)
+  * [3.7.4 Type](#type)
+  * [3.7.5 Value Set](#value-set)
+  * [3.7.6 Includes Code](#includes-code)
+  * [3.7.7 Includes Type](#includes-type)
 
 **[4. Mappings](#mappings)**
 * [4.1 Sample Mapping](#sample-mapping)
@@ -138,7 +140,10 @@ TODO: Find MAJOR release differences
 
 ***
 
-## Sample Data Element
+## File Headers
+Each CIMPL file contains header information that describes the file type, its scope and inheritance, and its purpose.  It also allows developers to create aliases for urls and code systems.
+
+### Sample File Header
 ```
 Grammar:        DataElement 5.0
 Namespace:      shr.environment
@@ -146,23 +151,9 @@ Description:    "The SHR Environment domain contains definitions related to
                 surroundings experienced by the person of record."
 Uses:           shr.core, shr.base, shr.allergy, shr.observation, shr.medication
 Codesystem:     LNC = http://loinc.org
-
-EntryElement:   FinancialSituation
-Concept:        MTH#C0516918
-Based on:       Panel
-Description:    "Measures of the ability of the subject to obtain and pay for the
-                necessities of life."
-Value:          CodeableConcept is MTH#C0516918
-        PanelCode is LNC#83335-0
-0..1            AnnualIncome
-0..*            IncomeSource
 ```
-TODO: What's with the weird indentation on `PanelCode` in the above example?
 
-## File Headers
-Each CIMPL file contains header information that describes the file type, its scope and inheritance, and its purpose.  It also allows developers to create aliases for urls and code systems.
-
-#### Grammar
+### Grammar
 The `Grammar` keyword is used to define the file type and the version of CIMPL used in development/parsing.  This is required for all CIMPL files.
 
 | Keywords | Example |
@@ -178,7 +169,7 @@ There are three possible options for file type:
 
 The version details the MAJOR and MINOR version the file was written for. The language is backwards compatibile within the MAJOR version number, i.e. `DataElement 5.0` files will compile without problems on the `5.9.0` tooling. For more information, see [Versioning](#versioning).
 
-#### Namespace Declaration
+### Namespace Declaration
 The `Namespace` keyword defines the scope of the file and serves as a broad grouping of `DataElement`, `ValueSet` and `Map` files within a domain.
 
 | Keywords | Example |
@@ -208,7 +199,7 @@ There is no strict requirement for unique descriptions, and as such you will not
 
 _(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://unicode.org/standard/WhatIsUnicode.html) characters within enclosed double quotation marks (`"`), certain exporters such as the FHIR exporter will object to non-[ASCII](https://en.wikipedia.org/wiki/ASCII) text.)_
 
-#### Uses
+### Uses
 The `Uses` keyword provides a list of the namespaces used within the current namespace. Namespace inclusion allows you to use `DataElement`s and `ValueSet`s defined in other namespaces.
 
 | Keywords | Example |
@@ -221,7 +212,7 @@ In CIMPL version 5 and below, it is *required* that you import `shr.core` and `s
 
 The order of inclusion has no effect.
 
-#### Url Shorthands
+### Url Shorthands
 The `Path` keyword allows for abbreviations of long urls.
 
 | Keywords | Example |
@@ -232,7 +223,7 @@ This functionality is completely optional, but it is provided to make authoring 
 
 The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)._
 
-#### Codesystems
+### Codesystems
 The `Codesystem` keyword allows for abbrevations of codesystems. In order to use code systems in a DataElement definition or constraint, it is necessary to first define them in the file header (this is largely due to the complexity of codesystems' direct code references).
 
 | Keywords | Example |
@@ -249,6 +240,27 @@ Codesystem: SCT = http://sct.org
 The abbreviation by convention should be be an all UPPER CASE word. _(Although, the tooling does allow for numbers and hyphens after the first letter)_.
 
 ## Data Element
+
+### Sample Data Element
+```
+Grammar:        DataElement 5.0
+Namespace:      shr.environment
+Description:    "The SHR Environment domain contains definitions related to
+                surroundings experienced by the person of record."
+Uses:           shr.core, shr.base, shr.allergy, shr.observation, shr.medication
+Codesystem:     LNC = http://loinc.org
+
+EntryElement:   FinancialSituation
+Concept:        MTH#C0516918
+Based on:       Panel
+Description:    "Measures of the ability of the subject to obtain and pay for the
+                necessities of life."
+Value:          CodeableConcept is MTH#C0516918
+        PanelCode is LNC#83335-0
+0..1            AnnualIncome
+0..*            IncomeSource
+```
+TODO: What's with the weird indentation on `PanelCode` in the above example?
 
 ### Element Name Declaration
 The `Element` keyword allows users to define the name of the element and the lines following the `Element` keyword comprise the definition of that element.
