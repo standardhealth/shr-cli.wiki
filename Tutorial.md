@@ -141,7 +141,7 @@ EntryElement: Animal
 ```
 We've added four separate attributes to this `Animal`: `DateOfBirth`, `Name`,  `AnimalType`, and `DeceasedStatus`.  Users familiar with traditional [cardinality notation for data modeling](https://en.wikipedia.org/wiki/Cardinality_(data_modeling)#Application_program_modeling_approaches) will notice that the `DateOfBirth` and `DeceasedStatus` fields are required and can only appear once, while the `AnimalType` is optional and our `Animal` can have an arbitrary number of `Name`s.
 
-Currenlty, CIMPL doesn't know how to interpret these attributes, so let's define them as child `Element`s, starting with `DateofBirth`:
+CIMPL doesn't know how to interpret these attributes yet, so let's define them as child `Element`s, starting with `DateOfBirth`:
 ```
 Grammar: DataElement 5.0
 Namespace: zoo.animal
