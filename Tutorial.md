@@ -158,7 +158,7 @@ EntryElement: Animal
   Description: "A date of birth"
   Value: date
 ```
-We've defined `DateOfBirth` as an `Element`, added a short `Description`, and assigned a `Value` of `date`, which is one of the primitive data types that CIMPL accepts (TODO: link to CIMPL primitives).  CIMPL is whitespace-agnostic, so the indentation is not necessary, but it is good practice to indent child elements underneath their parents.  `Element`s can get more complicated but let's leave it at that.
+We've defined `DateOfBirth` as an `Element`, added a short `Description`, and assigned a `Value` of `date`, which is one of the [primitive data types that CIMPL accepts](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Documentation#primitives).  CIMPL is whitespace-agnostic, so the indentation is not necessary, but it is good practice to indent child elements underneath their parents.  `Element`s can get more complicated but let's leave it at that.
 
 Now that you know the basic structure of an `Element`, let's define `Name` and `DeceasedStatus` (as a `string` and `boolean`, respectively):
 ```
