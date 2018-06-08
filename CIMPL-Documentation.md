@@ -89,14 +89,14 @@ A namespace conventionally is denominated by the authoring organization and the 
 ```
 Namespace: shr.oncology
 ```
-_Note: The organization name is recommended, but not required,_ ```Namespace: oncology``` _is also allowed._
+_Note: The organization name is recommended but not required (e.g., `Namespace: oncology` is also allowed)._
 
 ##### Elements
 Elements are conventionally defined in [PascalCase](http://wiki.c2.com/?PascalCase). For example:
 ```
 Element: GeologicalLocation
 ```
-_Note: Letters, numbers, and `-`'s are allowed. However, it is required that an element name begins with an uppercase letter._
+_Note: Letters, numbers, and hyphens are allowed. However, it is required that an element name begins with an uppercase letter._
 
 ##### Value Sets
 Value Sets are conventionally defined in [PascalCase](http://wiki.c2.com/?PascalCase), with an additional "VS" suffix. For example:
@@ -118,7 +118,7 @@ ValueSet:          HomeEnvironmentRiskVS
 CIMPL does not enforce or require ordinality in any of its definitions, i.e. an element defined at the bottom of the file can be used as field on an element defined at the top.
 
 There is, however, a requirement for a file's header information to be at the top of the file, before any definitions.
-See: [Namespace](#namespace) and [Sample Namespace And Data Element](#sample-namespace-and-data-element)
+See: [File Headers](#file-headers) for more information
 
 #### Naming Collisions
 
