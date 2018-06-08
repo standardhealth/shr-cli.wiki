@@ -33,7 +33,7 @@ This tutorial assumes that you are already comfortable with:
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
 
 ## Data Models, Maps, and Value Sets
-With a few exceptions, CIMPL input files are either Data Models, Maps, or Value Sets.
+CIMPL input files are either Data Models, Maps, or Value Sets.
 * **Data Models** are the backbone of your input - they define individual data elements, whether those data elements are nested within other data elements, and the cardinalities of those data elements, among other things
 * **Map** files dictate how the elements defined in your data model should be represented in a target implementation (for now, FHIR is the only output supported).
 * **Value Set** files can be used to define custom codes and/or value sets for use in your data models.
