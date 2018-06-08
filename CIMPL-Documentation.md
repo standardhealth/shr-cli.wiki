@@ -143,10 +143,10 @@ TODO: Find MAJOR release differences
 ### Comments
 CIMPL follows [JavaScript syntax](https://www.w3schools.com/js/js_comments.asp) for code comments:
 ```
-// Use the double-slash for comments on a single line
+// Use a double-slash for comments on a single line
 
 /*
-Use slash-asterisk and asterisk slash for larger block comments.
+Use slash-asterisk and asterisk-slash for larger block comments.
 These comments can take up multiple lines. 
 */
 ```
