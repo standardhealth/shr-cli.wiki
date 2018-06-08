@@ -44,7 +44,12 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [4.1 Sample Map File](#sample-map-file)
 * [4.2 Element Mapping](#element-mapping)
 * [4.3 Field Mapping](#field-mapping)
-* [4.4 Slicing](#slicing)
+* [4.4 Fix](#fix)
+* [4.5 Constrain](#constrain)
+* [4.6 Slicing](#slicing)
+  * [4.6.1 Declaring a Discriminator](#declaring-a-discriminator)
+  * [4.6.2 Moving the Slice Location](#moving-the-slice-location)
+  * [4.6.3 Slice Strategies](#slice-strategies)
 
 **[5. Value Set File](#value-set-file)**
 * [5.1 Sample Value Set File](#sample-value-set-file)
@@ -465,9 +470,6 @@ An includes code constraint is made of the following structure:
 ***
 
 ## Map File
-
-* TODO: Rewrite
-
 By default, new elements will appear as FHIR extensions unless the element is mapped to an existing FHIR element. These mapping allow for simpler slicing and fixed values.
 
 ### Sample Map File
@@ -487,33 +489,82 @@ AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-co
     Type maps to type
 ```
 ### Element Mapping
-Maps a cimpl element to a FHIR element.
+Maps a CIMPL element to a FHIR element.
 
 | Keywords | Example |
 |----------|---------|
 | `maps to` | `FinancialSituation maps to DiagnosticResult:` |
 || `FinancialSituation:` |
 
-TODO: Explain top level grammar
-TODO: Explain left and right grammar convention and exceptions.
+* TODO: Explain top level grammar
+* TODO: Explain left and right grammar convention and exceptions.
+* TODO: Explain mapping to `Basic`
 
 ### Field Mapping
 Maps an shr element field to a FHIR field.
 
 | Keywords | Example |
 |----------|---------|
+| `maps to` | `MaritalStatus maps to maritalStatus` |
+| `maps to` | `Ethnicity maps to http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity` |
+| `maps to` | `MultipleBirth maps to multipleBirth[x].boolean` |
+| `maps to` | `Value.ActiveFlag maps to active` |
 | `maps to` | `AdverseReaction.AllergenIrritant maps to reaction.substance` |
+| `maps to` | `BodySiteOrCode[CodeableConcept] maps to bodySite` |
+
+* TODO: What is the syntax?  What are the allowable options?
+* TODO: Add more complex examples to the sample map file
+
+### Fix
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `fix` | `fix status to #completed` |
+* TODO: What is the syntax?  What are the allowable options?
+
+### Constrain
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `constrain` | `constrain explanation to 0..1` |
+* TODO: What is the syntax?  What are the allowable options?
 
 ### Slicing
+When fields are allowed to repeat on a target model (e.g., have cardinality with an upper bound greater than 1), it is common practice to specify which CIMPL elements are mapped to instances of that repeated field on the target model.  This process is called **slicing**. For example, the [FHIR Task resource](https://www.hl7.org/fhir/task.html) allows for an arbitrary number of `input` fields to be added.  To ensure that all each of the `input` fields is uniquely addressable by a parsing engine, those inputs need to be differentiated by a **discriminator**.
+
+See the FHIR documentation for more detail about [slicing](https://www.hl7.org/fhir/profiling.html#slicing) and [discriminators](https://www.hl7.org/fhir/profiling.html#discriminator)
+
+* TODO: Add a slicing example to the sample map file
+
+#### Declaring a Discriminator
+* TODO: What does this do and when should it be used?
 
 | Keywords | Example |
 |----------|---------|
 | `slice on` | `Laterality maps to qualifier (slice on = coding.code)` |
+| `slice on type` | TODO |
 
-* TODO: Introduction to slicing and discriminators
-* TODO: `slice at`
-* TODO: `slice on`
-* TODO: `slice strategy`
+* TODO: What is the syntax?  What are the allowable options?
+
+#### Moving the Slice Location
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `slice at` | `ObservationComponent maps to component (slice on = coding.code; slice strategy = includes)` |
+* TODO: What is the syntax?  What are the allowable options?
+* TODO: find or create a less complex example?
+
+#### Slicing Strategies
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `slice strategy` | `Members.Observation maps to related.target (slice at = related; slice on = target.reference.resolve(); slice on type = profile; slice strategy = includes)` |
+* TODO: What is the syntax?  What are the allowable options?
+* TODO: find or create a less complex example
 
 ***
 
@@ -551,10 +602,18 @@ Define the code or value.
 
 | Keywords | Example |
 |----------|---------|
-|| `#proposed "The proposal has been proposed, but not accepted or rejected.""` |
+|| `#proposed "The proposal has been proposed, but not accepted or rejected."` |
 || `CAP#29915		"None/Negative"`|
 
-TODO: Includes/excludes
+#### Includes
+* TODO: What does this do and when should it be used?
+
+| Keywords | Example |
+|----------|---------|
+| `Includes` | `Includes codes from MDR` |
+| `Includes` and `descending` | `Includes codes descending from SCT#105590001` |
+* TODO: What is the syntax?  What are the allowable options?
+* TODO: Add an includes example to the sample value set file
 
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
