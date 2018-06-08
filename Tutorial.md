@@ -4,7 +4,7 @@ _This is an extensive tutorial, meant to educate people about many different asp
 
 **[1 Background](#background)**
 * [1.1 Why use a modeling tool?](#why-use-a-modeling-tool)
-* [1.2 Data Models, Maps, and Value Sets](#data-models-maps-and-value-sets)
+* [1.2 Data Elements, Maps, and Value Sets](#data-elements-maps-and-value-sets)
 
 **[2 Building Your First Data Model](#building-your-first-data-model)**
 * [2.1 CIMPL Environment Setup](#cimpl-environment-setup)
@@ -32,7 +32,7 @@ This tutorial assumes that you are already comfortable with:
 ## Why use a modeling tool?
 CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
 
-## Data Models, Maps, and Value Sets
+## Data Elements, Maps, and Value Sets
 CIMPL input files are either Data Models, Maps, or Value Sets.
 * **Data Element** files are the backbone of your input - they define individual data elements, whether those data elements are nested within other data elements, and the cardinalities of those data elements, among other things
 * **Map** files dictate how the elements defined in your data model should be represented in a target implementation (for now, FHIR is the only output supported).
