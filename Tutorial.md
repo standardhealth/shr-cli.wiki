@@ -424,7 +424,7 @@ In this file, you can create some boilerplate HTML that will always show up on t
 ```
 With that settled, let's generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  From the `zoo` directory, run:
 ```
-yarn run ig:publish -ig ../zoo/out/fhir/guide/ig.json
+yarn run ig:publish -ig ./out/fhir/guide/ig.json
 ```
 * TODO: try this on OuterNet and determine whether the syntax is correct
 
