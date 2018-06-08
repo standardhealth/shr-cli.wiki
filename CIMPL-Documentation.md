@@ -5,12 +5,11 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 ## Table of Reference
 
 **[1 General Overview](#general-overview)**
-* [1.1 Conventions and Constraints](#conventions-and-constraints)
-  * [1.1.1 Whitespace](#whitespace)
-  * [1.1.2 Naming Conventions](#naming-conventions)
-  * [1.1.3 Ordinality](#ordinality)
-  * [1.1.4 Naming Collisions](#naming-collisions)
-  * [1.1.5 Versioning](#versioning)
+* [1.1 Whitespace](#whitespace)
+* [1.2 Naming Conventions](#naming-conventions)
+* [1.3 Ordinality](#ordinality)
+* [1.4 Naming Collisions](#naming-collisions)
+* [1.5 Versioning](#versioning)
 
 **[2 File Headers](#file-headers)**
 * [2.1 Sample File Header](#sample-file-header)
@@ -62,9 +61,7 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 
 CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles.
 
-### Conventions and Constraints
-
-#### Whitespace
+### Whitespace
 Repeated whitespace is generally not meaningful within CIMPL files. So this:
 ```
 Grammar: DataElement 5.0
@@ -76,36 +73,36 @@ Grammar:        DataElement 5.0
 
   Namespace:    poplin.ps
 ```
-#### Naming Conventions
-##### File names
+### Naming Conventions
+#### File names
 * Data Element files: `namespace.txt`
 * Value Set files: `namespace_vs.txt`
 * Mapping files: `namespace_map.txt`
 
 _Note: any periods in the `namespace` should be replaced by underscores_
 
-##### Namespaces:
+#### Namespaces
 A namespace conventionally is denominated by the authoring organization and the broad category of elements the namespace defines, delineated by a period. For example:
 ```
 Namespace: shr.oncology
 ```
 _Note: The organization name is recommended but not required (e.g., `Namespace: oncology` is also allowed)._
 
-##### Elements
+#### Elements
 Elements are conventionally defined in [PascalCase](http://wiki.c2.com/?PascalCase). For example:
 ```
 Element: GeologicalLocation
 ```
 _Note: Letters, numbers, and hyphens are allowed. However, it is required that an element name begins with an uppercase letter._
 
-##### Value Sets
+#### Value Sets
 Value Sets are conventionally defined in [PascalCase](http://wiki.c2.com/?PascalCase), with an additional "VS" suffix. For example:
 ```
 ValueSet: HomeEnvironmentRiskVS
 ```
 _Note: It is required that an Value Set name begins with an uppercase letter._
 
-##### Code Sets
+#### Code Sets
 Within a custom value set, the individual codes are conventionally written in lowercase [snake_case](https://en.wikipedia.org/wiki/Snake_case). For example:
 ```
 ValueSet:          HomeEnvironmentRiskVS
@@ -114,18 +111,16 @@ ValueSet:          HomeEnvironmentRiskVS
 #swimming_pool     "Swimming Pool"
 ```
 
-#### Ordinality
+### Ordinality
 CIMPL does not enforce or require ordinality in any of its definitions, i.e. an element defined at the bottom of the file can be used as field on an element defined at the top.
 
 There is, however, a requirement for a file's header information to be at the top of the file, before any definitions.
 See: [File Headers](#file-headers) for more information
 
-#### Naming Collisions
-
+### Naming Collisions
 CIMPL does not support duplicate element names within a namespace. However, you are allowed to reuse an element name across different namespaces. In the case that you come across a collision due to an included namespace in `Uses`, you have to refer to the element by its [Fully Qualified Name](#fqn).
 
-#### Versioning
-
+### Versioning
 CIMPL follows the [Semantic Versioning](https://semver.org) convention (MAJOR.MINOR.PATCH).
 
 * MAJOR: A breaking change. This is reserved for drastic grammar overhauls. Does not support backwards compatibility to other major version releases.
