@@ -2,7 +2,9 @@
 
 CIMPL (**C**linical **I**nformation **M**odeling **P**rofiling **L**anguage) is a domain specific language for defining clinical information models. It was designed to be simple and compact, while coming with tools to produce CIMCORE (the SHR computable representation) and FHIR profiles.
 
-CIMPL is geared toward a more technically inclined audience that is accustomed to working with an operating system's command line interface and modern code editors.  If you are accustomed to working in applications with graphical user interfaces, the CIMPL developers recommend that you read the following wiki articles, in order:
+CIMPL is geared toward a more technically inclined audience that is accustomed to working with an operating system's command line interface and modern code editors.
+
+To install and begin working with CIMPL, we recommend that you read the following wiki articles, in order:
 
 1. [CIMPL Installation](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation): instructions for installing the various applications that support CIMPL, with some language about how they work together
 2. [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World): used to verify that your CIMPL installation is properly running
