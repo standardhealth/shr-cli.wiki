@@ -400,11 +400,14 @@ Object value on the element inherited from the parent or other elements.
 The `Value` keyword can be used identically to an [Inherited Field](#inherited-field).
 
 #### References
-In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
+In order to refer to a reference an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
 
 | Keywords | Example |
 |----------|---------|
-| `ref()` | `PartOf value is type ref(Organization)` |
+| `ref()` | `1..1  ref(Role)` |
+| `ref()` | `0..1  PartOf value is type ref(Organization)` |
+| `ref()` | `Value: ref(Finding)` |
+| `ref()` | `Value: 0..* ref(Observation)` |
 
 The `ref(...)` syntax should only encapsulate the element name. All other field should be applied normally to the group.
 
