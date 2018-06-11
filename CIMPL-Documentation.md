@@ -147,7 +147,7 @@ CIMPL follows [JavaScript syntax](https://www.w3schools.com/js/js_comments.asp) 
 
 /*
 Use slash-asterisk and asterisk-slash for larger block comments.
-These comments can take up multiple lines. 
+These comments can take up multiple lines.
 */
 ```
 
@@ -269,11 +269,10 @@ Based on:       Panel
 Description:    "Measures of the ability of the subject to obtain and pay for the
                 necessities of life."
 Value:          CodeableConcept is MTH#C0516918
-        PanelCode is LNC#83335-0
 0..1            AnnualIncome
 0..*            IncomeSource
+                PanelCode is LNC#83335-0
 ```
-TODO: What's with the weird indentation on `PanelCode` in the above example?
 
 ### Element Name Declaration
 The `Element` keyword allows users to define the name of the element and the lines following the `Element` keyword comprise the definition of that element.
@@ -284,8 +283,19 @@ The `Element` keyword allows users to define the name of the element and the lin
 | `EntryElement` | `EntryElement: FinancialSituation` |
 | `Abstract Element` | `Abstract Element: Any` |
 
-* TODO: Explain spacing discrepancy
+_Note the spacing discrepancy between `EntryElement` and `Abstract Element`._
 * TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
+
+#### Fully Qualified Names
+
+In addition to its declared name, all elements also have a unique identifying `Fully Qualified Name` (`FQN`).
+
+The FQN is a combination of the element's namespace and its declared name (through concatention delimited by a period). For example, the element `Observation` in the namespace `shr.finding` has the following FQN:
+```
+shr.finding.Observation
+```
+
+_Note: While rare and considered bad practice, naming collisions between elements across multiple namespaces is possible. In the case of a naming collision (such as when a namespace `Uses` multiple namespaces that define an element with the same declared name), you would have to refer to the specific unique FQN instead of the declared name in element, field, and value definitions._
 
 ### Concept Code
 The `Concept` keyword is used to define the concept code for the element.  These are numerical codes that identify clinical terms, primitive or defined, organized in hierarchies.
@@ -331,8 +341,6 @@ _(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://u
 #### Value
 Defines what the element is. You are allowed to declare a value to be either a [primitive](#primitives) or a DataElement.
 
-* TODO: make primitive description
-
 | Keywords | Example |
 |----------|---------|
 | `Value` | `Value: CodeableConcept` |
@@ -344,7 +352,7 @@ You are also allowed to [constrain the value](#field-constraints) similar to oth
 
 On the mapping side, you are able to map the value like any other field.
 
-* TODO: Explain value quirkiness
+Value defaults to a [cardinality](#cardinality) of `1..1`.
 
 #### Primitives
 CIMPL allows users to define fields as the following primitive data types:
@@ -373,11 +381,7 @@ Object properties on the element.
 |----------|---------|
 || `0..1  AnnualIncome` |
 
-In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fqn);
-
-TODO: Describe FQN somewhere
-
-In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
+In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fully-qualified-name).
 
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
@@ -386,16 +390,23 @@ Object properties on the element inherited from the parent or other elements.
 |----------|---------|
 || `PanelCode is LNC#83335-0` |
 
-* TODO: Weirdness with right hand of constraints
+#### Inherited Value
+Object value on the element inherited from the parent or other elements.
+
+| Keywords | Example |
+|----------|---------|
+| `Value` | `Value is MTH#C0516918` |
+
+The `Value` keyword can be used identically to an [Inherited Field](#inherited-field).
 
 #### References
-* TODO: What does this do and when should it be used?
+In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
 
 | Keywords | Example |
 |----------|---------|
 | `ref()` | `PartOf value is type ref(Organization)` |
 
-* TODO: What is the syntax?  What are the allowable options?
+The `ref(...)` syntax should only encapsulate the element name. All other field should be applied normally to the group.
 
 ### Field Constraints
 
@@ -404,8 +415,6 @@ Fields can be constrained to further specify their acceptable values using [card
 * [`is type`](#type)
 * [`from`](#value-set)
 * [`includes`](#includes-code)
-
-TODO: Beef up explanations
 
 #### No Constraint
 Fields can exist without any constraints.  They can also be constrained to a data type (or set of data types) without further constraining the possible values within that data type.
@@ -453,15 +462,13 @@ Use case: If we have an abstract element, and we are making a more specific vers
 #### Value Set
 The `from` keyword limits the value of a field to be from a specific value set, with different levels of requirement.
 
-| Keywords | Example |
-|----------|---------|
-| `from`   | `Substance from SubstanceOfAbuseVS` |
-| `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` |
-| `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` |
-| `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` |
-| `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` |
-
-TODO: what does `if covered` mean?
+| Keywords | Example | Corresponding FHIR Binding Strength |
+|----------|---------|---------|
+| `from`   | `Substance from SubstanceOfAbuseVS` | Required |
+| `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` | Required
+| `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` | Recommended
+| `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` | Optional |
+| `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` | Extensible |
 
 #### Includes Code
 For fields that are already defined with a data type of `code`, the `includes` keyword expands the allowable entries for that field.
@@ -478,7 +485,6 @@ The first example above expands `Category` to include `54511-1` from the LOINC c
 The second example above expands the allowable codes in `ProblemCategory` to include `#adverse_reaction`. Unlike the first example, the value set does not precede the code, because it has defined on `ProblemCategory`'s parent using a [`from`](#value-set) statement. Additionally, there is no textual description, as that is optional.
 
 #### Includes Type
-* TODO: What is this?  Where is it useful?
 
 Specifies the quantity of particular types of objects within the value.
 
@@ -486,10 +492,18 @@ Specifies the quantity of particular types of objects within the value.
 |----------|---------|
 | `includes` | `includes 0..1	PhysicalActivityLevel` |
 
+This is useful in further specifying Fields that are analagous to lists.
+
 An includes code constraint is made of the following structure:
 ```
-`Element` includes (`Codesystem`)#`code` (`"Display"`)
+`ElementName`
+      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
+      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
+      ...
+      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
 ```
+_Where parenthesis indicates optionality._
+
 
 ***
 
@@ -503,14 +517,22 @@ Namespace:	shr.allergy
 Target:		FHIR_STU_3
 
 
-AllergyIntolerance maps to http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance:
+Condition maps to http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition:
+    RelatedEncounter maps to context
     Informant maps to asserter
-    Author maps to recorder
-    Value maps to code
-    ClinicalStatus maps to clinicalStatus
+    Subject maps to subject
     Entry.CreationTime maps to assertedDate
-    Subject maps to patient
-    Type maps to type
+    Value maps to code
+    Category maps to category
+    ClinicalStatus maps to clinicalStatus
+    Onset maps to onset[x]
+    Abatement maps to abatement[x]
+    BodySiteOrCode[CodeableConcept] maps to bodySite
+    BodySiteOrCode[BodySite] maps to http://hl7.org/fhir/StructureDefinition/body-structure
+    Severity maps to severity
+    Stage maps to stage
+    Stage.Value maps to stage.summary
+    Evidence maps to evidence
 ```
 ### Element Mapping
 Maps a CIMPL element to a FHIR element.
@@ -520,9 +542,9 @@ Maps a CIMPL element to a FHIR element.
 | `maps to` | `FinancialSituation maps to DiagnosticResult:` |
 || `FinancialSituation:` |
 
-* TODO: Explain top level grammar
-* TODO: Explain left and right grammar convention and exceptions.
-* TODO: Explain mapping to `Basic`
+In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
+
+If no FHIR mapping is defined for an element and it inherits no mappings from its parents, it defaults to a mapping to the [Basic resource](https://www.hl7.org/fhir/basic.html)
 
 ### Field Mapping
 Maps an shr element field to a FHIR field.
@@ -536,25 +558,28 @@ Maps an shr element field to a FHIR field.
 | `maps to` | `AdverseReaction.AllergenIrritant maps to reaction.substance` |
 | `maps to` | `BodySiteOrCode[CodeableConcept] maps to bodySite` |
 
-* TODO: What is the syntax?  What are the allowable options?
-* TODO: Add more complex examples to the sample map file
+
+In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
+
+The right hand mapping target allows for any FHIR Resource Content path within the Element-level mapping. It also allows for direct links to FHIR resources.
 
 ### Fix
-Similar to the [`is`](#fixed-value) keyword, the `fix` keyword allows for fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
+Similar to the [`is`](#fixed-value) keyword, the `fix` keyword allows for FHIR fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
 
 | Keywords | Example |
 |----------|---------|
 | `fix` | `fix status to #completed` |
-* TODO: What is the syntax?  What are the allowable options?
-* TODO: Verify that this is correct.
+
+_Note about syntax: The element being fixed on left hand side of this syntax is a FHIR element, not a CIMPL element. The right hand syntax allows for any code or primitive value to be fixed._
 
 ### Constrain
-The `constrain` keyword allows for constraints on output models 
+The `constrain` keyword allows for constraints on output models
 
 | Keywords | Example |
 |----------|---------|
 | `constrain` | `constrain explanation to 0..1` |
-* TODO: What is the syntax?  What are the allowable options?
+
+_Note about syntax: The element being fixed on left hand side of this syntax is a FHIR element, not a CIMPL element. The right hand syntax allows for any [cardinality](#cardinality)._
 
 ### Slicing
 When fields are allowed to repeat on a target model (e.g., have cardinality with an upper bound greater than 1), it is common practice to specify which CIMPL elements are mapped to instances of that repeated field on the target model.  This process is called **slicing**. For example, the [FHIR Task resource](https://www.hl7.org/fhir/task.html) allows for an arbitrary number of `input` fields to be added.  To ensure that all each of the `input` fields is uniquely addressable by a parsing engine, those inputs need to be differentiated by a **discriminator**.
@@ -601,11 +626,15 @@ The value set files are used to define custom value sets and codes when existing
 Grammar:        ValueSet 5.0
 Namespace:      shr.base
 
-ValueSet:       ProposedStatusVS
-Description:    "The status of a proposal."
-#proposed       "The proposal has been proposed, but not accepted or rejected."
-#accepted       "The proposal was accepted."
-#rejected       "The proposal was rejected"
+ValueSet: 					    ValueAbsentReasonVS
+Description:				    "Reasons that a value associated with a test or other finding is missing."
+Includes codes from DAR
+#missing_refused        "Human source was asked but declined to respond to the question, or an applicable question was left unanswered."
+#missing_noexplanation	"The reason the information is not present is not known."
+#missing_nonesuch			  "The answer is missing because nothing of a type of thing is known to exists, e.g., the siblings of an only child. Also use this code to represent a 'none of the above' answer"
+#missing_collection			"Missing due to a problem collecting, identifying, or locating the specimen, including patient refusal or unable to provide specimen"
+#missing_specimen			  "Missing due to a problem with the specimen, e.g. contamination, clotting, improper tube type, improper storage, too small, etc."
+#missing_malfunction		"Missing due to instrument malfunction."
 ```
 
 #### Value Set Declaration
@@ -630,15 +659,19 @@ Define the code or value.
 || `#proposed "The proposal has been proposed, but not accepted or rejected."` |
 || `CAP#29915		"None/Negative"`|
 
+This can either be a new user defined `code`, or it can be individual codes from separate codesystems, such as the `CAP#29915` example.
+
 #### Includes
-* TODO: What does this do and when should it be used?
+
+Extends a custom defined `ValueSet` to include codes from other codesystems.
 
 | Keywords | Example |
 |----------|---------|
 | `Includes` | `Includes codes from MDR` |
-| `Includes` and `descending` | `Includes codes descending from SCT#105590001` |
-* TODO: What is the syntax?  What are the allowable options?
-* TODO: Add an includes example to the sample value set file
+| `Includes` and `descending from` | `Includes codes descending from SCT#105590001` |
+| `Includes` and `descending from` and `and not descending from` | `Includes codes descending from SCT#105590001 "Substance" and not descending from SCT#410942007 "Drug or medicament"` |
+
+You are allowed to include from either a `codesystem` or a specific `code` from a codesystem.
 
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
