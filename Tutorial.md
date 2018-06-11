@@ -18,7 +18,7 @@ _This is an extensive tutorial, meant to educate people about many different asp
 
 **[3 Improving Your First Data Model](#improving-your-first-data-model)**
 * [1.1 Inheritance and Constraints](#inheritance-and-constraints)
-* [1.2 Managing Mulitple Namespaces](#managing-multiple-namespaces)
+* [1.2 Managing Multiple Namespaces](#managing-multiple-namespaces)
 
 **[4 Advanced Topics](#advanced-topics)**
 
@@ -512,16 +512,17 @@ Looks like this zoo has quite the display! We've added three animals to our mode
 
 TODO: Explain constraint syntax
 
-_Constraints (e.g., `is`) are an important capability in CIMPL that lead to more accurate, specific models. We will keep coming back to this concept._
+_Constraints (e.g., `is`) are an important capability in CIMPL that lead to more accurate, specific models. We will keep coming back to this concept, but it will be helpful to refer to the [CIMPL documentation](cimpl-documentation#constraints)._
 
 ## Managing Multiple Namespaces
 
+* This part of the tutorial is still under development.
+
 * TODO: Other namespaces
-* TODO: Should this namespace be `zoo.facility` instead of `zoo.enclosure`? That will allow for enclosures, buildings, etc.
 
-Now that our zoo is full of animals, the next question we have to ask ourselves, is where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.enclosure` namespace.
+Now that our zoo is full of animals, the next question we have to ask ourselves, is where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.facility` namespace.
 
-Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_enclosure.txt` and create our header.
+Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_facility.txt` and create our header.
 ```
 Namespace: zoo.enclosure
 Description: "Enclosure environments of the zoo"
@@ -531,28 +532,112 @@ Uses: shr.core, shr.base
 Now let's add an `Enclosure` and add a couple more specific types of enclosures:
 
 ```
-Namespace: zoo.enclosure
+Namespace: zoo.facility
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 
+CodeSystem: MTH = http://ncimeta.nci.nih.gov
+
 EntryElement: Enclosure
-1..* Environment
-1..1 Dimensions
-1..1 Capacity
+Concept: MTH#TBD
+Value: code from EnclosureVS
+1..* Dimensions
+  includes 1..1 Length
+  includes 1..1 Width
+1..1 Occupants
 
 EntryElement: Jungle
+Based on: Enclosure
+Value is #tropical
 
 EntryElement: Aquarium
+Based on: Enclosure
+Value is #aquatic
 
 EntryElement: Aviary
-
-TODO: Finish Enclosure and external namespaces
+Based on: Enclosure
+Value is #sky
 ```
 
+Here we've introduced a couple new ideas.
 
-* TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?)
-* TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?)
-* TODO: Other Data Models
+Let's start with the `Concept` of `Enclosure`. Concept codes are numerical codes that identify clinical terms, primitive or defined, organized in hierarchies. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be best described as an an 'Environment', which is defined by the metathesaurus code `MTH#TBD`. In the FHIR output, this outputs as `StructureDefinition.keyword`.
+
+In order to use that metathesaurus code though, we must first define the [`CodeSystem`](#cimpl-docs-code-system) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
+
+Now looking at `Dimensions`, you see it `includes` a `Length` and a `Width`. We don't actually have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a [`constraint`](#cimple-docs-constraint), specifically the [`includesType constraint`](#cimpl-docs-includes-type-constraint), and in function, it allows you to specify members of a list.
+
+Lastly, in `Jungle`, `Aquarium`, and `Aviary`, we introduce the concept of constraining an inherited `Value`. Here you can see we use the `Value` keyword to reference the inherited `Value` from `Enclosure`, (the `code from EnclosureVS`), and we can use the `Value` keyword in the same way we can use any field name, so similarly to `AnimalType` in the previous example, we can constrain `Value` to a specific code.
+
+Additionally, we've also used the `AnimalEnclosureVS`, which doesn't yet exist, so let's go ahead and create a new ValueSet file, `shr_facility_vs.txt`:
+```
+Grammar: ValueSet 5.0
+Namespace: zoo.facility
+
+ValueSet: EnclosureVS // These are the environments in which our animals live.
+#tropical   "An environment with average temperature of above 18 degrees Celsius and considerable precipitation during at least part of the year"
+#aquatic    "An ecosystem in a body of water"
+#sky        "An ecosystem in the sky"
+```
+
+Now, going back to our `shr.animal` namespace, let's add this information to our animals:
+
+```
+Namespace: zoo.animal
+Description: "Animal residents of the zoo"
+Uses: shr.core, shr.base
+
+EntryElement: Animal
+1..1 DateOfBirth
+0..* Name
+1..1 DeceasedStatus
+0..1 AnimalType
+1..* Enclosure
+
+  Element: DateOfBirth
+  Description: "A date of birth"
+  Value: date
+
+  Element: Name
+  Description: "A name used to refer to an animal"
+  Value: string
+
+  Element: DeceasedStatus
+  Description: "An indication that the animal is no longer living, given by a boolean value which, when true, indicates the animal is deceased."
+  Value: boolean
+
+  Element: AnimalType
+  Description: "Classification code of an animal"
+  Value: code from AnimalTypeVS
+
+EntryElement: Lion
+Based on: Animal
+Description: "The king of the jungle."
+AnimalType is #mammal
+Enclosure is type Jungle
+
+EntryElement: Shark
+Based on: Animal
+Description: "The king of the ocean."
+AnimalType is #fish
+Enclosure is type Aquarium
+
+EntryElement: Eagle
+Based on: Animal
+Description: "The king of the sky."
+AnimalType is #bird
+Enclosure is type Sky
+```
+
+Here, we add an `Enclosure` to the abstract `Animal` element, and then using the [`is type`](#cimpl-docs-type-constraints), we can further specify the type of the enclosure for each of the animals.
+
+TBD: Narrative Prose
+
+<!-- #### Additional Concepts -->
+
+<!-- * TODO: Concept (How are concept codes defined/provisioned? Does this have any consequence for FHIR profiling? How is the concept reflected in the output?) -->
+<!-- * TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?) -->
+<!-- * TODO: Other Data Models -->
 
 # Advanced Topics
 * TODO: config.json and IG declarations
