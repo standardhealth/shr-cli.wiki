@@ -70,6 +70,8 @@ TODO
 ## FHIR IG Generation Tool
 TODO
 
+That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
+
 # macOS Installation Instructions
 
 ## Supporting Software
@@ -131,5 +133,4 @@ TODO
 ## FHIR IG Generation Tool
 TODO
 
-***
-That's it!  To test whether your CIMPL environment has been properly set up, 
+That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
