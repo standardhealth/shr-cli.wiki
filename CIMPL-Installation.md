@@ -107,16 +107,18 @@ To get started, download and install the latest stable build from the [VSCode ho
 
 If your organization uses a proxy server (this is fairly common in workplaces), you will need to add a few lines to the VS Code user settings.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
-* Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
+* Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
 * Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
   * `"http.proxy": "http://your.proxy.org",`
   * `"http.proxyStrictSSL": false`
-* Your User Settings should look like this: TODO
-* Save the changes (Using File -> Save in the menu bar or `Ctrl + S`)
+* Your User Settings should look like this:
+
+![macOS User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/macos_proxy_settings.png?raw=true)
+* Save the changes (Using File -> Save in the menu bar or `Command + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
-* Open the extensions menu (Using View -> Extensions in the menu bar, `Ctrl + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
+* Open the extensions menu (Using View -> Extensions in the menu bar, `Command + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
 * Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
 
