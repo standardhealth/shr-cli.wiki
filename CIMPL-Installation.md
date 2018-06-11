@@ -62,7 +62,7 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Save the changes (Using File -> Save in the menu bar or `Ctrl + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
-####CIMPL Extension Setup
+#### CIMPL Extension Setup
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Ctrl + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
@@ -135,7 +135,7 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Save the changes (Using File -> Save in the menu bar or `Command + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
-####CIMPL Extension Setup
+#### CIMPL Extension Setup
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Command + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
