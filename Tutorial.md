@@ -48,15 +48,19 @@ Let's get started with a data model using an example.  Say we've just [purchased
 * etc.
 
 ## CIMPL Environment Setup
-Before we develop any models, let's make sure our environment is set up.  If you haven't already done so, [download the latest version](https://github.com/standardhealth/shr-cli/releases) of `shr-cli`, the command-line utility for compiling CIMPL files.  The [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) documentation can help you through a basic test of this tool.
+Before we develop any models, let's make sure our environment is set up.  If you haven't already done so, follow the [CIMPL Installation](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation) instructions and check that everything is working using the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) test.
 
-Create a directory that shares the same parent folder as your `shr-cli` installation and name it `zoo`.  Your directory structure should look like this:
+Create a directory that shares the same parent folder as your `shr-cli` installation and name it `zoo`:
 ```
-[parent directory]
+mkdir ~/cimpl/zoo
+```
+Your directory structure should look like this:
+```
+cimpl
 |- shr-cli
 |- zoo
 ```
-Enter the `zoo` directory (`cd zoo`).  We'll need to copy some files from the SHR specification into the zoo directory to ensure that the `shr-cli` tool runs properly.  Download the following files and place them in the `zoo` directory:
+We'll need to copy some files from the SHR specification into the zoo directory to ensure that the `shr-cli` tool runs properly.  Download the following files and place them in the `zoo` directory:
 * [shr_base_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base_map.txt)
 * [shr_base.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base.txt)
 * [shr_core_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core_map.txt)
@@ -67,7 +71,7 @@ TODO: this is not great.  These files should be incorporated into the `shr-cli` 
 
 Your directory structure should now look like this:
 ```
-[parent directory]
+cimpl
 |- shr-cli
 |- zoo
   |- shr_base_map.txt
@@ -298,8 +302,9 @@ That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of th
 With all of our data elements, custom value sets, and mapping defined for our `Animal` element, it's time to run the `shr-cli` tool.
 
 ## Execution and Error Identification
-From the `shr-cli` directory, run the following command:
+Run the shr-cli tool using the following commands:
 ```
+cd ~/cimpl/shr-cli
 node . ../zoo -o ../zoo/out
 ```
 Uh-oh.  You should see the following output:

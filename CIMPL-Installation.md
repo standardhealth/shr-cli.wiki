@@ -65,7 +65,14 @@ CIMPL authors have created tools for VSCode that offer syntax highlighting, auto
 * Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
 
 ## SHR-CLI Tool
-TODO
+With the supporting software installed, you can move on to installing the actual `shr-cli` tool.  Open 'Git Bash' and enter the following commands:
+```
+cd ~
+mkdir cimpl
+cd cimpl
+git clone https://github.com/standardhealth/shr-cli.git
+```
+This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
 
 ## FHIR IG Generation Tool
 TODO
@@ -128,7 +135,14 @@ CIMPL authors have created tools for VSCode that offer syntax highlighting, auto
 
 
 ## SHR-CLI Tool
-TODO
+With the supporting software installed, you can move on to installing the actual `shr-cli` tool.  Open a terminal window and enter the following commands:
+```
+cd ~
+mkdir cimpl
+cd cimpl
+git clone https://github.com/standardhealth/shr-cli.git
+```
+This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
 
 ## FHIR IG Generation Tool
 TODO
