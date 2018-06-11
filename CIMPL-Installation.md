@@ -51,7 +51,9 @@ If your organization uses a proxy server (this is fairly common in workplaces), 
 * Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
   * `"http.proxy": "http://your.proxy.org",`
   * `"http.proxyStrictSSL": false`
-* Your User Settings should look like this: TODO
+* Your User Settings should look like this:
+
+![Windows User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/windows_proxy_settings.png?raw=true)
 * Save the changes (Using File -> Save in the menu bar or `Ctrl + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
