@@ -331,8 +331,6 @@ _(NOTE: While the CIMPL tooling will allow for any pattern of [Unicode](http://u
 #### Value
 Defines what the element is. You are allowed to declare a value to be either a [primitive](#primitives) or a DataElement.
 
-* TODO: make primitive description
-
 | Keywords | Example |
 |----------|---------|
 | `Value` | `Value: CodeableConcept` |
@@ -377,8 +375,6 @@ In most cases, you refer to an element by its name. In the rare case of a naming
 
 TODO: Describe FQN somewhere
 
-In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
-
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
 
@@ -389,11 +385,14 @@ Object properties on the element inherited from the parent or other elements.
 * TODO: Weirdness with right hand of constraints
 
 #### References
-* TODO: What does this do and when should it be used?
+In order to refer to a reference an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
 
 | Keywords | Example |
 |----------|---------|
-| `ref()` | `PartOf value is type ref(Organization)` |
+| `ref()` | `1..1  ref(Role)` |
+| `ref()` | `0..1  PartOf value is type ref(Organization)` |
+| `ref()` | `Value: ref(Finding)` |
+| `ref()` | `Value: 0..* ref(Observation)` |
 
 * TODO: What is the syntax?  What are the allowable options?
 
