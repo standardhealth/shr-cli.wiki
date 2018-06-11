@@ -404,11 +404,7 @@ Object value on the element inherited from the parent or other elements.
 The `Value` keyword can be used identically to an [Inherited Field](#inherited-field).
 
 #### References
-<<<<<<< HEAD
 In order to refer to an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
-=======
-In order to refer to a reference an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
->>>>>>> 8ede082d8a9c2dac632a78038535dacca45952d5
 
 | Keywords | Example |
 |----------|---------|
