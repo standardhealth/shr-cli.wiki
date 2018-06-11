@@ -284,6 +284,7 @@ The `Element` keyword allows users to define the name of the element and the lin
 | `Abstract Element` | `Abstract Element: Any` |
 
 _Note the spacing discrepancy between `EntryElement` and `Abstract Element`._
+* TODO: The above comment is a good reminder, but WHY is there a spacing discrepancy?  I know it is basically an accident, but it would be good to explain it.
 * TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
 
 #### Fully Qualified Names
@@ -352,7 +353,10 @@ You are also allowed to [constrain the value](#field-constraints) similar to oth
 
 On the mapping side, you are able to map the value like any other field.
 
-Value defaults to a [cardinality](#cardinality) of `1..1`.
+Value defaults to a [cardinality](#cardinality) of `1..1`, but this can be changed, e.g.:
+```
+Value: 0..1 Quantity
+```
 
 #### Primitives
 CIMPL allows users to define fields as the following primitive data types:
@@ -381,13 +385,7 @@ Object properties on the element.
 |----------|---------|
 || `0..1  AnnualIncome` |
 
-<<<<<<< HEAD
-In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fqn);
-
-TODO: Describe FQN somewhere
-=======
 In most cases, you refer to an element by its name. In the rare case of a naming collision, you must refer to it by its [Fully Qualified Name](#fully-qualified-name).
->>>>>>> 329694fdee5c4f59e24e882d7005dd53e13506e5
 
 #### Inherited Field
 Object properties on the element inherited from the parent or other elements.
@@ -406,11 +404,7 @@ Object value on the element inherited from the parent or other elements.
 The `Value` keyword can be used identically to an [Inherited Field](#inherited-field).
 
 #### References
-<<<<<<< HEAD
-In order to refer to a reference an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
-=======
-In order to refer to a reference of an element (i.e. a pointer as opposed to an instance), you can encapsulate the element name in a `ref(...)` structure.
->>>>>>> 329694fdee5c4f59e24e882d7005dd53e13506e5
+In order to refer to an element as a class (i.e. a pointer as opposed to an instance), you can encapsulate the element name using `ref()`.  This is helpful for defining complex objects with child elements that are already defined as parts of existing data elements.
 
 | Keywords | Example |
 |----------|---------|
@@ -419,7 +413,8 @@ In order to refer to a reference of an element (i.e. a pointer as opposed to an 
 | `ref()` | `Value: ref(Finding)` |
 | `ref()` | `Value: 0..* ref(Observation)` |
 
-The `ref(...)` syntax should only encapsulate the element name. All other field should be applied normally to the group.
+The `ref(...)` syntax should only encapsulate the element name. All other fields should be applied normally to the group.
+* TODO: explain why each of the above works and whether there are any situations where it doesn't
 
 ### Field Constraints
 
@@ -483,6 +478,8 @@ The `from` keyword limits the value of a field to be from a specific value set, 
 | `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` | Optional |
 | `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` | Extensible |
 
+* TODO: Explain the Binding Strength (and link to it)
+
 #### Includes Code
 For fields that are already defined with a data type of `code`, the `includes` keyword expands the allowable entries for that field.
 
@@ -505,18 +502,18 @@ Specifies the quantity of particular types of objects within the value.
 |----------|---------|
 | `includes` | `includes 0..1	PhysicalActivityLevel` |
 
-This is useful in further specifying Fields that are analagous to lists.
+This is useful in further specifying fields that are analagous to lists.
 
 An includes code constraint is made of the following structure:
 ```
-`ElementName`
-      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
-      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
-      ...
-      includes `card` (`CodesystemName`)#`code` (`"DisplayText"`)
+ElementName
+  includes card (CodesystemName)#code ("DisplayText")
+  includes card (CodesystemName)#code ("DisplayText")
+  ...
+  includes card (CodesystemName)#code ("DisplayText")
 ```
 _Where parenthesis indicates optionality._
-
+* TODO: I still don't understand this - how does it relate to the example?
 
 ***
 
@@ -558,6 +555,7 @@ Maps a CIMPL element to a FHIR element.
 In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
 
 If no FHIR mapping is defined for an element and it inherits no mappings from its parents, it defaults to a mapping to the [Basic resource](https://www.hl7.org/fhir/basic.html)
+* TODO: Why is it not recommended to map to Basic?
 
 ### Field Mapping
 Maps an shr element field to a FHIR field.
@@ -586,13 +584,13 @@ Similar to the [`is`](#fixed-value) keyword, the `fix` keyword allows for FHIR f
 _Note about syntax: The element being fixed on left hand side of this syntax is a FHIR element, not a CIMPL element. The right hand syntax allows for any code or primitive value to be fixed._
 
 ### Constrain
-The `constrain` keyword allows for constraints on output models
+The `constrain` keyword allows users to constrain the cardinality of elements in output files.
 
 | Keywords | Example |
 |----------|---------|
 | `constrain` | `constrain explanation to 0..1` |
 
-_Note about syntax: The element being fixed on left hand side of this syntax is a FHIR element, not a CIMPL element. The right hand syntax allows for any [cardinality](#cardinality)._
+_Note about syntax: The element being fixed on the left hand side of this syntax is a FHIR element, not a CIMPL element. The right hand syntax allows for any [cardinality](#cardinality)._
 
 ### Slicing
 When fields are allowed to repeat on a target model (e.g., have cardinality with an upper bound greater than 1), it is common practice to specify which CIMPL elements are mapped to instances of that repeated field on the target model.  This process is called **slicing**. For example, the [FHIR Task resource](https://www.hl7.org/fhir/task.html) allows for an arbitrary number of `input` fields to be added.  To ensure that all each of the `input` fields is uniquely addressable by a parsing engine, those inputs need to be differentiated by a **discriminator**.
@@ -672,7 +670,7 @@ Define the code or value.
 || `#proposed "The proposal has been proposed, but not accepted or rejected."` |
 || `CAP#29915		"None/Negative"`|
 
-This can either be a new user defined `code`, or it can be individual codes from separate codesystems, such as the `CAP#29915` example.
+This can either be a new user defined `code`, or it can be individual codes from separate codesystems, such as the `CAP#29915` example, in which `29915` is an existing code within the `CAP` codesystem.
 
 #### Includes
 
@@ -685,6 +683,8 @@ Extends a custom defined `ValueSet` to include codes from other codesystems.
 | `Includes` and `descending from` and `and not descending from` | `Includes codes descending from SCT#105590001 "Substance" and not descending from SCT#410942007 "Drug or medicament"` |
 
 You are allowed to include from either a `codesystem` or a specific `code` from a codesystem.
+
+* TODO: explain what `descending from` and `and not descending from` actually do with some kind of example.
 
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
