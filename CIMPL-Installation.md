@@ -2,14 +2,14 @@
 **[1. Background](#background)**
 
 **[2. Windows Installation Instructions](#windows-installation-instructions)**
-* [2.1 Supporting Software](#supporting-software-1)
-* [2.2 SHR-CLI Tool](#shr-cli-tool-1)
-* [2.3 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
+* [2.1 Supporting Software](#supporting-software)
+* [2.2 SHR-CLI Tool](#shr-cli-tool)
+* [2.3 FHIR IG Generation Tool](#fhir-ig-generation-tool)
 
 **[3. macOS Installation Instructions](#macos-installation-instructions)**
-* [3.1 Supporting Software](#supporting-software-2)
-* [3.2 SHR-CLI Tool](#shr-cli-tool-2)
-* [3.3 FHIR IG Generation Tool](#fhir-ig-generation-tool-2)
+* [3.1 Supporting Software](#supporting-software-1)
+* [3.2 SHR-CLI Tool](#shr-cli-tool-1)
+* [3.3 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
 
 # Background
 CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires its users to understand and use your operating system's [command line](https://en.wikipedia.org/wiki/Command-line_interface).
@@ -22,7 +22,7 @@ CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires
 # Windows Installation Instructions
 
 ## Supporting Software
-Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-windows), [Yarn](#yarn-for-windows), [Git](#git-for-windows), and [Visual Studio Code](#visual-studio-code-1).
+Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-windows), [Yarn](#yarn-for-windows), [Git](#git-for-windows), and [Visual Studio Code](#visual-studio-code).
 
 ### Node.js for Windows
 The CIMPL command-line utilities are built using the [Node.js runtime environment](https://nodejs.org/).  It is recommended that CIMPL developers [download and install the LTS (long-term support) version of Node.js](https://nodejs.org/).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
@@ -69,7 +69,7 @@ TODO
 # macOS Installation Instructions
 
 ## Supporting Software
-Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-macos), [Yarn](#yarn-for-macos), [Git](#git-for-macos), and [Visual Studio Code](#visual-studio-code-2).
+Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-macos), [Yarn](#yarn-for-macos), [Git](#git-for-macos), and [Visual Studio Code](#visual-studio-code-1).
 
 ### Node.js for macOS
 The CIMPL command-line utilities are built using the [Node.js runtime environment](https://nodejs.org/).  It is recommended that CIMPL developers [download and install the LTS (long-term support) version of Node.js](https://nodejs.org/).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
