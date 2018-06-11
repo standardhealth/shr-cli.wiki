@@ -1,4 +1,6 @@
-Let’s do a “Hello, World” using CIMPL. Make sure you have completed the [CIMPL Installation instructions](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation) before proceeding, and that you have a working CIMPL installation in `~/cimpl/shr-cli`.
+Let’s do a “Hello, World” using CIMPL!
+
+_Note: Make sure you have completed the [CIMPL Installation instructions](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation) before proceeding, and that you have a working CIMPL installation in `~/cimpl/shr-cli`._
 
 Start by creating a folder structure for our new project.  Open up your favorite (Unix-based) command-line tool and enter the following:
 ```
@@ -28,7 +30,7 @@ Target:      FHIR_STU_3
 
 HelloWorld maps to Basic:
 ```
-Since we didn’t map the HelloWorld data element to an existing element inside this resource, it will automatically appear as an extension.
+We didn’t map the `SayHello` data element to an existing element inside this resource, so it will automatically appear as an extension.
 
 Run the following to go back to your `shr-cli` installation and run the hello world:
 ```
@@ -42,6 +44,8 @@ A friendlier view is created when we create an implementation guide (IG). To do 
 cd ~/cimpl/shr-cli
 yarn run ig:publish
 ```
-The generated profile page will be located at `~/cimpl/shr-cli/out/fhir/guide/output/guide/StructureDefinition-hello-HelloWorld.html`. The way we have set it up, the IG is automatically branded as part of the Standard Health Record (SHR). We are working on “de-branding” the IG, so ignore the SHR references, for now. To view the Hello World FHIR profile HTML web page, load `~/cimpl/shr-cli/out/fhir/guide/output/guide/StructureDefinition-hello-HelloWorld.html` into your browser.
+The generated profile page will be located at `~/cimpl/shr-cli/out/fhir/guide/output/guide/StructureDefinition-hello-HelloWorld.html`.  Open this page in your favorite web browser.
+
+_Note: the IG is automatically branded as part of the Standard Health Record (SHR). We are working on “de-branding” the IG, so please ignore the SHR references for now._ 
 
 You should see a FHIR profile that looks like a traditional [FHIR Implementation Guide](https://www.hl7.org/fhir/implementationguide.html).  For a more comprehensive understanding of the CIMPL grammar and how to use it for your project, continue to the [Tutorial](https://github.com/standardhealth/shr-cli/wiki/Tutorial).
