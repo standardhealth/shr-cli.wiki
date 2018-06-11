@@ -47,7 +47,10 @@ To get started, download and install the latest stable build from the [VSCode ho
 * Add "Open with Code" action to Windows Explorer directory context menu
 * Register Code as an editor for supported file types
 
-If your organization uses a proxy server (this is fairly common in workplaces), you will need to add a few lines to the VS Code user settings.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
+#### Proxy Setup 
+_Note: If your organization **does not** use a proxy server (this is fairly common in workplaces), you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup)._
+
+To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
 * Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
@@ -59,6 +62,7 @@ If your organization uses a proxy server (this is fairly common in workplaces), 
 * Save the changes (Using File -> Save in the menu bar or `Ctrl + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
+####CIMPL Extension Setup
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Ctrl + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
@@ -116,7 +120,10 @@ brew install git
 
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).
 
-If your organization uses a proxy server (this is fairly common in workplaces), you will need to add a few lines to the VS Code user settings.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
+#### Proxy Setup 
+_Note: If your organization **does not** use a proxy server (this is fairly common in workplaces), you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup-1)._
+
+To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
 * Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
@@ -128,6 +135,7 @@ If your organization uses a proxy server (this is fairly common in workplaces), 
 * Save the changes (Using File -> Save in the menu bar or `Command + S`)
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
+####CIMPL Extension Setup
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Command + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
