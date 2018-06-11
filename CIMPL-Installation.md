@@ -37,7 +37,7 @@ Git is not a strict dependency (i.e., you can run the `shr-cli` tool without git
 
 Download the [installation package for Git for Windows](https://git-scm.com/download/win) and run it, using the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete).
 
-This will install a few applications, but the most useful for CIMPL development will be the 'Git Bash' application.  This opens a command-line prompt which emulates the use of git on a Unix-based system (e.g., Linux or macOS).  Most CIMPL developers use Unix-based systems, so you may want to use 'Git Bash' for working with CIMPL instead of the standard Windows command line.
+This will install a few applications, but the most useful for CIMPL development will be the 'Git Bash' application.  This opens a command-line prompt which emulates the use of git on a Unix-based system (e.g., Linux or macOS).  Most CIMPL developers use Unix-based systems, so you may want to use 'Git Bash' for working with CIMPL instead of the standard Windows command line.  There are many tutorials online about the use of git and the bash, but users that are new to both may find this [video introduction to Git Bash](https://www.youtube.com/watch?v=oQc-2gsjgDg) helpful.
 
 ### Visual Studio Code
 [Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can run the `shr-cli` tool without git), but it is recommended for CIMPL model developers to use VSCode when developing CIMPL files.  CIMPL files are readable in a basic text editor, but the CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier.
