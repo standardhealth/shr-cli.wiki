@@ -39,7 +39,7 @@ node . ../hello_world
 ```
 When the program runs, it will output a warning message alerting you that mapping to Basic usually isn’t the best choice, but in this case, it is intentional. After the program runs, the generated profile (a FHIR `StructureDefinition`) will be found in `~/cimpl/shr-cli/out/fhir/profiles/`.  `StructureDefinition`s are verbose, and this one clocks in at several hundred lines.
 
-A friendlier view is created when we create an implementation guide (IG). To do this, we use the [existing FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation). In order to run the IG publisher, you must first install [Java](https://www.java.com/en/download/help/download_options.xml) and Jekyll (Windows: [Part 1](http://jekyll-windows.juthilo.com/1-ruby-and-devkit/) / [Part 2](http://jekyll-windows.juthilo.com/2-jekyll-gem/), [Mac/Linux](https://jekyllrb.com/docs/installation/)). You may need to [set up a proxy if you are behind a firewall](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers. To generate the IG, run:
+A friendlier view is created when we create an implementation guide (IG). To do this, we use the [existing FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation). To generate the IG, run:
 ```
 cd ~/cimpl/shr-cli
 yarn run ig:publish
