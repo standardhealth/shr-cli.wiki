@@ -2,14 +2,16 @@
 **[1. Background](#background)**
 
 **[2. Windows Installation Instructions](#windows-installation-instructions)**
-* [2.1 Supporting Software](#supporting-software)
-* [2.2 SHR-CLI Tool](#shr-cli-tool)
-* [2.3 FHIR IG Generation Tool](#fhir-ig-generation-tool)
+* [2.1 Windows Proxy Setup](#windows-proxy-setup)
+* [2.2 Supporting Software](#supporting-software)
+* [2.3 SHR-CLI Tool](#shr-cli-tool)
+* [2.4 FHIR IG Generation Tool](#fhir-ig-generation-tool)
 
 **[3. macOS Installation Instructions](#macos-installation-instructions)**
-* [3.1 Supporting Software](#supporting-software-1)
-* [3.2 SHR-CLI Tool](#shr-cli-tool-1)
-* [3.3 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
+* [3.1 Terminal Proxy Setup](#terminal-proxy-setup)
+* [3.2 Supporting Software](#supporting-software-1)
+* [3.3 SHR-CLI Tool](#shr-cli-tool-1)
+* [3.4 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
 
 # Background
 CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires its users to understand and use your operating system's [command line](https://en.wikipedia.org/wiki/Command-line_interface).
@@ -24,6 +26,21 @@ CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires
 
 # Windows Installation Instructions
 
+## Windows Proxy Setup
+_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
+
+If your organization uses a proxy server, you will need to set up environment variables before proceeding.  In a command line utility, enter the following:
+```
+setx HTTP_PROXY http://your.proxy.org
+setx HTTPS_PROXY https://your.proxy.org
+setx http_proxy http://your.proxy.org
+setx https_proxy https://your.proxy.org
+setx proxy http://your.proxy.org
+```
+...replacing `http://your.proxy.org` with your organization's proxy server.
+
+Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
+
 ## Supporting Software
 Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-windows), [Yarn](#yarn-for-windows), [Git](#git-for-windows), and [Visual Studio Code](#visual-studio-code).
 
@@ -32,6 +49,13 @@ The CIMPL command-line utilities are built using the [Node.js runtime environmen
 
 ### Yarn for Windows
 [Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.  It is recommended that CIMPL developers [download and install the stable version of Yarn](https://yarnpkg.com/en/docs/install#windows-stable).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
+
+#### Yarn Proxy Setup 
+_Note: If your organization uses a proxy server, run the following in a command prompt:_
+```
+yarn config set proxy http://your.proxy.org
+```
+...replacing `http://your.proxy.org` with your organization's proxy server.
 
 ### Git for Windows
 Git is a free and open source distributed version control system that allows developers working simultaneously on a single project to manage various updates to their code.
@@ -51,7 +75,7 @@ To get started, download and install the latest stable build from the [VSCode ho
 * Register Code as an editor for supported file types
 
 #### Proxy Setup 
-_Note: If your organization **does not** use a proxy server (this is fairly common in workplaces), you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup)._
+_Note: If your organization uses a proxy server, you'll need to set this up in the VS Code settings.  If your organization **does not** use a proxy server, you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup)._
 
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
@@ -84,13 +108,48 @@ git clone https://github.com/standardhealth/shr-cli.git
 This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
 
 ## FHIR IG Generation Tool
-TODO: Break this out
+The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
 
-In order to run the IG publisher, you must first install [Java](https://www.java.com/en/download/help/download_options.xml) and Jekyll (Windows: [Part 1](http://jekyll-windows.juthilo.com/1-ruby-and-devkit/) / [Part 2](http://jekyll-windows.juthilo.com/2-jekyll-gem/), [Mac/Linux](https://jekyllrb.com/docs/installation/)). You may need to [set up a proxy if you are behind a firewall](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers. 
+### Windows Java Installation
+The IG publisher is primarily written in java and requires JRE version 10.  To install JRE:
+* Go to the [Java SE Runtime Environment 10 Downloads](http://www.oracle.com/technetwork/java/javase/downloads/jre10-downloads-4417026.html) page
+* Click the 'Accept License Agreement' radio button
+* Download the `jre-10.0.1-windows-x64_bin.exe` file (or the latest available version, if different)
+
+### Windows Jekyll Installation
+Use the [Windows Installation Instructions for Jekyll](http://jekyllrb.com/docs/windows):
+* Download RubyInstaller and run it, using the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
+* After clicking 'Finish', a command prompt should open asking about an `MSYS2 base installation`. Press `Enter` to continue.
+* When that installation is complete, open a new command prompt from the Windows start menu and type:
+```
+gem install jekyll bundler
+```
+* Check to see that Jekyll is installed using:
+```
+jekyll -v
+```
+You should see the following:
+```
+jekyll X.X.X
+```
+...where `X.X.X` is the latest Jekyll version number.
+
+If you're running the IG Generation tool behind a proxy, you may need to [explicitly declare the proxy at runtime](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers.
 
 That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
 
 # macOS Installation Instructions
+
+## Terminal Proxy Setup
+_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
+
+If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.  In a command line utility, enter the following:
+```
+echo "export http_proxy=http://your.proxy.org;export http_proxy=http://your.proxy.org;export HTTP_PROXY=http://your.proxy.org;export HTTPS_PROXY=http://your.proxy.org;" >> ~/.bash_profile
+```
+...replacing `http://your.proxy.org` with your organization's proxy server.  Then, close and re-open your terminal.
+
+Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
 ## Supporting Software
 Unlike most applications that include a standalone installation file that you can click on to install, CIMPL is dependent on the installation of other applications, like [Node.js](#node-js-for-macos), [Yarn](#yarn-for-macos), [Git](#git-for-macos), and [Visual Studio Code](#visual-studio-code-1).
@@ -105,6 +164,7 @@ To install homebrew, enter the following in a terminal window:
 ```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
+_Note: During the installation, you may be asked if you want to install 'OSX Developer Tools'.  If this occurs, answer 'yes'._
 
 Once homebrew is installed, yarn can be installed by entering the following in a terminal window:
 ```
