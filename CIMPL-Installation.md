@@ -17,7 +17,10 @@ CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires
 * TODO: Administrator access warning!
 * TODO: Proxy warnings!
 * TODO: Basic instructions about working with the command line?
+  * https://www.youtube.com/watch?v=oQc-2gsjgDg
 * TODO: Basic training for git?
+  * https://gist.github.com/jaseemabid/1321592
+  * https://try.github.io/
 
 # Windows Installation Instructions
 
