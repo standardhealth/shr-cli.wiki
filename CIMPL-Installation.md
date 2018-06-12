@@ -70,14 +70,14 @@ Download the [installation package for Git for Windows](https://git-scm.com/down
 
 This will install a few applications, but the most useful for CIMPL development will be the 'Git Bash' application.  This opens a command-line prompt which emulates the use of git on a Unix-based system (e.g., Linux or macOS).  Most CIMPL developers use Unix-based systems, so you may want to use 'Git Bash' for working with CIMPL instead of the standard Windows command line.  There are many tutorials online about the use of git.  Users that are new to Unix or bash may find this [video introduction to Git Bash](https://www.youtube.com/watch?v=oQc-2gsjgDg) helpful.
 
-You should also set up git so that any changes you make to the codebase are properly identified:
+You should also set up git so that any changes you make to the codebase are properly identified (replacing the name and email placeholders with your name and email):
 ```
 git config --global user.name "Your Name Here"
-git config --global user.email "your_email@mitre.org"
+git config --global user.email "your_email@work.org"
 ```
 
 #### Git Proxy Setup
-_Note: If your organization uses a proxy server, run the following in a command prompt:_
+_Note: If your organization uses a proxy server, run the following in a command prompt (replacing `http://your.proxy.org` with your actual proxy server):_
 ```
 git config --global http.proxy http://your.proxy.org
 git config --global url."https://".insteadOf git://
@@ -87,7 +87,7 @@ git config --global url."https://".insteadOf git://
 If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
 
 ### Visual Studio Code
-[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
+Visual Studio Code (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).  You can use the default options in the installer file, but some developers find it helpful to check these checkboxes during the installation wizard:
 * Add "Open with Code" action to Windows Explorer file context menu
@@ -95,9 +95,9 @@ To get started, download and install the latest stable build from the [VSCode ho
 * Register Code as an editor for supported file types
 
 #### Proxy Setup 
-_Note: If your organization uses a proxy server, you'll need to set this up in the VS Code settings.  If your organization **does not** use a proxy server, you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup)._
+_Note: If your organization uses a proxy server, you'll need to set this up in the VSCode settings.  If your organization **does not** use a proxy server, you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup)._
 
-To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
+To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VSCode (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
 * Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
@@ -112,7 +112,7 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
 #### CIMPL Extension Setup
-CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
+CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VSCode (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VSCode:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Ctrl + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
 * Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
@@ -205,14 +205,14 @@ With [homebrew](#homebrew) installed, you can simply run the following in your t
 brew install git
 ```
 
-You should also set up git so that any changes you make to the codebase are properly identified:
+You should also set up git so that any changes you make to the codebase are properly identified (replacing the name and email placeholders with your name and email):
 ```
 git config --global user.name "Your Name Here"
-git config --global user.email "your_email@mitre.org"
+git config --global user.email "your_email@work.org"
 ```
 
 #### Git Proxy Setup
-_Note: If your organization uses a proxy server, run the following in a command prompt:_
+_Note: If your organization uses a proxy server, run the following in a command prompt (replacing `http://your.proxy.org` with your actual proxy server):_
 ```
 git config --global http.proxy http://your.proxy.org
 git config --global url."https://".insteadOf git://
@@ -222,14 +222,14 @@ git config --global url."https://".insteadOf git://
 If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
 
 ### Visual Studio Code
-[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
+Visual Studio Code (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).
 
 #### Proxy Setup 
 _Note: If your organization **does not** use a proxy server (this is fairly common in workplaces), you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup-1)._
 
-To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
+To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VSCode (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
 * Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
@@ -244,7 +244,7 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Exit and re-open Visual Studio Code to make sure the settings take effect
 
 #### CIMPL Extension Setup
-CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VS Code (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VS Code:
+CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VSCode (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VSCode:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Command + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
 * Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
