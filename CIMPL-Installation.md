@@ -31,7 +31,7 @@ Unlike most applications that include a standalone installation file that you ca
 The CIMPL command-line utilities are built using the [Node.js runtime environment](https://nodejs.org/).  It is recommended that CIMPL developers [download and install the LTS (long-term support) version of Node.js](https://nodejs.org/).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 
 ### Yarn for Windows
-[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which for CIMPL depends are properly installed.  It is recommended that CIMPL developers [download and install the stable version of Yarn](https://yarnpkg.com/en/docs/install#windows-stable).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
+[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.  It is recommended that CIMPL developers [download and install the stable version of Yarn](https://yarnpkg.com/en/docs/install#windows-stable).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 
 ### Git for Windows
 Git is a free and open source distributed version control system that allows developers working simultaneously on a single project to manage various updates to their code.
@@ -97,7 +97,7 @@ Unlike most applications that include a standalone installation file that you ca
 The CIMPL command-line utilities are built using the [Node.js runtime environment](https://nodejs.org/).  It is recommended that CIMPL developers [download and install the LTS (long-term support) version of Node.js](https://nodejs.org/).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 
 ### Yarn for macOS
-[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which for CIMPL depends are properly installed.  Ironically enough, installation of yarn on macOS requires the installation of [Homebrew](https://brew.sh/), a package manager for macOS.
+[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.  Ironically enough, installation of yarn on macOS requires the installation of [Homebrew](https://brew.sh/), a package manager for macOS.
 
 To install homebrew, enter the following in a terminal window:
 ```
