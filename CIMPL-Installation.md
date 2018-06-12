@@ -40,7 +40,7 @@ Download the [installation package for Git for Windows](https://git-scm.com/down
 This will install a few applications, but the most useful for CIMPL development will be the 'Git Bash' application.  This opens a command-line prompt which emulates the use of git on a Unix-based system (e.g., Linux or macOS).  Most CIMPL developers use Unix-based systems, so you may want to use 'Git Bash' for working with CIMPL instead of the standard Windows command line.  There are many tutorials online about the use of git.  Users that are new to Unix or bash may find this [video introduction to Git Bash](https://www.youtube.com/watch?v=oQc-2gsjgDg) helpful.
 
 ### Visual Studio Code
-[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can run the `shr-cli` tool without git), but it is recommended for CIMPL model developers to use VSCode when developing CIMPL files.  CIMPL files are readable in a basic text editor, but the CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier.
+[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files without using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).  You can use the default options in the installer file, but some developers find it helpful to check these checkboxes during the installation wizard:
 * Add "Open with Code" action to Windows Explorer file context menu
@@ -116,7 +116,7 @@ brew install git
 ```
 
 ### Visual Studio Code
-[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can run the `shr-cli` tool without git), but it is recommended for CIMPL model developers to use VSCode when developing CIMPL files.  CIMPL files are readable in a basic text editor, but the CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier.
+[Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files without using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).
 
