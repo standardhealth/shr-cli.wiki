@@ -24,17 +24,11 @@
 * [3.4 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
 
 # Background
-CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires its users to understand and use your operating system's [command line](https://en.wikipedia.org/wiki/Command-line_interface).
-
-* TODO: Administrator access warning!
-* TODO: Proxy warnings!
-* TODO: Basic instructions about working with the command line?
-  * https://www.youtube.com/watch?v=oQc-2gsjgDg
-* TODO: Basic training for git?
-  * https://gist.github.com/jaseemabid/1321592
-  * https://try.github.io/
+CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires its users to understand and use your operating system's [command line](https://en.wikipedia.org/wiki/Command-line_interface).  If you are uncomfortable with using the command line, try [this short introduction](https://tutorial.djangogirls.org/en/intro_to_command_line/).
 
 # Windows Installation Instructions
+
+_Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
 
 ## Windows Proxy Setup
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
@@ -89,6 +83,9 @@ git config --global http.proxy http://your.proxy.org
 git config --global url."https://".insteadOf git://
 ```
 
+#### Learning Git
+If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
+
 ### Visual Studio Code
 [Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
@@ -140,6 +137,8 @@ The IG publisher is primarily written in java and requires JRE version 10.  To i
 * Download the `jre-10.0.1-windows-x64_bin.exe` file (or the latest available version, if different)
 
 ### Windows Jekyll Installation
+Jekyll is a `ruby` library that takes code and turns it into webpages.  That is especially helpful for generating static websites like the FHIR Implementation Guides.
+
 Use the [Windows Installation Instructions for Jekyll](http://jekyllrb.com/docs/windows):
 * Download RubyInstaller and run it, using the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 * After clicking 'Finish', a command prompt should open asking about an `MSYS2 base installation`. Press `Enter` to continue.
@@ -162,6 +161,8 @@ If you're running the IG Generation tool behind a proxy, you may need to [explic
 That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
 
 # macOS Installation Instructions
+
+_Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
 
 ## Terminal Proxy Setup
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
@@ -217,6 +218,9 @@ git config --global http.proxy http://your.proxy.org
 git config --global url."https://".insteadOf git://
 ```
 
+#### Learning Git
+If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
+
 ### Visual Studio Code
 [Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
 
@@ -260,13 +264,26 @@ This grabs the latest version of the `shr-cli` tool and places it in the `~/cimp
 The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
 
 ### MacOS Java Installation
-The IG publisher is primarily written in java and requires JRE version 10.  To install JRE:
-* Go to the [Java SE Runtime Environment 10 Downloads](http://www.oracle.com/technetwork/java/javase/downloads/jre10-downloads-4417026.html) page
+The IG publisher is primarily written in java and requires JDK version 10.  To install the JDK:
+* Go to the [Java SE Development Kit 10 Downloads](http://www.oracle.com/technetwork/java/javase/downloads/jdk10-downloads-4416644.html) page
 * Click the 'Accept License Agreement' radio button
-* Download the `jre-10.0.1-osx-x64_bin.exe` file (or the latest available version, if different)
+* Download the `jdk-10.0.1-osx-x64_bin.dmg` file (or the latest available version, if different)
 
 ### MacOS Jekyll Installation
-If the `xcode developer tools` are not installed, 
+Jekyll is a `ruby` library that takes code and turns it into webpages.  That is especially helpful for generating static websites like the FHIR Implementation Guides.
+
+If you don't know if the `xcode developer tools` are installed, run the following command:
+```
+xcode-select --install
+```
+Install the latest version of Ruby:
+```
+brew install ruby
+```
+When ruby is finished installing, run the following:
+```
+gem install bundler jekyll
+```
 
 If you're running the IG Generation tool behind a proxy, you may need to [explicitly declare the proxy at runtime](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers.
 
