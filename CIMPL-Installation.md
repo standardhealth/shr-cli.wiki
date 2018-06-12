@@ -4,12 +4,22 @@
 **[2. Windows Installation Instructions](#windows-installation-instructions)**
 * [2.1 Windows Proxy Setup](#windows-proxy-setup)
 * [2.2 Supporting Software](#supporting-software)
+  * [2.2.1 Node.js for Windows](#node-js-for-windows)
+  * [2.2.2 Yarn for Windows](#yarn-for-windows)
+  * [2.2.3 Git for Windows](#git-for-windows)
+  * [2.2.4 Visual Studio Code](#visual-studio-code)
 * [2.3 SHR-CLI Tool](#shr-cli-tool)
 * [2.4 FHIR IG Generation Tool](#fhir-ig-generation-tool)
+  * [2.4.1 Windows Java Installation](#windows-java-installation)
+  * [2.4.1 Windows Jekyll Installation](#windows-jekyll-installation)
 
 **[3. macOS Installation Instructions](#macos-installation-instructions)**
 * [3.1 Terminal Proxy Setup](#terminal-proxy-setup)
 * [3.2 Supporting Software](#supporting-software-1)
+  * [3.2.1 Node.js for macOS](#node-js-for-macos)
+  * [3.2.2 Yarn for macOS](#yarn-for-macos)
+  * [3.2.3 Git for macOS](#git-for-macos)
+  * [3.2.4 Visual Studio Code](#visual-studio-code-1)
 * [3.3 SHR-CLI Tool](#shr-cli-tool-1)
 * [3.4 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
 
@@ -65,6 +75,19 @@ Git is not a strict dependency (i.e., you can run the `shr-cli` tool without git
 Download the [installation package for Git for Windows](https://git-scm.com/download/win) and run it, using the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete).
 
 This will install a few applications, but the most useful for CIMPL development will be the 'Git Bash' application.  This opens a command-line prompt which emulates the use of git on a Unix-based system (e.g., Linux or macOS).  Most CIMPL developers use Unix-based systems, so you may want to use 'Git Bash' for working with CIMPL instead of the standard Windows command line.  There are many tutorials online about the use of git.  Users that are new to Unix or bash may find this [video introduction to Git Bash](https://www.youtube.com/watch?v=oQc-2gsjgDg) helpful.
+
+You should also set up git so that any changes you make to the codebase are properly identified:
+```
+git config --global user.name "Your Name Here"
+git config --global user.email "your_email@mitre.org"
+```
+
+#### Git Proxy Setup
+_Note: If your organization uses a proxy server, run the following in a command prompt:_
+```
+git config --global http.proxy http://your.proxy.org
+git config --global url."https://".insteadOf git://
+```
 
 ### Visual Studio Code
 [Visual Studio Code](https://code.visualstudio.com/) (occasionally referred to as 'VSCode', or simply 'Code') is not a strict dependency (i.e., you can author CIMPL files using any text editor), but it is recommended that you use it for CIMPL development.  An extension for VSCode has been developed that offers syntax highlighting, autocomplete, and other things that make life easier.
@@ -177,9 +200,21 @@ Git is a free and open source distributed version control system that allows dev
 Git is not a strict dependency (i.e., you can run the `shr-cli` tool without git), but it is recommended for CIMPL model developers to use git, along with a hosted git solution like [GitHub](https://github.com/) or [GitLab](https://gitlab.com/explore).
 
 With [homebrew](#homebrew) installed, you can simply run the following in your terminal window:
-
 ```
 brew install git
+```
+
+You should also set up git so that any changes you make to the codebase are properly identified:
+```
+git config --global user.name "Your Name Here"
+git config --global user.email "your_email@mitre.org"
+```
+
+#### Git Proxy Setup
+_Note: If your organization uses a proxy server, run the following in a command prompt:_
+```
+git config --global http.proxy http://your.proxy.org
+git config --global url."https://".insteadOf git://
 ```
 
 ### Visual Studio Code
