@@ -61,11 +61,11 @@ cimpl
 |- zoo
 ```
 We'll need to copy some files from the SHR specification into the zoo directory to ensure that the `shr-cli` tool runs properly.  Download the following files and place them in the `zoo` directory:
-* [shr_base_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base_map.txt)
-* [shr_base.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_base.txt)
-* [shr_core_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core_map.txt)
-* [shr_core_vs.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core_vs.txt)
-* [shr_core.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/master/spec/shr_core.txt)
+* [base_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/base_map.txt)
+* [base.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/base.txt)
+* [core_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core_map.txt)
+* [core_vs.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core_vs.txt)
+* [core.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core.txt)
 
 TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself.
 
