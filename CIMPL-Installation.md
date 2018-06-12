@@ -57,8 +57,10 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Open Visual Studio Code
 * Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
 * Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
-  * `"http.proxy": "http://your.proxy.org",`
-  * `"http.proxyStrictSSL": false`
+```
+"http.proxy": "http://your.proxy.org",
+"http.proxyStrictSSL": false
+```
 * Your User Settings should look like this:
 
 ![Windows User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/windows_proxy_settings.png?raw=true)
@@ -132,8 +134,10 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 * Open Visual Studio Code
 * Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
 * Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
-  * `"http.proxy": "http://your.proxy.org",`
-  * `"http.proxyStrictSSL": false`
+```
+"http.proxy": "http://your.proxy.org",
+"http.proxyStrictSSL": false
+```
 * Your User Settings should look like this:
 
 ![macOS User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/macos_proxy_settings.png?raw=true)
