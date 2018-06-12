@@ -1,6 +1,6 @@
 Let’s do a “Hello, World” using CIMPL!
 
-_Note: Make sure you have completed the [CIMPL Installation instructions](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation) before proceeding, and that you have a working `shr-cli` installation in `~/cimpl/shr-cli`._
+_Note: Make sure you have completed the [CIMPL Installation instructions](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation) before proceeding, and that `shr-cli` is installed in `~/cimpl/shr-cli`._
 
 Start by creating a folder structure for our new project.  Open up your favorite (Unix-based) command-line tool and enter the following:
 ```
