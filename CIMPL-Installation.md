@@ -257,8 +257,17 @@ git clone https://github.com/standardhealth/shr-cli.git
 This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
 
 ## FHIR IG Generation Tool
-TODO: Break this out
+The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
 
-In order to run the IG publisher, you must first install [Java](https://www.java.com/en/download/help/download_options.xml) and Jekyll (Windows: [Part 1](http://jekyll-windows.juthilo.com/1-ruby-and-devkit/) / [Part 2](http://jekyll-windows.juthilo.com/2-jekyll-gem/), [Mac/Linux](https://jekyllrb.com/docs/installation/)). You may need to [set up a proxy if you are behind a firewall](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers. 
+### MacOS Java Installation
+The IG publisher is primarily written in java and requires JRE version 10.  To install JRE:
+* Go to the [Java SE Runtime Environment 10 Downloads](http://www.oracle.com/technetwork/java/javase/downloads/jre10-downloads-4417026.html) page
+* Click the 'Accept License Agreement' radio button
+* Download the `jre-10.0.1-osx-x64_bin.exe` file (or the latest available version, if different)
+
+### MacOS Jekyll Installation
+If the `xcode developer tools` are not installed, 
+
+If you're running the IG Generation tool behind a proxy, you may need to [explicitly declare the proxy at runtime](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide-using-an-http-proxy), since the process tries to access external terminology servers.
 
 That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
