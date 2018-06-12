@@ -53,7 +53,7 @@ _Note: If your organization **does not** use a proxy server (this is fairly comm
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
-* Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
+* Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
   * `"http.proxy": "http://your.proxy.org",`
   * `"http.proxyStrictSSL": false`
 * Your User Settings should look like this:
@@ -126,7 +126,7 @@ _Note: If your organization **does not** use a proxy server (this is fairly comm
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VS Code (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
-* Copy the following lines between the curly brackets (replacing `http://your.proxy.org` with your actual proxy server)
+* Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
   * `"http.proxy": "http://your.proxy.org",`
   * `"http.proxyStrictSSL": false`
 * Your User Settings should look like this:
