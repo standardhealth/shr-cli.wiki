@@ -201,9 +201,9 @@ echo "export http_proxy=http://your.proxy.org;\
 export http_proxy=http://your.proxy.org;\
 export HTTP_PROXY=http://your.proxy.org;\
 export HTTPS_PROXY=http://your.proxy.org;\
-export JAVA_OPTS="-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
+export JAVA_OPTS='-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
 -Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 \
--DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"" >> ~/.bash_profile;\
+-DsocksProxyHost=your.proxy.org -DsocksProxyPort=80'" >> ~/.bash_profile;\
 source ~/.bash_profile
 ```
 * Open Terminal
