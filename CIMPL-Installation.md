@@ -130,7 +130,9 @@ CIMPL authors have created tools for VSCode that offer syntax highlighting, auto
 * When the installation has completed, click the `Reload` button
 
 ## SHR-CLI Tool
-With the supporting software installed, you can move on to installing the actual `shr-cli` tool.  Open 'Git Bash' and enter the following commands:
+With the supporting software installed, you can move on to installing the actual `shr-cli` tool.
+
+Open **'Git Bash'** (not the windows command prompt) and enter the following commands:
 ```
 cd ~
 mkdir cimpl
