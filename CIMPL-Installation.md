@@ -30,6 +30,11 @@ CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires
 
 _Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
 
+For a successful installation, it is **critical** that you:
+* Read the instructions **thoroughly**
+* Follow instructions **in order**, without skipping any
+* Pay attention to variables (like your organization's proxy) that you may need to replace
+
 ## Windows Proxy Setup
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
 
@@ -163,6 +168,11 @@ That's it!  To test whether your CIMPL environment has been properly set up, try
 # macOS Installation Instructions
 
 _Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
+
+For a successful installation, it is **critical** that you:
+* Read the instructions **thoroughly**
+* Follow instructions **in order**, without skipping any
+* Pay attention to variables (like your organization's proxy) that you may need to replace
 
 ## Terminal Proxy Setup
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
