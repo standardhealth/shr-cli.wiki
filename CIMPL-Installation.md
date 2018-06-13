@@ -96,7 +96,6 @@ git config --global url."https://".insteadOf git://
 ```
 * Open a windows command prompt
 * Copy and paste that code block (with your organization's proxy server) into the command prompt
-```
 
 #### Learning Git
 If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
@@ -145,6 +144,11 @@ cd cimpl
 git clone https://github.com/standardhealth/shr-cli.git
 ```
 This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
+
+To set up the `shr-cli` tool, run:
+```
+yarn
+```
 
 ## FHIR IG Generation Tool
 The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
@@ -299,6 +303,11 @@ cd cimpl
 git clone https://github.com/standardhealth/shr-cli.git
 ```
 This grabs the latest version of the `shr-cli` tool and places it in the `~/cimpl/shr-cli` directory.
+
+To set up the `shr-cli` tool, run:
+```
+yarn
+```
 
 ## FHIR IG Generation Tool
 The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
