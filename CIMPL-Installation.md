@@ -87,10 +87,15 @@ git config --global user.email "your_email@work.org"
 ```
 
 #### Git Proxy Setup
-_Note: If your organization uses a proxy server, run the following in a command prompt (replacing `http://your.proxy.org` with your actual proxy server):_
+_Note: If your organization uses a proxy server, you will need to add some proxy settings to git.  If your organization **does not** use a proxy server, you can skip ahead to installing [Visual Studio Code](#visual-studio-code)._
+
+* Replace `your.proxy.org:port` with your actual proxy server in the following code block:
 ```
-git config --global http.proxy http://your.proxy.org
+git config --global http.proxy http://your.proxy.org:port
 git config --global url."https://".insteadOf git://
+```
+* Open a windows command prompt
+* Copy and paste that code block (with your organization's proxy server) into the command prompt
 ```
 
 #### Learning Git
@@ -244,9 +249,9 @@ git config --global user.email "your_email@work.org"
 #### Git Proxy Setup
 _Note: If your organization uses a proxy server, you will need to add some proxy settings to git.  If your organization **does not** use a proxy server, you can skip ahead to installing [Visual Studio Code](#visual-studio-code-2)._
 
-* Replace `your.proxy.org` with your actual proxy server in the following code block:
+* Replace `your.proxy.org:port` with your actual proxy server in the following code block:
 ```
-git config --global http.proxy http://your.proxy.org
+git config --global http.proxy http://your.proxy.org:port
 git config --global url."https://".insteadOf git://
 ```
 * Open Terminal
