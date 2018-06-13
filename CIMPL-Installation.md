@@ -110,12 +110,13 @@ _Note: If your organization uses a proxy server, you'll need to set this up in t
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VSCode (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (File -> Preferences -> Settings in the menu bar or `Ctrl + ,`)
-* Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
+* Replace `http://your.proxy.org` with your actual proxy server in the following code block:
 ```
 "http.proxy": "http://your.proxy.org",
 "http.proxyStrictSSL": false
 ```
-* Your User Settings should look like this:
+* Copy and paste those lines between the curly brackets in the panel on the right side
+* Your User Settings should now look like this:
 
 ![Windows User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/windows_proxy_settings.png?raw=true)
 * Save the changes (Using File -> Save in the menu bar or `Ctrl + S`)
@@ -263,12 +264,13 @@ _Note: If your organization uses a proxy server, you will need to add some proxy
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VSCode (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
 * Open the User Settings menu (Code -> Preferences -> Settings in the menu bar or `Command + ,`)
-* Copy the following lines between the curly brackets in the panel on the right side (replacing `http://your.proxy.org` with your actual proxy server)
+* Replace `http://your.proxy.org` with your actual proxy server in the following code block:
 ```
 "http.proxy": "http://your.proxy.org",
 "http.proxyStrictSSL": false
 ```
-* Your User Settings should look like this:
+* Copy and paste those lines between the curly brackets in the panel on the right side
+* Your User Settings should now look like this:
 
 ![macOS User Settings](https://github.com/standardhealth/cimpl-tutorial/blob/master/images/macos_proxy_settings.png?raw=true)
 * Save the changes (Using File -> Save in the menu bar or `Command + S`)
