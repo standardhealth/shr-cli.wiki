@@ -27,7 +27,6 @@
 CIMPL (and, by extension, the `shr-cli` tool) is a text-based tool that requires its users to understand and use your operating system's [command line](https://en.wikipedia.org/wiki/Command-line_interface).  If you are uncomfortable with using the command line, try [this short introduction](https://tutorial.djangogirls.org/en/intro_to_command_line/).
 
 # Windows Installation Instructions
-
 _Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
 
 For a successful installation, it is **critical** that you:
@@ -44,9 +43,10 @@ setx HTTP_PROXY http://your.proxy.org
 setx HTTPS_PROXY https://your.proxy.org
 setx http_proxy http://your.proxy.org
 setx https_proxy https://your.proxy.org
-setx proxy http://your.proxy.org
+setx proxy http://your.proxy.org  
+setx JAVA_OPTS "-Dhttp.proxyHost=my.proxy.org -Dhttp.proxyPort=80 -Dhttps.proxyHost=my.proxy.org -Dhttps.proxyPort=80 -DsocksProxyHost=my.proxy.org -DsocksProxyPort=80"
 ```
-...replacing `http://your.proxy.org` with your organization's proxy server.
+...replacing `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server.  If you don't know these, contact your organization's system administrator.  Then, close and re-open your command prompt.
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
@@ -166,7 +166,6 @@ If you're running the IG Generation tool behind a proxy, you may need to [explic
 That's it!  To test whether your CIMPL environment has been properly set up, try the [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World) example.
 
 # macOS Installation Instructions
-
 _Note: These installation instructions assume that you are installing applications using an account that has administrator-level access.  If you do not have administrator rights on your machine, some of the installations will fail or the applications will refuse to install._
 
 For a successful installation, it is **critical** that you:
@@ -179,9 +178,15 @@ _Warning: Many professional organizations use proxy servers to filter incoming i
 
 If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.  In a command line utility, enter the following:
 ```
-echo "export http_proxy=http://your.proxy.org;export http_proxy=http://your.proxy.org;export HTTP_PROXY=http://your.proxy.org;export HTTPS_PROXY=http://your.proxy.org;" >> ~/.bash_profile
+echo "export http_proxy=http://your.proxy.org;\
+export http_proxy=http://your.proxy.org;\
+export HTTP_PROXY=http://your.proxy.org;\
+export HTTPS_PROXY=http://your.proxy.org;\
+export JAVA_OPTS="-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
+-Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 \
+-DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"" >> ~/.bash_profile
 ```
-...replacing `http://your.proxy.org` with your organization's proxy server.  Then, close and re-open your terminal.
+...replacing `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server.  If you don't know these, contact your organization's system administrator.  Then, close and re-open your terminal.
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
