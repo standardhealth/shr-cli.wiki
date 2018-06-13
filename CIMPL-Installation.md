@@ -51,7 +51,7 @@ setx JAVA_OPTS "-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 -Dhttps.prox
 ```
 * Open a windows command prompt
 * Copy and paste that code block (with your organization's proxy server) into the command prompt
-* Close and re-open your command prompt to make sure those settings take effect
+* **Close and re-open your command prompt** to make sure those settings take effect
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
