@@ -17,9 +17,10 @@
 * [3.1 Terminal Proxy Setup](#terminal-proxy-setup)
 * [3.2 Supporting Software](#supporting-software-1)
   * [3.2.1 Node.js for macOS](#node-js-for-macos)
-  * [3.2.2 Yarn for macOS](#yarn-for-macos)
-  * [3.2.3 Git for macOS](#git-for-macos)
-  * [3.2.4 Visual Studio Code](#visual-studio-code-1)
+  * [3.2.2 Homebrew](#homebrew)
+  * [3.2.3 Yarn for macOS](#yarn-for-macos)
+  * [3.2.4 Git for macOS](#git-for-macos)
+  * [3.2.5 Visual Studio Code](#visual-studio-code-1)
 * [3.3 SHR-CLI Tool](#shr-cli-tool-1)
 * [3.4 FHIR IG Generation Tool](#fhir-ig-generation-tool-1)
 
@@ -35,18 +36,22 @@ For a successful installation, it is **critical** that you:
 * Pay attention to variables (like your organization's proxy) that you may need to replace
 
 ## Windows Proxy Setup
-_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
+_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly.  If your organization does not use a proxy server, you can skip ahead to installing the [Supporting Software](#supporting-software)._
 
-If your organization uses a proxy server, you will need to set up environment variables before proceeding.  In a command line utility, enter the following:
+If your organization uses a proxy server, you will need to set up environment variables before proceeding.
+
+* Replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
 ```
 setx HTTP_PROXY http://your.proxy.org
 setx HTTPS_PROXY https://your.proxy.org
 setx http_proxy http://your.proxy.org
 setx https_proxy https://your.proxy.org
 setx proxy http://your.proxy.org  
-setx JAVA_OPTS "-Dhttp.proxyHost=my.proxy.org -Dhttp.proxyPort=80 -Dhttps.proxyHost=my.proxy.org -Dhttps.proxyPort=80 -DsocksProxyHost=my.proxy.org -DsocksProxyPort=80"
+setx JAVA_OPTS "-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 -Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 -DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"
 ```
-...replacing `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server.  If you don't know these, contact your organization's system administrator.  Then, close and re-open your command prompt.
+* Open a windows command prompt
+* Copy and paste that code block (with your organization's proxy server) into the command prompt
+* Close and re-open your command prompt to make sure those settings take effect
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
@@ -120,7 +125,8 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VSCode (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VSCode:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Ctrl + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
-* Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
+* Look for the `vscode-language-cimpl` extension and click the `Install` button
+* When the installation has completed, click the `Reload` button
 
 ## SHR-CLI Tool
 With the supporting software installed, you can move on to installing the actual `shr-cli` tool.  Open 'Git Bash' and enter the following commands:
@@ -174,9 +180,10 @@ For a successful installation, it is **critical** that you:
 * Pay attention to variables (like your organization's proxy) that you may need to replace
 
 ## Terminal Proxy Setup
-_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly._
+_Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly.  If your organization does not use a proxy server, you can skip ahead to installing the [Supporting Software](#supporting-software)._
 
-If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.  In a command line utility, enter the following:
+If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.
+* Replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
 ```
 echo "export http_proxy=http://your.proxy.org;\
 export http_proxy=http://your.proxy.org;\
@@ -184,9 +191,11 @@ export HTTP_PROXY=http://your.proxy.org;\
 export HTTPS_PROXY=http://your.proxy.org;\
 export JAVA_OPTS="-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
 -Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 \
--DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"" >> ~/.bash_profile
+-DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"" >> ~/.bash_profile;\
+source ~/.bash_profile
 ```
-...replacing `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server.  If you don't know these, contact your organization's system administrator.  Then, close and re-open your terminal.
+* Open Terminal
+* Copy and paste that code block (with your organization's proxy server) into the terminal
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
@@ -196,8 +205,8 @@ Unlike most applications that include a standalone installation file that you ca
 ### Node.js for macOS
 The CIMPL command-line utilities are built using the [Node.js runtime environment](https://nodejs.org/).  It is recommended that CIMPL developers [download and install the LTS (long-term support) version of Node.js](https://nodejs.org/).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 
-### Yarn for macOS
-[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.  Ironically enough, installation of yarn on macOS requires the installation of [Homebrew](https://brew.sh/), a package manager for macOS.
+### Homebrew
+[Homebrew](https://brew.sh/) is a package manager for macOS which will allow us to install several other applications.
 
 To install homebrew, enter the following in a terminal window:
 ```
@@ -205,7 +214,10 @@ To install homebrew, enter the following in a terminal window:
 ```
 _Note: During the installation, you may be asked if you want to install 'OSX Developer Tools'.  If this occurs, answer 'yes'._
 
-Once homebrew is installed, yarn can be installed by entering the following in a terminal window:
+### Yarn for macOS
+[Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.
+
+With [homebrew](#homebrew) installed, yarn can be installed by entering the following in a terminal window:
 ```
 brew install yarn
 ```
@@ -215,23 +227,27 @@ Git is a free and open source distributed version control system that allows dev
 
 Git is not a strict dependency (i.e., you can run the `shr-cli` tool without git), but it is recommended for CIMPL model developers to use git, along with a hosted git solution like [GitHub](https://github.com/) or [GitLab](https://gitlab.com/explore).
 
-With [homebrew](#homebrew) installed, you can simply run the following in your terminal window:
+With [homebrew](#homebrew) installed, git can be installed by entering the following in a terminal window:
 ```
 brew install git
 ```
 
-You should also set up git so that any changes you make to the codebase are properly identified (replacing the name and email placeholders with your name and email):
+You should also set up git so that any changes you make to the codebase are properly identified.  **Replace the name and email placeholders with your name and email**:
 ```
 git config --global user.name "Your Name Here"
 git config --global user.email "your_email@work.org"
 ```
 
 #### Git Proxy Setup
-_Note: If your organization uses a proxy server, run the following in a command prompt (replacing `http://your.proxy.org` with your actual proxy server):_
+_Note: If your organization uses a proxy server, you will need to add some proxy settings to git.  If your organization **does not** use a proxy server, you can skip ahead to installing [Visual Studio Code](#visual-studio-code-2)._
+
+* Replace `your.proxy.org` with your actual proxy server in the following code block:
 ```
 git config --global http.proxy http://your.proxy.org
 git config --global url."https://".insteadOf git://
 ```
+* Open Terminal
+* Copy and paste that code block (with your organization's proxy server) into the terminal
 
 #### Learning Git
 If you're totally new to Git, github has a great introduction where you can learn buy reading or playing with some helpful visualizations: http://try.github.io/
@@ -242,7 +258,7 @@ Visual Studio Code (occasionally referred to as 'VSCode', or simply 'Code') is n
 To get started, download and install the latest stable build from the [VSCode homepage](https://code.visualstudio.com).
 
 #### Proxy Setup 
-_Note: If your organization **does not** use a proxy server (this is fairly common in workplaces), you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup-1)._
+_Note: If your organization uses a proxy server, you will need to add some proxy settings to Visual Studio Code.  If your organization **does not** use a proxy server, you can skip ahead to the [CIMPL Extension Setup](#cimpl-extension-setup-1)._
 
 To ensure that Visual Studio Code can download extensions, a couple lines of code need to be added to the user settings file.  Code's user settings are a bit different than you may be used to - they are all stored in a JSON file that can be edited from within VSCode (for more information, check out the [user settings documentation](https://code.visualstudio.com/docs/getstarted/settings)). To add the proxy settings:
 * Open Visual Studio Code
@@ -262,8 +278,8 @@ To ensure that Visual Studio Code can download extensions, a couple lines of cod
 CIMPL authors have created tools for VSCode that offer syntax highlighting, autocomplete, and other things that make life easier. These tools are known as 'extensions' in VSCode (for more information, watch this [video about working with extensions](https://code.visualstudio.com/docs/introvideos/extend)).  To enable CIMPL syntax highlighting in VSCode:
 * Open the extensions menu (Using View -> Extensions in the menu bar, `Command + Shift + X`, or the icon on the bottom of the left toolbar that looks like a box inside of a box)
 * By default, the extensions are filtered by `@sort:installs`. Replace this with `cimpl`
-* Look for the `vscode-language-cimpl` extension and click the `Install` button, then the `Reload` button
-
+* Look for the `vscode-language-cimpl` extension and click the `Install` button
+* When the installation has completed, click the `Reload` button
 
 ## SHR-CLI Tool
 With the supporting software installed, you can move on to installing the actual `shr-cli` tool.  Open a terminal window and enter the following commands:

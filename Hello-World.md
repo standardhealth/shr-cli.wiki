@@ -39,7 +39,23 @@ node . ../hello_world
 ```
 When the program runs, it will output a warning message alerting you that mapping to Basic usually isn’t the best choice, but in this case, it is intentional. After the program runs, the generated profile (a FHIR `StructureDefinition`) will be found in `~/cimpl/shr-cli/out/fhir/profiles/`.  `StructureDefinition`s are verbose, and this one clocks in at several hundred lines.
 
-A friendlier view is created when we create an implementation guide (IG). To do this, we use the [existing FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation). To generate the IG, run:
+A friendlier view is created when we create an implementation guide (IG). To do this, we use the [existing FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation).
+
+## IG Generation with a Proxy Server
+_Note: If your organization uses a proxy server, you'll need to explicitly declare a few options.  If your organization **does not** use a proxy server, you can skip ahead to [IG Generation](#ig-generation)._
+
+**On Windows:**
+```
+java %JAVA_OPTS% -Xms4g -Xmx8g -jar out/fhir/guide/org.hl7.fhir.igpublisher.jar -ig out/fhir/guide/ig.json
+```
+
+**On Liunux/MacOS:**
+```
+java $JAVA_OPTS -Xms4g -Xmx8g -jar out/fhir/guide/org.hl7.fhir.igpublisher.jar -ig out/fhir/guide/ig.json
+```
+
+## IG Generation
+To generate the IG, run:
 ```
 cd ~/cimpl/shr-cli
 yarn run ig:publish
