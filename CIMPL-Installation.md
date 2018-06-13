@@ -32,7 +32,7 @@ _Note: These installation instructions assume that you are installing applicatio
 
 For a successful installation, it is **critical** that you:
 * Read the instructions **thoroughly**
-* Follow instructions **in order**, without skipping any
+* Follow instructions **in order**, without skipping around
 * Pay attention to variables (like your organization's proxy) that you may need to replace
 
 ## Windows Proxy Setup
@@ -171,7 +171,7 @@ _Note: These installation instructions assume that you are installing applicatio
 
 For a successful installation, it is **critical** that you:
 * Read the instructions **thoroughly**
-* Follow instructions **in order**, without skipping any
+* Follow instructions **in order**, without skipping around
 * Pay attention to variables (like your organization's proxy) that you may need to replace
 
 ## Terminal Proxy Setup
