@@ -307,6 +307,7 @@ This grabs the latest version of the `shr-cli` tool and places it in the `~/cimp
 
 To set up the `shr-cli` tool, run:
 ```
+cd ~/cimpl/shr-cli
 yarn
 ```
 
