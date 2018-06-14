@@ -12,9 +12,10 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [2.3 Create an Animal](#create-an-animal)
 * [2.4 Value Sets](#value-sets)
 * [2.5 Maps](#maps)
-* [2.6 Execution and Error Identification](#execution-and-error-identification)
-* [2.7 CIMPL Outputs](#cimpl-outputs)
-* [2.8 FHIR Output](#fhir-output)
+* [2.6 Command-Line Arguments](#command-line-arguments)
+* [2.7 Execution and Error Identification](#execution-and-error-identification)
+* [2.8 CIMPL Outputs](#cimpl-outputs)
+* [2.9 FHIR Output](#fhir-output)
 
 **[3 Improving Your First Data Model](#improving-your-first-data-model)**
 * [1.1 Inheritance and Constraints](#inheritance-and-constraints)
@@ -300,6 +301,16 @@ Animal maps to Patient:
 That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of the fields on the FHIR Patient resource.  There are fields for `animal.species`, `animal.breed`, and `animal.genderStatus`, but there isn't anything that maps well to our custom animal class codes.  That's okay!  If we simple leave off a mapping for the `AnimalType`, it will be created as an extension on the FHIR Patient resource.  More information about [FHIR extensions](https://www.hl7.org/fhir/extensibility.html) is available in the FHIR documentation.
 
 With all of our data elements, custom value sets, and mapping defined for our `Animal` element, it's time to run the `shr-cli` tool.
+
+## Command-Line Arguments
+Before we run the `shr-cli` tool, let's break down the syntax for calling it using the command line:
+```
+node {location_of_shr_cli_tool} {location_of_cimpl_files} {optional_arguments}
+```
+* `node`: The `shr-cli` tool is written in [node.js](https://nodejs.org/en/), so we start our statement by calling for that application.
+* `{location_of_shr_cli_tool}`: Next, we need to tell `node` which code to run by giving it the directory where the `shr-cli` tool lives.  If you're in the `shr-cli` directory, you can use a single period (`.`) as a shorthand for that directory.
+* `{location_of_cimpl_files}`: Now that node has the code it needs to run, we need to give it the directory where our CIMPL files reside.
+* `{optional_arguments}`: There are a few other options that you can pass to the `shr-cli` tool.  Check the [README for all of the possible arguments](https://github.com/standardhealth/shr-cli#exporting-shr-to-json-and-fhir).
 
 ## Execution and Error Identification
 Run the shr-cli tool using the following commands:
