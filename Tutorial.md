@@ -662,10 +662,3 @@ TBD: Narrative Prose
 * TODO: various shorthands/naming conventions
 * TODO: Debugging
 * TODO: Others?
-
-TODO: Move everything below to the CIMPL documentation?
-## Workflow
-TODO: What is the expected workflow for someone developing CIMPL definitions – do I start with FHIR and figure out how to map the resources to various data elements for my use case or do I start with the data elements I know I need to model and map to FHIR?  Do I need to trace elements all the way back to basic concepts (e.g., RelatedPerson -> Role -> Party -> Content -> Any) like SHR does, or can I just define them as-is?
-
-## Development Environments
-Many CIMPL developers use Visual Studio Code.  A [CIMPL syntax highlight extension](https://marketplace.visualstudio.com/items?itemName=okeefm.vscode-language-cimpl) has been developed for ease of use.
