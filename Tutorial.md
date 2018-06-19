@@ -383,7 +383,11 @@ For this tutorial, we will focus on the FHIR output.  Open the following file:
 ```
 zoo/out/fhir/profiles/zoo-animal-Animal.json
 ```
-This is a JSON representation of a FHIR profile.  It's a bit difficult to read in this form, but we can make it slightly more legible by creating a FHIR Implementation Guide.  Before we do that, let's add some context to our Implementation Guide.  Open the following file:
+This is a JSON representation of a FHIR profile.  It's a bit difficult to read in this form, but we can make it slightly more legible by creating a FHIR Implementation Guide.
+
+In the development of FHIR standards, an Implementation Guide is the document that most people review when writing software that includes a data standard.  It is a human-readable webpage that can contain multiple profiles, extensions, value sets, code sets, etc. and gives context to how those items should be used in a software application.
+
+Let's add some project-specific context to our Implementation Guide.  Open the following file:
 ```
 zoo/config.json
 ```
@@ -438,17 +442,17 @@ In this file, you can create some boilerplate HTML that will always show up on t
 <h1>We Bought a Zoo!</h1>
 <p>In 2018, after coming into an absurd amount of money, we decided to buy a zoo!  Now, we need to figure out how to care for all the animals.  This Implementation Guide describes the data models for our new zoo clinic IT system.</p>
 ```
-With that settled, let's generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  From the `shr-cli` directory, run:
+With that settled, let's generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  Run the following commands:
 ```
-yarn run ig:publish -ig ../zoo/out/fhir/guide/ig.json
+cd ~/cimpl/zoo
+yarn run ig:publish
 ```
-* TODO: try this on OuterNet and determine whether the syntax is correct
 
 _Note: if this fails, see the `shr-cli` README for more [detailed instructions on running the FHIR IG generator](https://github.com/standardhealth/shr-cli#creating-the-fhir-implementation-guide)._
 
 Open the following file:
 ```
-zoo/out/fhir/guide/output/index.html
+~/cimpl/zoo/out/fhir/guide/output/index.html
 ```
 It should look something like this:
 
