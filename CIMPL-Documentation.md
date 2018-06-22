@@ -611,23 +611,31 @@ See the FHIR documentation for more detail about [slicing](https://www.hl7.org/f
 * TODO: Add a slicing example to the sample map file
 
 #### Declaring a Discriminator
-* TODO: What does this do and when should it be used?
+To perform any slicing, a discriminator needs to be declared, using `slice on` followed by the discriminator.
 
 | Keywords | Example |
 |----------|---------|
 | `slice on` | `Laterality maps to qualifier (slice on = coding.code)` |
 | `slice on type` | TODO |
 
-* TODO: What is the syntax?  What are the allowable options?
+CIMPL supports the FHIR processing types for discriminators:
+| Discriminator | Definition |
+| ------------- | ---------- |
+| value	| The slices have different values in the nominated element|
+| exists |	The slices are differentiated by the presence or absence of the nominated element|
+| pattern |	The slices have different values in the nominated element, as determined by testing them against the applicable ElementDefinition.pattern[x]|
+| type |The slices are differentiated by type of the nominated element to a specifed profile|
+| profile |	The slices are differentiated by conformance of the nominated element to a specifed profile|
 
 #### Moving the Slice Location
-* TODO: What does this do and when should it be used?
+If the discriminator used for slicing is not the actual field that is being mapped to, `slice at` can allow you to explicitly define the location of the slice.
 
 | Keywords | Example |
 |----------|---------|
-| `slice at` | `ObservationComponent maps to component (slice on = coding.code; slice strategy = includes)` |
-* TODO: What is the syntax?  What are the allowable options?
-* TODO: find or create a less complex example?
+| `slice at` | `Members.Observation maps to related.target (slice at = related; slice on type)` |
+
+In the above example, though the mapping is declared such that `Members.Observation maps to related.target`, the slicing is not occuring at `related.target`.  Instead, the `slice at = related` ensures that the slicing is occuring at the `related` element.
+
 
 #### Slicing Strategies
 * TODO: What does this do and when should it be used?
