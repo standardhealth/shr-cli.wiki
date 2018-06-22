@@ -283,9 +283,12 @@ The `Element` keyword allows users to define the name of the element and the lin
 | `EntryElement` | `EntryElement: FinancialSituation` |
 | `Abstract Element` | `Abstract Element: Any` |
 
-_Note the spacing discrepancy between `EntryElement` and `Abstract Element`._
-* TODO: The above comment is a good reminder, but WHY is there a spacing discrepancy?  I know it is basically an accident, but it would be good to explain it.
-* TODO: What is the difference between `Element`, `Abstract Element`, and `EntryElement`?
+_Note the spacing discrepancy between `EntryElement` and `Abstract Element`.  This has no semantic meaning but is inherent to the syntax._
+
+These keywords are used to define data elements with three different levels of expression in the target output:
+* `EntryElement` is used to define elements that will be used directly by the target output, i.e., data will be _entered_ directly into this item by and end user once it has been mapped.  For FHIR exports, these items will be created as 'Primary Profiles'
+* `Element` is used to define supporting data elements for `EntryElement`s.  These data elements will be present in the target output as, but they are not the top-level items that are exported. For FHIR exports, these items will be created as 'Supporting Profiles'.
+* `Abstract Element` is used to define elements that are used only within the CIMPL mapping to create basic objects that will be leveraged by other data elements.  They will not be present in the target mapping.
 
 #### Fully Qualified Names
 
@@ -414,7 +417,8 @@ In order to refer to an element as a class (i.e. a pointer as opposed to an inst
 | `ref()` | `Value: 0..* ref(Observation)` |
 
 The `ref(...)` syntax should only encapsulate the element name. All other fields should be applied normally to the group.
-* TODO: explain why each of the above works and whether there are any situations where it doesn't
+
+`ref()` can be used to specify that a reference is either the child element of a data element (e.g., `1..1  ref(Role)`) or the `Value` of an existing child element (e.g., `0..1  PartOf value is type ref(Organization)`).
 
 ### Field Constraints
 
@@ -470,15 +474,19 @@ Use case: If we have an abstract element, and we are making a more specific vers
 #### Value Set
 The `from` keyword limits the value of a field to be from a specific value set, with different levels of requirement.
 
-| Keywords | Example | Corresponding FHIR Binding Strength |
+| Keywords | Example | Binding Strength |
 |----------|---------|---------|
 | `from`   | `Substance from SubstanceOfAbuseVS` | Required |
 | `must be` | `Priority must be from http://hl7.org/fhir/ValueSet/request-priority` | Required
-| `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` | Recommended
-| `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` | Optional |
+| `should be` | `1..1 Status should be from http://hl7.org/fhir/ValueSet/event-status` | Preferred
+| `could be` | `CodeableConcept could be from http://hl7.org/fhir/ValueSet/medication-as-needed-reason` | Example |
 | `if covered`| `Category from http://hl7.org/fhir/ValueSet/goal-category if covered` | Extensible |
 
-* TODO: Explain the Binding Strength (and link to it)
+The binding strengths correspond to [FHIR binding strengths](https://www.hl7.org/fhir/valueset-binding-strength.html) and have the same meaning:
+* Required: To be conformant, the concept in this element SHALL be from the specified value set
+* Preferred: Instances are encouraged to draw from the specified codes for interoperability purposes but are not required to do so to be considered conformant.
+* Example: Instances are not expected or even encouraged to draw from the specified value set. The value set merely provides examples of the types of concepts intended to be included.
+* Extensible: To be conformant, the concept in this element SHALL be from the specified value set if any of the codes within the value set can apply to the concept being communicated. If the value set does not cover the concept (based on human review), alternate codings (or, data type allowing, text) may be included instead.
 
 #### Includes Code
 For fields that are already defined with a data type of `code`, the `includes` keyword expands the allowable entries for that field.
@@ -545,20 +553,19 @@ Condition maps to http://hl7.org/fhir/us/core/StructureDefinition/us-core-condit
     Evidence maps to evidence
 ```
 ### Element Mapping
-Maps a CIMPL element to a FHIR element.
+Maps a CIMPL element to a target element.
 
 | Keywords | Example |
 |----------|---------|
 | `maps to` | `FinancialSituation maps to DiagnosticResult:` |
 || `FinancialSituation:` |
 
-In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
+In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your target output.
 
-If no FHIR mapping is defined for an element and it inherits no mappings from its parents, it defaults to a mapping to the [Basic resource](https://www.hl7.org/fhir/basic.html)
-* TODO: Why is it not recommended to map to Basic?
+If no FHIR mapping is defined for an element and it inherits no mappings from its parents, it defaults to a mapping to the [Basic resource](https://www.hl7.org/fhir/basic.html).  In general, this is not recommended because it has no inherent semantic meaning for implementers.  To promote interoperability and reuse, CIMPL modelers are encouraged to find target models that already exist and use constraints or extensions to modify them according to project needs.
 
 ### Field Mapping
-Maps an shr element field to a FHIR field.
+Maps a CIMPL element field to a target field.
 
 | Keywords | Example |
 |----------|---------|
@@ -570,9 +577,13 @@ Maps an shr element field to a FHIR field.
 | `maps to` | `BodySiteOrCode[CodeableConcept] maps to bodySite` |
 
 
-In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your FHIR output.
+In CIMPL map files, the item to the left of `maps to` comes from your CIMPL data model and the item to the right is an element in your target output.
 
-The right hand mapping target allows for any FHIR Resource Content path within the Element-level mapping. It also allows for direct links to FHIR resources.
+With FHIR as the target output, the right-hand side of the map statement can point to any field on a FHIR resource, including:
+* Fields that are at the root of the resource (e.g., `maritalStatus`)
+* Fields that are child elements of root elements on the resource (e.g., `reaction.substance`)
+* Fields that have a [choice of data types](https://www.hl7.org/fhir/formats.html#choice) (e.g., `multipleBirth[x].boolean`)
+* Fields that have been defined in existing profiles or other `StructureDefinition` resources (e.g., `http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity`)
 
 ### Fix
 Similar to the [`is`](#fixed-value) keyword, the `fix` keyword allows for FHIR fields to be locked to a certain value.  It is helpful for locking field values in specific mappings (instead of in the `DataElement` definition, which would be locked for all potential mappings).
@@ -655,6 +666,8 @@ Defines the name of the value set.
 |----------|---------|
 | `ValueSet` | `ValueSet: ProposedStatusVS` |
 
+By convention, all value sets should be Pascal case and end with `VS`.
+
 #### Value Set Description
 Defines the name of the value set.
 
@@ -669,6 +682,8 @@ Define the code or value.
 |----------|---------|
 || `#proposed "The proposal has been proposed, but not accepted or rejected."` |
 || `CAP#29915		"None/Negative"`|
+
+Each value is prefaced by a hash symbol (`#`) and followed by a description enclosed in quotation marks. By convention, each value should use lowercase [snake_case formatting](https://en.wikipedia.org/wiki/Snake_case).
 
 This can either be a new user defined `code`, or it can be individual codes from separate codesystems, such as the `CAP#29915` example, in which `29915` is an existing code within the `CAP` codesystem.
 
