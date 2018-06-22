@@ -31,7 +31,7 @@ This tutorial assumes that you are already comfortable with:
 * Data constraints (e.g., an element SHALL contain a specific code, another element MAY exist)
 
 ## Why use a modeling tool?
-CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
+It can be difficult for people to jump directly into resource modeling, especially for extensive, domain-specific implementations like FHIR.  CIMPL is purpose-built to create clear, concise object models independent of their particular implementations.  Abstraction between data models and implementations allows for cleaner code and a more repeatable and understandable process for building implementation code.
 
 ## Data Elements, Maps, and Value Sets
 CIMPL input files are either Data Elements, Maps, or Value Sets.
