@@ -226,6 +226,7 @@ Each value is prefaced by a hash symbol (`#`) and followed by a description encl
 
 We've defined our custom `ValueSet` but we still need to add it to our `DataElement` file, so open `zoo_animal.txt` and add the full definition for our `AnimalType`:
 ```
+Grammar: DataElement 5.0
 Namespace: zoo.animal
 Description: "Animal residents of the zoo"
 Uses: shr.core, shr.base
