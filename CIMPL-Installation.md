@@ -65,11 +65,12 @@ The CIMPL command-line utilities are built using the [Node.js runtime environmen
 [Yarn](https://yarnpkg.com/lang/en/) is a dependency manager that ensures that all the prerequisite code libraries on which CIMPL depends are properly installed.  It is recommended that CIMPL developers [download and install the stable version of Yarn](https://yarnpkg.com/en/docs/install#windows-stable).  Use the default options in the installer file (i.e., just keep clicking 'Next' until the installation is complete)
 
 #### Yarn Proxy Setup 
-_Note: If your organization uses a proxy server, run the following in a command prompt:_
+_Note: If your organization uses a proxy server, replace `http://your.proxy.org` with your organization's proxy server in the following code block:_
 ```
 yarn config set proxy http://your.proxy.org
+yarn config set strict-ssl false
 ```
-...replacing `http://your.proxy.org` with your organization's proxy server.
+...then run the modified code block (with your organization's proxy server) in the command prompt
 
 ### Git for Windows
 Git is a free and open source distributed version control system that allows developers working simultaneously on a single project to manage various updates to their code.
@@ -308,6 +309,15 @@ This grabs the latest version of the `shr-cli` tool and places it in the `~/cimp
 To set up the `shr-cli` tool, run:
 ```
 cd ~/cimpl/shr-cli
+yarn
+```
+
+_Note: If you encounter `error unable to get local issuer certificate`, run the following command in terminal:_
+```
+yarn config set strict-ssl false
+```
+_...and then re-run yarn using:_
+```
 yarn
 ```
 
