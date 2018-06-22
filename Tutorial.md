@@ -75,11 +75,11 @@ Your directory structure should now look like this:
 cimpl
 |- shr-cli
 |- zoo
-  |- shr_base_map.txt
-  |- shr_base.txt
-  |- shr_core_map.txt
-  |- shr_core_vs.txt
-  |- shr_core.txt
+  |- base_map.txt
+  |- base.txt
+  |- core_map.txt
+  |- core_vs.txt
+  |- core.txt
 ```
 
 ## Data Elements Header
