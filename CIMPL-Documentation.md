@@ -648,7 +648,7 @@ The value set files are used to define custom value sets and codes when existing
 Grammar:        ValueSet 5.0
 Namespace:      shr.base
 
-ValueSet: 					    ValueAbsentReasonVS
+ValueSet:               ValueAbsentReasonVS
 Description:            "Reasons that a value associated with a test or other finding is missing."
 Includes codes from DAR
 #missing_refused        "Human source was asked but declined to respond to the question, or an applicable question was left unanswered."
