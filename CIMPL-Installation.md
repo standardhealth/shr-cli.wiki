@@ -40,7 +40,7 @@ _Warning: Many professional organizations use proxy servers to filter incoming i
 
 If your organization uses a proxy server, you will need to set up environment variables before proceeding.
 
-* Using a text editor, replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
+* Copy the following code block into a text editor and replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server:
 ```
 setx HTTP_PROXY http://your.proxy.org
 setx HTTPS_PROXY https://your.proxy.org
@@ -50,7 +50,7 @@ setx proxy http://your.proxy.org
 setx JAVA_OPTS "-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 -Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 -DsocksProxyHost=your.proxy.org -DsocksProxyPort=80"
 ```
 * Open a windows command prompt
-* Copy and paste that code block (with your organization's proxy server) into the command prompt
+* Copy and paste the modified code block (with your organization's proxy server) into the command prompt
 * **Close and re-open your command prompt** to make sure those settings take effect
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
@@ -196,7 +196,7 @@ For a successful installation, it is **critical** that you:
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly.  If your organization does not use a proxy server, you can skip ahead to installing the [Supporting Software](#supporting-software)._
 
 If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.
-* Using a text editor, replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
+* Copy the following code block into a text editor and replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server:
 ```
 echo "export http_proxy=http://your.proxy.org;\
 export http_proxy=http://your.proxy.org;\
@@ -208,7 +208,7 @@ export JAVA_OPTS='-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
 source ~/.bash_profile
 ```
 * Open Terminal
-* Copy and paste that code block (with your organization's proxy server) into the terminal
+* Copy and paste the modified code block (with your organization's proxy server) into the terminal
 
 Some of the following installation steps will also include specific setups for running the CIMPL tooling from behind a proxy server.
 
