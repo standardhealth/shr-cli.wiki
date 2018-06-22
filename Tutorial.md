@@ -311,7 +311,9 @@ node {location_of_shr_cli_tool} {location_of_cimpl_files} {optional_arguments}
 * `node`: The `shr-cli` tool is written in [node.js](https://nodejs.org/en/), so we start our statement by calling for that application.
 * `{location_of_shr_cli_tool}`: Next, we need to tell `node` which code to run by giving it the directory where the `shr-cli` tool lives.  If you're in the `shr-cli` directory, you can use a single period (`.`) as a shorthand for that directory.
 * `{location_of_cimpl_files}`: Now that node has the code it needs to run, we need to give it the directory where our CIMPL files reside.
-* `{optional_arguments}`: There are a few other options that you can pass to the `shr-cli` tool.  Check the [README for all of the possible arguments](https://github.com/standardhealth/shr-cli#exporting-shr-to-json-and-fhir).
+* `{optional_arguments}`: There are a few other options that you can pass to the `shr-cli` tool.
+
+Check the [README for all of the possible arguments](https://github.com/standardhealth/shr-cli#exporting-shr-to-json-and-fhir).
 
 ## Execution and Error Identification
 Run the shr-cli tool using the following commands:
