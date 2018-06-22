@@ -40,7 +40,7 @@ _Warning: Many professional organizations use proxy servers to filter incoming i
 
 If your organization uses a proxy server, you will need to set up environment variables before proceeding.
 
-* Replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
+* Using a text editor, replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
 ```
 setx HTTP_PROXY http://your.proxy.org
 setx HTTPS_PROXY https://your.proxy.org
