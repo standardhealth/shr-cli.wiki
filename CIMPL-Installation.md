@@ -196,7 +196,7 @@ For a successful installation, it is **critical** that you:
 _Warning: Many professional organizations use proxy servers to filter incoming internet content (e.g., antivirus checks, adult material, etc.).  Many of the applications that support CIMPL require that these proxy servers be explicitly declared before they will function properly.  If your organization does not use a proxy server, you can skip ahead to installing the [Supporting Software](#supporting-software)._
 
 If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.
-* Replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
+* Using a text editor, replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server in the following code block:
 ```
 echo "export http_proxy=http://your.proxy.org;\
 export http_proxy=http://your.proxy.org;\
