@@ -529,11 +529,13 @@ AnimalType is #bird
 
 Looks like this zoo has quite the display! We've added three animals to our model (`Lion`, `Shark`, and `Eagle`) to show additional CIMPL functionality:
 
-### `Based on`
-Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal` (i.e., `DateOfBirth`, `Name`, etc.), so we don't have to redefine them on the more specific animals. This includes `Mapping` inheritance, so if we don't add new fields, we don't have to create new mappings!
+### Element inheritance using `Based on`
+Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal` (i.e., `DateOfBirth`, `Name`, etc.), so we don't have to redefine them on the more specific animals. This includes mapping inheritance, so if we don't add new fields, we don't have to create new mappings!
+
+<!-- Note: I'm not sure it's helpful to reiterate this - we want to get into the more advanced stuff and can mention elsewhere that users can add a `Description` to basically anything
 
 ### `Description` for an `EntryElement`
-We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
+We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail. -->
 
 ### Constraints
 We've constrained each of these animals' `AnimalType` using `{element} is {value}` to make the model more specific to our creatures. In our `AnimalType` definition, we established that its code must come from the custom `AnimalTypeVS` value set. From that value set, the `#mammal`, `#fish`, and `#bird` codes are relevant for those animals.
@@ -581,15 +583,15 @@ Based on: Enclosure
 Value is #sky
 ```
 
-We've introduced a few new CIMPL concepts here:
+In addition to this new namespace, we've introduced a few new CIMPL concepts:
 
-### `Concept`
+### `Concept` Codes
 `Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be best described as an an 'Environment', which is defined by the metathesaurus code `MTH#TBD`. In the FHIR output, this outputs as `StructureDefinition.keyword`.
 
-### `CodeSystem`
+### `CodeSystem` Declarations
 In order to use that metathesaurus code though, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
 
-### `includes`
+### The `includes` Constraint
 The `Dimensions` element `includes` both a `Length` and a `Width`. We don't have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a constraint (specifically the [`includes type`](cimpl-documentation#includes-type) constraint) that allows you to specify members of a list.
 
 ### Inherited `Value`s
