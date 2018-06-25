@@ -485,6 +485,7 @@ Now that we've built a very simple model for our animals, we can expand it using
 Let's start by making a few more animals:
 
 ```
+Grammar: DataElement 5.0
 Namespace: zoo.animal
 Description: "Animal residents of the zoo"
 Uses: shr.core, shr.base
@@ -548,6 +549,7 @@ Now that our zoo is full of animals, where do we put them? We haven't defined an
 
 Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_facility.txt` and add header information:
 ```
+Grammar: DataElement 5.0
 Namespace: zoo.enclosure
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
@@ -556,6 +558,7 @@ Uses: shr.core, shr.base
 Now let's add an `Enclosure` and some specific types of enclosures:
 
 ```
+Grammar: DataElement 5.0
 Namespace: zoo.facility
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
@@ -583,14 +586,14 @@ Based on: Enclosure
 Value is #sky
 ```
 
-In addition to this new namespace, we've introduced a few new CIMPL concepts:
+In addition to this new namespace (`zoo.facility`), we've introduced a few new CIMPL concepts:
 
 ### `Concept` Codes
-`Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be described by the metathesaurus code [`MTH#C2986715`](https://ncimeta.nci.nih.gov/ncimbrowser/ConceptReport.jsp?dictionary=NCI%20Metathesaurus&code=C2986715). In the FHIR output, this outputs as `StructureDefinition.keyword`.
-<!-- What consequence does the `StructureDefinition.keyword` have for the FHIR IG? -->
+`Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They can be useful for correlating your element with a specific clinical concept but do not impact the structure of your elements or add any specific constraints about how they are used. For instance, the `Enclosure` can be described by the [NCI Metathesaurus](https://ncimeta.nci.nih.gov/ncimbrowser/) code [`MTH#C2986715`](https://ncimeta.nci.nih.gov/ncimbrowser/ConceptReport.jsp?dictionary=NCI%20Metathesaurus&code=C2986715). In the FHIR output, this outputs as `StructureDefinition.keyword`.
+<!-- TODO: It's nice that the concept code goes in `StructureDefinition.keyword`, but what consequence does the `StructureDefinition.keyword` have for the FHIR IG or other IRL systems? -->
 
 ### `CodeSystem` Declarations
-In order to use that metathesaurus code though, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
+In order to use that concept code, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the NCI Metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercase.
 
 ### The `includes` Constraint
 The `Dimensions` element `includes` both a `Length` and a `Width`. We don't have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a constraint (specifically the [`includes type`](cimpl-documentation#includes-type) constraint) that allows you to specify members of a list.
@@ -612,6 +615,7 @@ ValueSet: EnclosureVS // These are the environments in which our animals live.
 Now, going back to our `zoo_animal.txt` file, let's add this information to our animals:
 
 ```
+Grammar: DataElement 5.0
 Namespace: zoo.animal
 Description: "Animal residents of the zoo"
 Uses: shr.core, shr.base, zoo.facility
