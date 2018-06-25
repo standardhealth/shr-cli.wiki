@@ -68,7 +68,7 @@ We'll need to copy some files from the SHR specification into the zoo directory 
 * [core_vs.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core_vs.txt)
 * [core.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core.txt)
 
-TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself.
+<!-- TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself. -->
 
 Your directory structure should now look like this:
 ```
@@ -266,7 +266,8 @@ Grammar: Map 5.0
 Namespace: zoo.animal
 Target: FHIR_STU_3
 ```
-In this case, we plan to map our data model to FHIR resources, so we are using `FHIR_STU_3` as our target model (TODO: link to available target options?).
+In this case, we plan to map our data model to FHIR resources, so we are using `FHIR_STU_3` as our target model.
+<!-- TODO: link to available target options? -->
 
 Next, we map our `EntryElement` to its FHIR counterpart:
 ```
@@ -481,8 +482,6 @@ Now that we've built a very simple model for our animals, we can expand it using
 
 ## Inheritance and Constraints
 
-* TODO: Based on (What are the limitations of inheritance through 'Based on'? Can a single be based on multiple elements?)
-
 Let's start by making a few more animals:
 
 ```
@@ -529,30 +528,30 @@ AnimalType is #bird
 ```
 
 Looks like this zoo has quite the display! We've added three animals to our model (`Lion`, `Shark`, and `Eagle`) to show additional CIMPL functionality:
-* **`Based on`:** Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal` (i.e., `DateOfBirth`, `Name`, etc.), so we don't have to redefine them on the more specific animals. This includes `Mapping` inheritance, so if we don't add new fields, we don't have to create new mappings!
-* **`Description` for an `EntryElement`:** We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
-* **Constraints:** We've constrained each of these animals' `AnimalType` using `{element} is {value}` to make the model more specific to our creatures. In our `AnimalType` definition, we established that its code must come from the custom `AnimalTypeVS` value set. From that value set, the `#mammal`, `#fish`, and `#bird` codes are relevant for those animals.
 
-TODO: Explain constraint syntax
+### `Based on`
+Since all three are animals, we can go ahead and make all three of them `Based on` on the `Animal` class we've already defined. This lets `Lion`, `Shark`, and `Eagle` inherit all of the properties of `Animal` (i.e., `DateOfBirth`, `Name`, etc.), so we don't have to redefine them on the more specific animals. This includes `Mapping` inheritance, so if we don't add new fields, we don't have to create new mappings!
 
-_Constraints (e.g., `is`) are an important capability in CIMPL that lead to more accurate, specific models. We will keep coming back to this concept, but it will be helpful to refer to the [CIMPL documentation](cimpl-documentation#constraints)._
+### `Description` for an `EntryElement`
+We've added a `Description` to each of the animals. You can see from the `Animal` element that this description is optional but it can be helpful to give additional detail.
+
+### Constraints
+We've constrained each of these animals' `AnimalType` using `{element} is {value}` to make the model more specific to our creatures. In our `AnimalType` definition, we established that its code must come from the custom `AnimalTypeVS` value set. From that value set, the `#mammal`, `#fish`, and `#bird` codes are relevant for those animals.
+
+_Constraints (e.g., `is`) are an important capability in CIMPL that lead to more accurate, specific models. We will keep coming back to this concept, but it will be helpful to refer to the [CIMPL documentation](cimpl-documentation#field-constraints)._
 
 ## Managing Multiple Namespaces
 
-* This part of the tutorial is still under development.
+Now that our zoo is full of animals, where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.facility` namespace.
 
-* TODO: Other namespaces
-
-Now that our zoo is full of animals, the next question we have to ask ourselves, is where do we put them? We haven't defined any enclosures yet, and it wouldn't exactly make sense to put them in the `zoo.animal` namespace, so let's make a new `zoo.facility` namespace.
-
-Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_facility.txt` and create our header.
+Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_facility.txt` and add header information:
 ```
 Namespace: zoo.enclosure
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 ```
 
-Now let's add an `Enclosure` and add a couple more specific types of enclosures:
+Now let's add an `Enclosure` and some specific types of enclosures:
 
 ```
 Namespace: zoo.facility
@@ -582,17 +581,21 @@ Based on: Enclosure
 Value is #sky
 ```
 
-Here we've introduced a couple new ideas.
+We've introduced a few new CIMPL concepts here:
 
-Let's start with the `Concept` of `Enclosure`. Concept codes are numerical codes that identify clinical terms, primitive or defined, organized in hierarchies. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be best described as an an 'Environment', which is defined by the metathesaurus code `MTH#TBD`. In the FHIR output, this outputs as `StructureDefinition.keyword`.
+### `Concept`
+`Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be best described as an an 'Environment', which is defined by the metathesaurus code `MTH#TBD`. In the FHIR output, this outputs as `StructureDefinition.keyword`.
 
-In order to use that metathesaurus code though, we must first define the [`CodeSystem`](#cimpl-docs-code-system) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
+### `CodeSystem`
+In order to use that metathesaurus code though, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
 
-Now looking at `Dimensions`, you see it `includes` a `Length` and a `Width`. We don't actually have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a [`constraint`](#cimple-docs-constraint), specifically the [`includesType constraint`](#cimpl-docs-includes-type-constraint), and in function, it allows you to specify members of a list.
+### `includes`
+The `Dimensions` element `includes` both a `Length` and a `Width`. We don't have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a constraint (specifically the [`includes type`](cimpl-documentation#includes-type) constraint) that allows you to specify members of a list.
 
-Lastly, in `Jungle`, `Aquarium`, and `Aviary`, we introduce the concept of constraining an inherited `Value`. Here you can see we use the `Value` keyword to reference the inherited `Value` from `Enclosure`, (the `code from EnclosureVS`), and we can use the `Value` keyword in the same way we can use any field name, so similarly to `AnimalType` in the previous example, we can constrain `Value` to a specific code.
+### Inherited `Value`s
+In `Jungle`, `Aquarium`, and `Aviary`, we introduce the concept of constraining an inherited `Value`. While the `Enclosure` element's `Value` is constrained to a value set (using `code from EnclosureVS`), we can further constrain the `Value` for `Jungle`, `Aquarium`, and `Aviary` to a specific code using the `is` keyword (e.g., `Value is #sky`).
 
-Additionally, we've also used the `AnimalEnclosureVS`, which doesn't yet exist, so let's go ahead and create a new ValueSet file, `shr_facility_vs.txt`:
+We've used `AnimalEnclosureVS` but it isn't defined yet. Let's create a new ValueSet file named `shr_facility_vs.txt` and add that value set:
 ```
 Grammar: ValueSet 5.0
 Namespace: zoo.facility
@@ -603,12 +606,12 @@ ValueSet: EnclosureVS // These are the environments in which our animals live.
 #sky        "An ecosystem in the sky"
 ```
 
-Now, going back to our `shr.animal` namespace, let's add this information to our animals:
+Now, going back to our `zoo_animal.txt` file, let's add this information to our animals:
 
 ```
 Namespace: zoo.animal
 Description: "Animal residents of the zoo"
-Uses: shr.core, shr.base
+Uses: shr.core, shr.base, zoo.facility
 
 EntryElement: Animal
 1..1 DateOfBirth
@@ -652,9 +655,11 @@ AnimalType is #bird
 Enclosure is type Sky
 ```
 
-Here, we add an `Enclosure` to the abstract `Animal` element, and then using the [`is type`](#cimpl-docs-type-constraints), we can further specify the type of the enclosure for each of the animals.
+We've made two very important edits:
+1. We added the `zoo.facility` namespace to the `Uses` statement in the file header, allowing our `zoo.animal` files to reference any item in the `zoo.facility` files.
+2. We've added `Enclosure` as a child element of `Animal` and further constrained the types of enclosure allowed for each of our animals (`Lion`, `Shark`, and `Eagle`) using the [`is type`](cimpl_documentation#type).
 
-TBD: Narrative Prose
+<!-- TODO: Narrative Prose -->
 
 <!-- #### Additional Concepts -->
 
@@ -662,10 +667,10 @@ TBD: Narrative Prose
 <!-- * TODO: CodeSystem declarations (why can I declare CodeSystems in this file?  why would/should I declare this in the Value Set file instead?) -->
 <!-- * TODO: Other Data Models -->
 
-# Advanced Topics
+<!-- # Advanced Topics
 * TODO: config.json and IG declarations
 * TODO: Advanced slicing
 * TODO: Mapping to a base FHIR resource vs. mapping to a profiled FHIR resource
 * TODO: various shorthands/naming conventions
 * TODO: Debugging
-* TODO: Others?
+* TODO: Others? -->
