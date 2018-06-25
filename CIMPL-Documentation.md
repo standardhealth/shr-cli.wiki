@@ -508,19 +508,18 @@ Specifies the quantity of particular types of objects within the value.
 
 | Keywords | Example |
 |----------|---------|
-| `includes` | `includes 0..1	PhysicalActivityLevel` |
+| `includes` | `Foo includes 1..1	PhysicalActivityLevel` |
 
 This is useful in further specifying fields that are analagous to lists.
 
-An includes code constraint is made of the following structure:
+In the example, the field `Foo` is _required_ to include `1` `PhysicalActivityLevel`. To add more inclusions, simply add more `includes` statements on `Foo`, e.g.:
 ```
-ElementName
-  includes card (CodesystemName)#code ("DisplayText")
-  includes card (CodesystemName)#code ("DisplayText")
-  ...
-  includes card (CodesystemName)#code ("DisplayText")
+Foo includes 1..1	PhysicalActivityLevel
+    includes 0..1 Bar
 ```
-_Where parenthesis indicates optionality._
+
+_Note: The collective cardinality of all inclusions must fit within the field, i.e. if you are including 3 distinct elements, then the field must have a minimum cardinality of `3` (or a `*`)._
+
 * TODO: I still don't understand this - how does it relate to the example?
 
 ***
