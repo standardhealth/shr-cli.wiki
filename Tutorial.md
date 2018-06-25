@@ -550,7 +550,7 @@ Now that our zoo is full of animals, where do we put them? We haven't defined an
 Similarly to how we made the `zoo.animal` namespace, let's go ahead and make a new file called `zoo_facility.txt` and add header information:
 ```
 Grammar: DataElement 5.0
-Namespace: zoo.enclosure
+Namespace: zoo.facility
 Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 ```
