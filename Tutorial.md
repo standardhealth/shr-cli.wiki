@@ -563,7 +563,7 @@ Uses: shr.core, shr.base
 CodeSystem: MTH = http://ncimeta.nci.nih.gov
 
 EntryElement: Enclosure
-Concept: MTH#TBD
+Concept: MTH#C2986715
 Value: code from EnclosureVS
 1..* Dimensions
   includes 1..1 Length
@@ -586,7 +586,8 @@ Value is #sky
 In addition to this new namespace, we've introduced a few new CIMPL concepts:
 
 ### `Concept` Codes
-`Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be best described as an an 'Environment', which is defined by the metathesaurus code `MTH#TBD`. In the FHIR output, this outputs as `StructureDefinition.keyword`.
+`Concept` codes are numerical codes organized in hierarchies that identify clinical terms. They are useful for correlating your element with a specific clinical concept. For instance, the `Enclosure` can be described by the metathesaurus code [`MTH#C2986715`](https://ncimeta.nci.nih.gov/ncimbrowser/ConceptReport.jsp?dictionary=NCI%20Metathesaurus&code=C2986715). In the FHIR output, this outputs as `StructureDefinition.keyword`.
+<!-- What consequence does the `StructureDefinition.keyword` have for the FHIR IG? -->
 
 ### `CodeSystem` Declarations
 In order to use that metathesaurus code though, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercased.
