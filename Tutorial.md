@@ -62,11 +62,11 @@ cimpl
 |- zoo
 ```
 We'll need to copy some files from the SHR specification into the zoo directory to ensure that the `shr-cli` tool runs properly.  Download the following files and place them in the `zoo` directory:
-* [base_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/base_map.txt)
-* [base.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/base.txt)
-* [core_map.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core_map.txt)
-* [core_vs.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core_vs.txt)
-* [core.txt](https://raw.githubusercontent.com/standardhealth/shr_spec/may-2018-ballot-topic-context/spec/core.txt)
+* [base_map.txt](https://raw.githubusercontent.com/standardhealth/cimpl-tutorial/master/base_map.txt)
+* [base.txt](https://raw.githubusercontent.com/standardhealth/cimpl-tutorial/master/base.txt)
+* [core_map.txt](https://raw.githubusercontent.com/standardhealth/cimpl-tutorial/master/core_map.txt)
+* [core_vs.txt](https://raw.githubusercontent.com/standardhealth/cimpl-tutorial/master/core_vs.txt)
+* [core.txt](https://raw.githubusercontent.com/standardhealth/cimpl-tutorial/master/core.txt)
 
 <!-- TODO: this is not great.  These files should be incorporated into the `shr-cli` tool itself. -->
 
@@ -555,8 +555,9 @@ Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 ```
 
-Now let's add an `Enclosure` and some specific types of enclosures:
+* TODO: This currently produces an error: `ERROR shr: Cannot constrain element Length to shr.core.Dimensions since it is an invalid sub-type. ERROR_CODE:12018`
 
+Now let's add an `Enclosure` and some specific types of enclosures:
 ```
 Grammar: DataElement 5.0
 Namespace: zoo.facility
@@ -571,7 +572,6 @@ Value: code from EnclosureVS
 1..* Dimensions
   includes 1..1 Length
   includes 1..1 Width
-1..1 Occupants
 
 EntryElement: Jungle
 Based on: Enclosure
