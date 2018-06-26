@@ -373,10 +373,10 @@ Excellent.  You should find that the `out` directory in your `zoo` folder now co
 ## CIMPL Outputs
 By default, `shr-cli` takes CIMPL models and exports several files:
 * **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
-* **ES6** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
+* **ES6** classes are ES6 JavaScript classes to support interacting with instances of the SHR elements within JS code. Typically, a JavaScript application will load SHR data from a format and then represent the entries in memory using these ES6 classes.
 * **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
-* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by CIMCORE.
-* **JSON-Schema** TODO: what is the importance of this output?  What is it used for and why should I care (or not)?
+* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by [CIMCORE](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **JSON-Schema** provides the schemas used to define and validate the structure of instance data.
 * **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
 
 Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
