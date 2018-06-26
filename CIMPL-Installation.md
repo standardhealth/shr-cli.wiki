@@ -199,10 +199,10 @@ _Warning: Many professional organizations use proxy servers to filter incoming i
 If your organization uses a proxy server and you use the standard [Terminal app for macOS](https://en.wikipedia.org/wiki/Terminal_(macOS)), you will need to set up environment variables before proceeding.
 * Copy the following code block into a text editor and replace `your.proxy.org` with your organization's proxy server and `80` with the port used by your organization's proxy server:
 ```
-echo "export http_proxy=http://your.proxy.org;\
-export http_proxy=http://your.proxy.org;\
-export HTTP_PROXY=http://your.proxy.org;\
-export HTTPS_PROXY=http://your.proxy.org;\
+echo "export http_proxy=http://your.proxy.org:80
+export https_proxy=http://your.proxy.org:80
+export HTTP_PROXY=http://your.proxy.org:80
+export HTTPS_PROXY=http://your.proxy.org:80
 export JAVA_OPTS='-Dhttp.proxyHost=your.proxy.org -Dhttp.proxyPort=80 \
 -Dhttps.proxyHost=your.proxy.org -Dhttps.proxyPort=80 \
 -DsocksProxyHost=your.proxy.org -DsocksProxyPort=80'" >> ~/.bash_profile;\
