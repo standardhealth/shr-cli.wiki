@@ -138,7 +138,7 @@ CIMPL is currently on major version 5.
 
 For a full changelog, see the [Release Notes](https://github.com/standardhealth/shr-cli/releases).
 
-TODO: Find MAJOR release differences
+<!-- TODO: Find MAJOR release differences -->
 
 ### Comments
 CIMPL follows [JavaScript syntax](https://www.w3schools.com/js/js_comments.asp) for code comments:
@@ -496,7 +496,7 @@ For fields that are already defined with a data type of `code`, the `includes` k
 | `includes` | `Category includes LNC#54511-1 "Behavior"` |
 | `includes` | `ProblemCategory includes #adverse_reaction` |
 
-* TODO: confirm the functionality of this constraint
+<!-- * TODO: confirm the functionality of this constraint. Chris? -->
 
 The first example above expands `Category` to include `54511-1` from the LOINC codesystem. Additionally, it is given a brief textual description of `"Behavior"`.
 
@@ -512,15 +512,17 @@ Specifies the quantity of particular types of objects within the value.
 
 This is useful in further specifying fields that are analagous to lists.
 
-In the example, the field `Foo` is _required_ to include `1` `PhysicalActivityLevel`. To add more inclusions, simply add more `includes` statements on `Foo`, e.g.:
+In the above example, the field `Foo` is _required_ to include `1` `PhysicalActivityLevel`.
+
+To add more inclusions, simply add more `includes` statements on `Foo`.  For example, a blood pressure panel can include any number of tests, but we assume that at least one of those tests will be systolic pressure and another will be diastolic pressure:
 ```
-Foo includes 1..1	PhysicalActivityLevel
-    includes 0..1 Bar
+Element: VitalSign
+1..* BloodPressurePanel
+    includes 1..1 SystolicPressure
+    includes 1..1 DiastolicPressure
 ```
 
-_Note: The collective cardinality of all inclusions must fit within the field, i.e. if you are including 3 distinct elements, then the field must have a minimum cardinality of `3` (or a `*`)._
-
-* TODO: I still don't understand this - how does it relate to the example?
+_Note: The collective cardinality of all inclusions must fit within the field, i.e. if you are including 3 distinct elements, then the field must have a maximum cardinality greater than `3` (like `*`)._
 
 ***
 
