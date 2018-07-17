@@ -659,7 +659,7 @@ EntryElement: Eagle
 Based on: Animal
 Description: "The king of the sky."
 AnimalType is #bird
-Enclosure is type Sky
+Enclosure is type Aviary
 ```
 
 We've made two very important edits:
