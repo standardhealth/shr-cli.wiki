@@ -555,8 +555,6 @@ Description: "Enclosure environments of the zoo"
 Uses: shr.core, shr.base
 ```
 
-* TODO: This currently produces an error: `ERROR shr: Cannot constrain element Length to shr.core.Dimensions since it is an invalid sub-type. ERROR_CODE:12018`
-
 Now let's add an `Enclosure` and some specific types of enclosures:
 ```
 Grammar: DataElement 5.0
@@ -569,7 +567,8 @@ CodeSystem: MTH = http://ncimeta.nci.nih.gov
 EntryElement: Enclosure
 Concept: MTH#C2986715
 Value: code from EnclosureVS
-1..* Dimensions
+1..1 Dimensions
+Dimensions.DimensionComponent
   includes 1..1 Length
   includes 1..1 Width
 
@@ -596,7 +595,7 @@ In addition to this new namespace (`zoo.facility`), we've introduced a few new C
 In order to use that concept code, we must first define the [`CodeSystem`](cimpl-documentation#codesystems) in the header of our file. This allows us to reference the NCI Metathesaurus with the `MTH` abbrevation. All abbrevations must be uppercase.
 
 ### The `includes` Constraint
-The `Dimensions` element `includes` both a `Length` and a `Width`. We don't have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a constraint (specifically the [`includes type`](cimpl-documentation#includes-type) constraint) that allows you to specify members of a list.
+The `Dimensions` element `includes` `DimensionComponent` values for both a `Length` and a `Width`. We don't have to define those elements here, because they are already defined in `shr.core`. This `includes` structure is a constraint (specifically the [`includes type`](cimpl-documentation#includes-type) constraint) that allows you to specify members of a list.  In this case, since both `Length` and `Width` are `Based on DimensionComponent` and the `Dimensions` element can include multiple `DimensionComponent` elements, we are specifying that `Dimensions` _must_ include both `Length` and `Width` (though it _may_ also contain other `DimensionComponent` elements).
 
 ### Inherited `Value`s
 In `Jungle`, `Aquarium`, and `Aviary`, we introduce the concept of constraining an inherited `Value`. While the `Enclosure` element's `Value` is constrained to a value set (using `code from EnclosureVS`), we can further constrain the `Value` for `Jungle`, `Aquarium`, and `Aviary` to a specific code using the `is` keyword (e.g., `Value is #sky`).
