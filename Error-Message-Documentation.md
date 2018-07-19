@@ -174,7 +174,7 @@
 | 13057          | Could not fix `$TARGET` to `$VALUE`; failed to detect compatible type for value `$VALUE`. |
 | 13058          | Cannot fix `$TARGET` to `$VALUE` since it is not a `$TYPE` type. |
 | 13059          | Cannot fix `$TARGET` to `$VALUE` since it is already fixed to `$OTHER_VALUE`. |
-| 13060          | Could not determine how to map nested value (`$ELEMENT_PATH`) to FHIR profile. |
+| 13060          | Could not determine how to map nested value (`$ELEMENT_PATH`) to FHIR profile. | Sometimes happens when there are multiple levels of reference specified. e.g.: LaboratoryObservationTopic.Specimen.CollectionSite within LaboratoryObservationTopic.  Resolved by separating out a Specimen as its own Element or EntryElement. |
 
 # Error Code Structure
 
