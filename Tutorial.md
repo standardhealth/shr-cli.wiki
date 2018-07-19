@@ -448,7 +448,8 @@ In this file, you can create some boilerplate HTML that will always show up on t
 ```
 With that settled, let's generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  Run the following commands:
 ```
-cd ~/cimpl/zoo
+cd ~/cimpl/shr-cli
+cp ../zoo/out .
 yarn run ig:publish
 ```
 
@@ -456,7 +457,7 @@ _Note: if this fails, see the `shr-cli` README for more [detailed instructions o
 
 Open the following file:
 ```
-~/cimpl/zoo/out/fhir/guide/output/index.html
+~/cimpl/shr-cli/out/fhir/guide/output/index.html
 ```
 It should look something like this:
 
