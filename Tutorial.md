@@ -483,7 +483,7 @@ Now that we've built a very simple model for our animals, we can expand it using
 
 ## Inheritance and Constraints
 
-Let's start by making a few more animals:
+Let's start by making a few more animals in our `zoo_animal.txt` file:
 
 ```
 Grammar: DataElement 5.0
