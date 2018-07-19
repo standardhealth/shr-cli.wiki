@@ -21,8 +21,6 @@ _This is an extensive tutorial, meant to educate people about many different asp
 * [1.1 Inheritance and Constraints](#inheritance-and-constraints)
 * [1.2 Managing Multiple Namespaces](#managing-multiple-namespaces)
 
-**[4 Advanced Topics](#advanced-topics)**
-
 # Background
 This tutorial assumes that you are already comfortable with:
 * Using a code editor (e.g., [Visual Studio Code](https://code.visualstudio.com/))
