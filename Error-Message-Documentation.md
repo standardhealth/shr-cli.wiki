@@ -14,7 +14,7 @@
 
 | Number        | Message       | Solution |
 | ------------  | ------------- | -------- |
-| 02001          | WARN shr: Potentially mismatched targets. Based on class (shr.core.Duration) maps to Duration. |
+| 02001 | Potentially mismatched targets: `$CLASS` maps to `$ITEM`, but based on class (`$CLASS`) maps to `$ITEM`, and `$ITEM` is not based on `$ELEMENT` in `$CLASS`.' | You're overwriting an inherited mapping. This is not necessarily an issue, but is definitely something to be cautious of. |
 | 03004          | Element profiled on Basic. Consider a more specific mapping. | The Basic profile should not be used in most cases. Consider a more specific profile mapping that categorizes the Element being mapped.
 | 03005          | No mapping to '`$ELEMENT PATH`'. This property is core to the target resource and usually should be mapped.
 | 11001          | Element name '`$NAME`' should begin with a capital letter          | Rename the specified Element |
