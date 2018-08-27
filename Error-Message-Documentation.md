@@ -80,8 +80,8 @@
 | 11030          | Unable to import VS rule, unknown rule type: `$RULE_TYPE` | The type either does not exist, or the import tool needs to be updated.
 | 11031          | Unable to import FixedValueConstraint, unknown fixed value type: `$RULE_TYPE` | The value type either does not exist, or the import tool needs to be updated.
 | 11032          | Project configuration not found! Exiting the program. | There was an error finding or loading the `project.json` configuration file. Please double check that it exists and is valid.
-| 11033          | "Name $ELEMENT_ENTITY_NAME already exists.
-| 11034          | "ValueSet name $VS_NAME already exists.
+| 11033          | "Name $ELEMENT_ENTRY_NAME already exists. | The entity or element name already exists within the namespace and the most recently defined element or entry name will be used.
+| 11034          | "ValueSet name $VS_NAME already exists. | The value set name already exists within the namespace.
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
 | 12002          | Reference to non-existing base: `$ELEMENT_NAME`                    | Base doesn't exist. Double check spelling and inheritance. |
 | 12003          | No cardinality found for value: `$VALUE`                           | Explicitly define cardinality for that value. |
