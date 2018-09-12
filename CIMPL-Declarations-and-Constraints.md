@@ -90,6 +90,14 @@ Indicates that a code-ish field (`code`, `Coding`, `CodeableConcept`) must be th
 
 _NOTE: CIMPL currently allows some leniency in respect to whether the element is a code type or the element's value is a code type.  In the example above, CIMPL tooling detects that `Vaccine` is not a code type itself, so it applies the constraint to `Vaccine`'s value instead (which is a code)._
 
+## Unit Constraints
+
+```
+Quantity with units UCUM#cm
+```
+
+Indicates that a `Quantity` should have the specified units.  This is merely syntactic sugar for a code constraint on `Quantity.Unit`.
+
 ## Includes Code Constraints
 
 ```
