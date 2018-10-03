@@ -14,17 +14,17 @@ From within the `standardhealth` folder, you should clone each of the SHR packag
 
 ```bash
 cd ~/dev/standardhealth
-git clone git@github.com:standardhealth/shr-cli.git
-git clone git@github.com:standardhealth/shr-es6-export.git
-git clone git@github.com:standardhealth/shr-expand.git
-git clone git@github.com:standardhealth/shr-fhir-export.git
-git clone git@github.com:standardhealth/shr-json-export.git
-git clone git@github.com:standardhealth/shr-json-javadoc.git
-git clone git@github.com:standardhealth/shr-json-schema-export.git
-git clone git@github.com:standardhealth/shr-models.git
-git clone git@github.com:standardhealth/shr-test-helpers.git
-git clone git@github.com:standardhealth/shr-text-import.git
-git clone git@github.com:standardhealth/shr_spec.git
+git clone https://github.com/standardhealth/shr-cli.git
+git clone https://github.com/standardhealth/shr-es6-export.git
+git clone https://github.com/standardhealth/shr-expand.git
+git clone https://github.com/standardhealth/shr-fhir-export.git
+git clone https://github.com/standardhealth/shr-json-export.git
+git clone https://github.com/standardhealth/shr-json-javadoc.git
+git clone https://github.com/standardhealth/shr-json-schema-export.git
+git clone https://github.com/standardhealth/shr-models.git
+git clone https://github.com/standardhealth/shr-test-helpers.git
+git clone https://github.com/standardhealth/shr-text-import.git
+git clone https://github.com/standardhealth/shr_spec.git
 ```
 
 # Build shr-* projects
