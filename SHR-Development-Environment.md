@@ -25,6 +25,7 @@ git clone https://github.com/standardhealth/shr-models.git
 git clone https://github.com/standardhealth/shr-test-helpers.git
 git clone https://github.com/standardhealth/shr-text-import.git
 git clone https://github.com/standardhealth/shr_spec.git
+git clone https://github.com/standardhealth/shr-adl-bmm-export.git
 ```
 
 # Build shr-* projects
