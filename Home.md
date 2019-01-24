@@ -8,6 +8,7 @@ To install and begin working with CIMPL, we recommend that you read and follow a
 
 1. [CIMPL Installation](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Installation): instructions for installing the various applications that support CIMPL, with some language about how they work together
 2. [Hello World](https://github.com/standardhealth/shr-cli/wiki/Hello-World): used to verify that your CIMPL installation is properly running
-3. [Tutorial](https://github.com/standardhealth/shr-cli/wiki/Tutorial): slowly introduces users to the CIMPL file structure, grammar, and syntax
+3. [VS Code Extension Installation](https://github.com/standardhealth/vscode-language-cimpl): instructions for installing the Visual Studio Code CIMPL language extension, and using it
+4. [Tutorial](https://github.com/standardhealth/shr-cli/wiki/Tutorial): slowly introduces users to the CIMPL file structure, grammar, and syntax
 
 After completing the tutorial, users will find both the [CIMPL Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMPL-Documentation) and [Error Message Documentation](https://github.com/standardhealth/shr-cli/wiki/Error-Message-Documentation) helpul for creating their own models.  These are extensive reference materials and are not meant to be read from beginning-to-end.
