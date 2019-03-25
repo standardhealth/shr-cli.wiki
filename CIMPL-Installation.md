@@ -156,10 +156,10 @@ yarn
 The [FHIR implementation guide (IG) publisher](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation) is a Java-based tool that is owned and operated by the HL7 FHIR team.  It requires that Java and Jekyll (a Ruby gem) be installed in order to run properly.
 
 ### Windows Java Installation
-The IG publisher is primarily written in java and requires JRE version 10.  To install JRE:
-* Go to the [Java SE Runtime Environment 10 Downloads](http://www.oracle.com/technetwork/java/javase/downloads/jre10-downloads-4417026.html) page
+The IG publisher is primarily written in java and requires JRE version 8.  To install JRE:
+* Go to the [Java SE Runtime Environment 8 Downloads](https://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html) page
 * Click the 'Accept License Agreement' radio button
-* Download the `jre-10.0.1-windows-x64_bin.exe` file (or the latest available version, if different)
+* Download the most recent JRE 8 installer for your operating system
 
 ### Windows Jekyll Installation
 Jekyll is a `ruby` library that takes code and turns it into webpages.  That is especially helpful for generating static websites like the FHIR Implementation Guides.
