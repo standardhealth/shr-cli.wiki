@@ -82,6 +82,9 @@
 | 11032          | Project configuration not found! Exiting the program. | There was an error finding or loading the `project.json` configuration file. Please double check that it exists and is valid.
 | 11033          | Name $ELEMENT_ENTRY_NAME already exists. | The entity or element name already exists within the namespace and the most recently defined element or entry name will be used.
 | 11034          | ValueSet name $VS_NAME already exists. | The value set name already exists within the namespace.
+| 11035          | Definition not found for data element in content profile path: `$ELEMENT_FQN`. |
+| 11036          | Path not found for `$ELEMENT_FQN`: `$PATH`. |
+| 11037          | Could not find content profile file: `$FILE_NAME`. |
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
 | 12002          | Reference to non-existing base: `$ELEMENT_NAME`                    | Base doesn't exist. Double check spelling and inheritance. |
 | 12003          | No cardinality found for value: `$VALUE`                           | Explicitly define cardinality for that value. |
@@ -183,7 +186,12 @@
 | 13058          | Cannot fix `$TARGET` to `$VALUE` since it is not a `$TYPE` type. |
 | 13059          | Cannot fix `$TARGET` to `$VALUE` since it is already fixed to `$OTHER_VALUE`. |
 | 13060          | Could not determine how to map nested value (`$ELEMENT_PATH`) to FHIR profile. | Occurs on the FHIR profile export when there are multiple levels of reference specified. e.g.: LaboratoryObservationTopic.Specimen.CollectionSite within LaboratoryObservationTopic.  Resolved by creating a reference in the cimi entity to FHIR map in cimi_entity_map.txt. |
-
+| 13061          | Mapping `$ELEMENT` sub-fields is currently not supported. |
+| 13062          | Cannot make choice element explicit at `$ELEMENT`. Could not find compatible type match for: `$TYPE`. |
+| 13063          | Could not find FHIR element with path `$ELEMENT_PATH` for content profile rule with path `$RULE_PATH`. |
+| 13064          | Could not find FHIR element for content profile rule with path `$RULE_PATH`. |
+| 13065          | Could not find FHIR element subextension for content profile rule with path `$RULE_PATH`. |
+ 
 # Error Code Structure
 
 ***1*** 2 3 4 5 <br>
