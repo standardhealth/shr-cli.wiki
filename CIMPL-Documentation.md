@@ -59,7 +59,9 @@ _This is a comprehensive guide to CIMPL syntax.  If you're looking for a quick i
 * [5.3 Value Set Description](#value-set-description)
 * [5.4 Code-Value Declaration](#code-value-declaration)
 
-**[6. Future Architectural Considerations](#future-architectural-considerations)**
+**[6. FHIR Examples File](#fhir-examples-file)**
+
+**[7. Future Architectural Considerations](#future-architectural-considerations)**
 
 
 ***
@@ -709,6 +711,15 @@ Extends a custom defined `ValueSet` to include codes from other codesystems.
 You are allowed to include from either a `codesystem` or a specific `code` from a codesystem.
 
 * TODO: explain what `descending from` and `and not descending from` actually do with some kind of example.
+
+## FHIR Examples File
+To include examples in an IG, you must do the following:
+
+* Create a `fhir_examples` folder in the same folder as your CIMPL text files
+* Put the JSON examples inside the `fhir_examples` folder. For each file:
+name the file as you wish, but we recommend _my_example_id.json_ (e.g., _bc-presence.json_
+in the example, ensure there is a value for the id (e.g., `"id": "bc-presence"`)
+* Within the example, ensure the meta.profile is set to the profile for the example (e.g., `"meta": { "profile": [ "http://hl7.org/fhir/us/breastcancer/StructureDefinition/oncology-BreastCancerPresenceStatement" ] }`)
 
 ## Future Architectural Considerations
 * To what extent is the `shr-cli` tool specific to SHR versus a general purpose modeling tool (e.g., for [Death Reporting](https://github.com/nightingaleproject/fhir-death-record) or Poplin)?  Should it be re-branded to `cimpl-cli`, complete with `cimpl.core` and `cimpl.base` as key components that are distinct from the SHR?
