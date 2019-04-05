@@ -32,10 +32,49 @@ HelloWorld maps to Basic:
 ```
 We didn’t map the `SayHello` data element to an existing element inside this resource, so it will automatically appear as an extension.
 
-Run the following to go back to your `shr-cli` installation and run the hello world:
+Next, we need some simple HTML for the Implementation Guide pages, so create an `exampleIndexContent.html` file with the following content:
+```
+HELLO HELLO HELLO
+```
+
+Finally, we need a configuration file. Create an `ig-hello_world-config.json` file with these contents:
+```json
+{
+    "projectName": "Example Project",
+    "projectShorthand": "EXAMPLE",
+    "projectURL": "http://example.com",
+    "fhirURL": "http://example.com/fhir",
+    "implementationGuide": {
+      "npmName": "hello_world",
+      "indexContent": "exampleIndexContent.html"
+    },
+    "publisher": "Example Publisher",
+    "contact": [
+        {
+            "telecom": [
+                {
+                    "system": "url",
+                    "value": "http://example.com"
+                }
+            ]
+        }
+    ],
+    "provenanceInfo": {
+        "leadAuthor": {
+            "name":"Example Author",
+            "organization": "Example Publisher",
+            "email": "example@example.org"
+        },
+        "license": "Creative Commons CC-BY <https://creativecommons.org/licenses/by/3.0/>",
+        "copyright": "Copyright (c) The Example Organization <http://example.org>"
+    }
+}
+```
+
+Now, go back to your `shr-cli` installation and run the hello world:
 ```
 cd ~/cimpl/shr-cli
-node . ../hello_world
+node . -c ig-hello_world-config.json ../hello_world
 ```
 When the program runs, it will output a warning message alerting you that mapping to Basic usually isn’t the best choice, but in this case, it is intentional. After the program runs, the generated profile (a FHIR `StructureDefinition`) will be found in `~/cimpl/shr-cli/out/fhir/profiles/`.  `StructureDefinition`s are verbose, and this one clocks in at several hundred lines.
 
