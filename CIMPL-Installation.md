@@ -346,7 +346,7 @@ When ruby is finished installing, run the following:
 gem install bundler jekyll
 ```
 
-_NOTE: If your system requires `sudo` to gem install bundler and jekyll, use the following command to preserve environment variables when using `sudo`:
+_NOTE: If your system requires `sudo` to gem install bundler and jekyll, use the following command to preserve environment variables when using `sudo`:_
 ```
 sudo -E gem install bundler jekyl
 ```
