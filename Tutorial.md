@@ -287,7 +287,7 @@ Animal maps to Patient:
   Name maps to name
   DateOfBirth maps to birthDate
 ```
-The FHIR Patient resource has a boolean to indicate whether the patient is deceased, but it isn't a direct field on the Patient resource.  Instead, it is part of a `deceased[x]` hierarchy.  Since this allows for a choice of data types, we have to map specifically to the deceased boolean:
+The FHIR Patient resource represents the deceased status using the `deceased[x]` field.  The `[x]` indicates that this field provides a choice of data types; in this case `boolean` or `dateTime`.  Since our `DeceasedStatus` element is a `boolean` value, we can map it to `deceased[x]` and the CIMPL framework will properly identify it as mapping to the `boolean` choice:
 ```
 Grammar: Map 5.0
 Namespace: zoo.animal
@@ -296,7 +296,7 @@ Target: FHIR_STU_3
 Animal maps to Patient:
   Name maps to name
   DateOfBirth maps to birthDate
-  DeceasedStatus maps to deceased[x].boolean
+  DeceasedStatus maps to deceased[x]
 ```
 That just leaves `AnimalType`, which...doesn't seem to fit nicely into any of the fields on the FHIR Patient resource.  There are fields for `animal.species`, `animal.breed`, and `animal.genderStatus`, but there isn't anything that maps well to our custom animal class codes.  That's okay!  If we simply leave off a mapping for the `AnimalType`, it will be created as an extension on the FHIR Patient resource.  More information about [FHIR extensions](https://www.hl7.org/fhir/extensibility.html) is available in the FHIR documentation.
 
@@ -351,7 +351,7 @@ Target: FHIR_STU_3
 
 Animal maps to Patient:
   DateOfBirth maps to birthDate
-  DeceasedStatus maps to deceased[x].boolean
+  DeceasedStatus maps to deceased[x]
 ```
 With the `Name` field removed from the mapping, the `shr-cli` output should run without errors:
 ```
