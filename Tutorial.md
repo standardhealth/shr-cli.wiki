@@ -421,7 +421,7 @@ Let's edit this file to make it more specific to our project:
   "projectShorthand": "ZOO",
   "projectURL": "http://thatzoowebought.com",
   "fhirURL": "http://thatzoowebought.com/fhir",
-  "igIndexContent": "exampleIndexContent.html",
+  "igIndexContent": "zoo.html",
   "publisher": "Zoo Owner",
   "contact": [
     {
@@ -435,19 +435,15 @@ Let's edit this file to make it more specific to our project:
   ]
 }
 ```
-That's better.  You'll notice that we didn't edit the `igIndexContent` field.  Once you run the `shr-cli` tool, your project should contain an `exampleIndexContent.html` file.  Go ahead and open it up so we can see what it contains:
-```
-<p> This is a Example Project FHIR implementation guide. </p>
-```
-In this file, you can create some boilerplate HTML that will always show up on the homepage of your generated Implementation Guide.  If you have a mission statement, a project timeline, or other general context for your project, add them to this file.  Let's replace the default content with something more appropriate:
+That's better.  You'll notice that `igIndexContent` references a file named `zoo.html`.  This file contains the HTML content that will always show up on the homepage of your generated Implementation Guide.  If you have a mission statement, a project timeline, or other general context for your project, this is a good place to include them.  Note that this file will be embedded within the `<body>` tag of the IG home page, so you should not include `<html>`,`<head>`, or `<body>` tags yourself.  Let's create the `zoo/zoo.html` file with the following contents:
 ```
 <h1>We Bought a Zoo!</h1>
 <p>In 2018, after coming into an absurd amount of money, we decided to buy a zoo!  Now, we need to figure out how to care for all the animals.  This Implementation Guide describes the data models for our new zoo clinic IT system.</p>
 ```
-With that settled, let's generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  Run the following commands:
+After running the `shr-cli` tool again, we can generate the IG using HL7's [FHIR IG Publishing tool](http://wiki.hl7.org/index.php?title=FHIR_IG_Publishing_tool).  Run the following commands:
 ```
 cd ~/cimpl/shr-cli
-cp ../zoo/out .
+cp -r ../zoo/out .
 yarn run ig:publish
 ```
 
