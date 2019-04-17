@@ -396,46 +396,72 @@ zoo/config.json
 It should look something like this:
 ```
 {
-  "projectName": "Example Project",
-  "projectShorthand": "EXAMPLE",
-  "projectURL": "http://example.com",
-  "fhirURL": "http://example.com/fhir",
-  "igIndexContent": "exampleIndexContent.html",
-  "publisher": "Example Publisher",
-  "contact": [
-    {
-      "telecom": [
+    "projectName": "Example Project",
+    "projectShorthand": "EXAMPLE",
+    "projectURL": "http://example.com",
+    "fhirURL": "http://example.com/fhir",
+    "implementationGuide": {
+      "indexContent": "exampleIndexContent.html"
+    },
+    "publisher": "Example Publisher",
+    "contact": [
         {
-          "system": "url",
-          "value": "http://example.com"
+            "telecom": [
+                {
+                    "system": "url",
+                    "value": "http://example.com"
+                }
+            ]
         }
-      ]
+    ],
+    "provenanceInfo": {
+        "leadAuthor": {
+            "name":"Example Author",
+            "organization": "Example Publisher",
+            "email": "example@example.org"
+        },
+        "license": "Creative Commons CC-BY <https://creativecommons.org/licenses/by/3.0/>",
+        "copyright": "Copyright (c) The Example Organization <http://example.org>"
     }
-  ]
 }
 ```
 Let's edit this file to make it more specific to our project:
 ```
 {
-  "projectName": "We bought a zoo",
-  "projectShorthand": "ZOO",
-  "projectURL": "http://thatzoowebought.com",
-  "fhirURL": "http://thatzoowebought.com/fhir",
-  "igIndexContent": "zoo.html",
-  "publisher": "Zoo Owner",
-  "contact": [
-    {
-      "telecom": [
-        {
-          "system": "url",
-          "value": "http://thatzoowebought.com"
-        }
-      ]
+    "projectName": "We bought a zoo",
+    "projectShorthand": "ZOO",
+    "projectURL": "http://thatzoowebought.com",
+    "fhirURL": "http://thatzoowebought.com/fhir",
+    "implementationGuide": {
+        "npmName": "zoo",
+        "version": "0.0.1",
+        "indexContent": "zoo.html"
+    },
+    "publisher": "Zoo Owner",
+    "contact": [
+      {
+        "telecom": [
+          {
+            "system": "url",
+            "value": "http://thatzoowebought.com"
+          }
+        ]
+      }
+    ],
+    "provenanceInfo": {
+      "leadAuthor": {
+          "name":"Zoe the Zoo Owner",
+          "organization": "Zoo Owner",
+          "email": "zoe@thatzoowebought.com"
+      },
+      "license": "Creative Commons CC-BY <https://creativecommons.org/licenses/by/3.0/>",
+      "copyright": "Copyright (c) Zoo Owner <http://thatzoowebought.com>"
     }
-  ]
 }
 ```
-That's better.  You'll notice that `igIndexContent` references a file named `zoo.html`.  This file contains the HTML content that will always show up on the homepage of your generated Implementation Guide.  If you have a mission statement, a project timeline, or other general context for your project, this is a good place to include them.  Note that this file will be embedded within the `<body>` tag of the IG home page, so you should not include `<html>`,`<head>`, or `<body>` tags yourself.  Let's create the `zoo/zoo.html` file with the following contents:
+That's better.  Note that we also added two new fields to the `implementationGuide` object: `npmName` and `version`.  These are new requirements from the FHIR IG Publisher and haven't yet been integrated into the default config template -- but we need them to successfully run the IG Publisher.
+
+You'll also notice that the `implementationGuide` object's `indexContent` value references a file named `zoo.html`.  This file contains the HTML content that will always show up on the homepage of your generated Implementation Guide.  If you have a mission statement, a project timeline, or other general context for your project, this is a good place to include them.  Note that this file will be embedded within the `<body>` tag of the IG home page, so you should not include `<html>`,`<head>`, or `<body>` tags yourself.  Let's create the `zoo/zoo.html` file with the following contents:
 ```
 <h1>We Bought a Zoo!</h1>
 <p>In 2018, after coming into an absurd amount of money, we decided to buy a zoo!  Now, we need to figure out how to care for all the animals.  This Implementation Guide describes the data models for our new zoo clinic IT system.</p>
