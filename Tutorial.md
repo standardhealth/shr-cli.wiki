@@ -287,7 +287,7 @@ Animal maps to Patient:
   Name maps to name
   DateOfBirth maps to birthDate
 ```
-The FHIR Patient resouce has a boolean to indicate whether the patient is deceased, but it isn't a direct field on the Patient resource.  Instead, it is part of a `deceased[x]` hierarchy.  Since this allows for a choice of data types, we have to map specifically to the deceased boolean:
+The FHIR Patient resource has a boolean to indicate whether the patient is deceased, but it isn't a direct field on the Patient resource.  Instead, it is part of a `deceased[x]` hierarchy.  Since this allows for a choice of data types, we have to map specifically to the deceased boolean:
 ```
 Grammar: Map 5.0
 Namespace: zoo.animal
