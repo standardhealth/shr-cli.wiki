@@ -369,15 +369,15 @@ Elapsed time: 5.136s
 Excellent.  You should find that the `out` directory in your `zoo` folder now contains quite a bit of material.  We'll explore its contents in the next section.
 
 ## CIMPL Outputs
-By default, `shr-cli` takes CIMPL models and exports several files:
-* **CIMCORE** (Clinical Information Modeling Computable Representation) is the serialized, machine-readable version of CIMPL. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
-* **ES6** classes are ES6 JavaScript classes to support interacting with instances of the SHR elements within JS code. Typically, a JavaScript application will load SHR data from a format and then represent the entries in memory using these ES6 classes.
-* **FHIR** ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.
-* **JSON** The SHR JSON output is a legacy serialization. This has been replaced by [CIMCORE](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
-* **JSON-Schema** provides the schemas used to define and validate the structure of instance data.
-* **ModelDoc** output uses [Javadoc](https://en.wikipedia.org/wiki/Javadoc) styles to create an HTML representation of the CIMPL data elements that may be easier to review than the CIMPL text input files
+By default, `shr-cli` takes CIMPL models and exports files into the following directories (under _out/_):
+* **cimcore**: The serialized, machine-readable CIMCORE (Clinical Information Modeling Computable Representation) files representing the CIMPL input. For more information, see the [CIMCORE Documentation](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **es6**: ES6 JavaScript classes that support interacting with instances of the SHR elements within JS code. Typically, a JavaScript application will load SHR data from a JSON or FHIR format and then represent the entries in memory using these ES6 classes.
+* **fhir**: HL7 FHIR ([Fast Healthcare Interoperability Resources](http://hl7.org/fhir/)) is an open, international standard for electronic exchange of healthcare information that is governed by HL7.  The files in this folder define FHIR profiles, extensions, logical models, value sets, code systems, and the source needed to generate an HL7 FHIR Implementation Guide.
+* **json**: A legacy serialization format used to generate parts of [standardhealthrecord.org](http://standardhealthrecord.org). This format has been deprecated in favor of [CIMCORE](https://github.com/standardhealth/shr-cli/wiki/CIMCORE-Documentation).
+* **json-schema**: JSON schemas used to define and validate the structure of instance data.
+* **modeldoc**: [Javadoc](https://en.wikipedia.org/wiki/Javadoc)-style HTML documentation representing the CIMPL data elements.  Casual users may find this documentation easier to review than the CIMPL text input files.
 
-Each of those generated files would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
+Each of the generated files in these directories would take a considerable amount of time to create by hand, but CIMPL's concise syntax combined with the `shr-cli` generators allow for quick initial and subsequent drafts.
 
 ## FHIR Output
 
