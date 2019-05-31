@@ -86,11 +86,11 @@
 | 11036          | Path not found for `$ELEMENT_FQN`: `$PATH`. |
 | 11037          | Could not find content profile file: `$FILE_NAME`. |
 | 11038          | Namespace declaration not found. | File needs a namespace declaration at the top of the file under the Grammar declaration. |
-| 11039          | Grammar declaration not found. |
-| 11040          | Property `$PROPERTY` already exists. |
+| 11039          | Grammar declaration not found. | File needs a Grammar declaration at the top of the file. |
+| 11040          | Property `$PROPERTY` already exists. | Extra declaration of Property needs to be removed. |
 | 11041          | Choice value constrained without specifying the specific choice. |
 | 11042          | Constraint refers to previous identifier. |
-| 11043          | Value should not be declaring cardinality. |
+| 11043          | Value should not be declaring cardinality. | Remove cardinality declared for the value. |
 | 11044          | Missing a value element. |
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
 | 12002          | Reference to non-existing base: `$ELEMENT_NAME`                    | Base doesn't exist. Double check spelling and inheritance. |
