@@ -85,7 +85,7 @@
 | 11035          | Definition not found for data element in content profile path: `$ELEMENT_FQN`. |
 | 11036          | Path not found for `$ELEMENT_FQN`: `$PATH`. |
 | 11037          | Could not find content profile file: `$FILE_NAME`. |
-| 11038          | Namespace declaration not found. |
+| 11038          | Namespace declaration not found. | File needs a namespace declaration at the top of the file under the Grammar declaration. |
 | 11039          | Grammar declaration not found. |
 | 11040          | Property `$PROPERTY` already exists. |
 | 11041          | Choice value constrained without specifying the specific choice. |
