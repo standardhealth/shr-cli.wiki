@@ -85,6 +85,13 @@
 | 11035          | Definition not found for data element in content profile path: `$ELEMENT_FQN`. |
 | 11036          | Path not found for `$ELEMENT_FQN`: `$PATH`. |
 | 11037          | Could not find content profile file: `$FILE_NAME`. |
+| 11038          | Namespace declaration not found. |
+| 11039          | Grammar declaration not found. |
+| 11040          | Property `$PROPERTY` already exists. |
+| 11041          | Choice value constrained without specifying the specific choice. |
+| 11042          | Constraint refers to previous identifier. |
+| 11043          | Value should not be declaring cardinality. |
+| 11044          | Missing a value element. |
 | 12001          | Cannot resolve element definition.                                 | Element doesn't exist. Double check spelling and inheritance |
 | 12002          | Reference to non-existing base: `$ELEMENT_NAME`                    | Base doesn't exist. Double check spelling and inheritance. |
 | 12003          | No cardinality found for value: `$VALUE`                           | Explicitly define cardinality for that value. |
