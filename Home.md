@@ -1,3 +1,3 @@
-### [Documentation of CIMPL and associated tools has moved.](http://standardhealthrecord.org/cimpl-doc/).
+### [Documentation on CIMPL and CIMPL Tooling has moved.](http://standardhealthrecord.org/cimpl-doc/).
 
 Pages in this Wiki are for archival purposes only.
